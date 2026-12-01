@@ -11,7 +11,7 @@ http:
     data: '{ "username": "ada", "password": "korrekt-pferd-batterie" }'
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmZjI0YTkwNC03Yjg0LTRiN2QtODY2ZS02OWU3OTIwZWNlODEiLCJ1c2VybmFtZSI6ImFkYSIsImlhdCI6MTc5NjE0OTczNCwiZXhwIjoxNzk2MTUzMzM0fQ.Rfu8GGfwPkapuySD3ZDK5cZqWnCizEvhmc65tZzKLL0
+    token: "{{accessToken}}"
 
 settings:
   encodeUrl: true

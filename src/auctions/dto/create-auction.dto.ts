@@ -1,4 +1,4 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsDate,
   IsInt,
@@ -10,12 +10,18 @@ import {
   MinDate,
 } from 'class-validator';
 
+// Leerzeichen entfernen
+const trim = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+
 export class CreateAuctionDto {
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)
   title: string;
 
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
   @MaxLength(2000)

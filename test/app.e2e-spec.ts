@@ -20,10 +20,7 @@ describe('AppController (e2e)', () => {
     await app.close();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  it('/ (GET) ohne Token antwortet 401', () => {
+    return request(app.getHttpServer()).get('/').expect(401);
   });
 });

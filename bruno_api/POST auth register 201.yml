@@ -1,17 +1,14 @@
 info:
   name: POST auth register 201
   type: http
+  seq: 1
 
 http:
   method: POST
   url: http://localhost:3000/auth/register/
   body:
     type: json
-    data: |-
-      {
-        username: "ada";
-        passwort: "12345"
-      }
+    data: '{ "username": "ada", "password": "korrekt-pferd-batterie" }'
   auth: inherit
 
 settings:

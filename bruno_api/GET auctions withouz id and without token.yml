@@ -1,0 +1,31 @@
+info:
+  name: GET auctions withouz id and without token
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: http://localhost:3000/auctions/
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("answers 200 without token", () => {
+          expect(res.status).to.equal(200);
+          expect(res.body.id).to.equal(bru.getVar("auctionId"));
+        });
+
+        test("endsAt is three days after createdAt", () => {
+          const diff = new Date(res.body.endsAt) - new Date(res.body.createdAt);
+          const threeDays = 3 * 24 * 60 * 60 * 1000;
+          // etwas Toleranz: endsAt setzt der Service (mit ms), createdAt die DB (SQLite: nur Sekunden)
+          expect(Math.abs(diff - threeDays)).to.be.below(2000);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

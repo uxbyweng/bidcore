@@ -7,6 +7,7 @@ import {
   IsString,
   MaxLength,
   Min,
+  MinDate,
 } from 'class-validator';
 
 export class CreateAuctionDto {
@@ -29,5 +30,6 @@ export class CreateAuctionDto {
   @IsOptional()
   @Type(() => Date) // macht aus dem Text "2026-12-24T12:00:00Z" ein echtes Date
   @IsDate()
+  @MinDate(() => new Date(), { message: 'endsAt must be in the future' })
   endsAt?: Date;
 }

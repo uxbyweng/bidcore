@@ -1,0 +1,22 @@
+info:
+  name: POST auth register 201
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:3000/auth/register/
+  body:
+    type: json
+    data: |-
+      {
+        username: "ada";
+        passwort: "12345"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,5 +1,5 @@
 import { Controller } from '@nestjs/common';
-import { Post, Body, Get } from '@nestjs/common';
+import { Post, Body, Get, Param, ParseUUIDPipe } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
@@ -11,7 +11,7 @@ import { Public } from '../auth/public.decorator.js';
 export class AuctionsController {
   constructor(private readonly auctionsService: AuctionsService) {}
 
-  // Erstellt eine neue Auktion.
+  // Erstellt eine neue Auktion
   @Post()
   async create(@Body() dto: CreateAuctionDto, @CurrentUser() user: AuthUser) {
     const auction = await this.auctionsService.create(dto, user.id);
@@ -24,5 +24,15 @@ export class AuctionsController {
   async findAll(): Promise<AuctionResponseDto[]> {
     const auctions = await this.auctionsService.findAll();
     return auctions.map((auction) => AuctionResponseDto.fromEntity(auction));
+  }
+
+  // Eine Auktion, auch ohne Token
+  @Public()
+  @Get(':id')
+  async findOne(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<AuctionResponseDto> {
+    const auction = await this.auctionsService.findOne(id);
+    return AuctionResponseDto.fromEntity(auction);
   }
 }

@@ -29,7 +29,7 @@ export class Auction {
   @Column('datetime')
   endsAt: Date;
 
-  // Viele Auktionen gehören zu einem User (dem Verkäufer)
+  // Ein User/Verkäufer kann viele Auktionen haben
   @ManyToOne(() => User, { nullable: false, eager: true })
   seller: User;
 }

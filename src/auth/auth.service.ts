@@ -25,13 +25,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid username or password');
     }
 
-    const payload: User = {
-      id: user.id,
-      username: user.username,
-      passwordHash: user.passwordHash,
-    };
-
     // creates JWT with sub (User-ID) and username, "exp" is added by Nest automatically
-    return this.jwtService.signAsync(payload);
+    return this.jwtService.signAsync({ sub: user.id, username: user.username });
   }
 }

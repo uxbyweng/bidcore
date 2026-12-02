@@ -1,4 +1,8 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Bid } from './bid.entity.js';
@@ -20,6 +24,12 @@ export class BidsService {
     // ausschlieesen, dass verkäufer auf eigene auktion bietet
     if (auction.seller.id === bidderId) {
       throw new ForbiddenException('Its not allow to bid on your own auction');
+    }
+
+    // checken, ob auktion schon beendet ist, wenn ja -> 409
+    const now = new Date();
+    if (auction.endsAt <= now) {
+      throw new ConflictException('This auction has already ended');
     }
 
   }

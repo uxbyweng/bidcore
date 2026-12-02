@@ -8,5 +8,6 @@ import { Auction } from './auction.entity.js';
   imports: [TypeOrmModule.forFeature([Auction])],
   controllers: [AuctionsController],
   providers: [AuctionsService],
+  exports: [AuctionsService],
 })
 export class AuctionsModule {}

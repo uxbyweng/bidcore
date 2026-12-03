@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BidCore – Login</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f4f5f7;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        main {
+            max-width: 22rem;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        /* label über dem eingabefeld */
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        input,
+        button {
+            font: inherit;
+            font-size: max(1rem, 1em);
+            min-height: 48px;
+            padding: 0.5rem 0.75rem;
+            box-sizing: border-box;
+        }
+
+        input {
+            border: 1px solid #767676;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            background: #1f4fd1;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <!-- logo (pfad mit /app/ davor, damit er immer stimmt) -->
+        <img src="/app/logo.svg" alt="BidCore" width="200" height="48" />
+
+        <!-- login-formular -->
+        <form id="login-form" action="/auth/login" method="post">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none"
+                    autocorrect="off" spellcheck="false" required />
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required />
+            </div>
+
+            <button type="submit">Log in</button>
+        </form>
+    </main>
+</body>
+
+</html>

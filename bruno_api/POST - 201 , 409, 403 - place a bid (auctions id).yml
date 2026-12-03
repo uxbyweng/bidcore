@@ -1,7 +1,7 @@
 info:
   name: POST - 201 , 409, 403 - place a bid (auctions id)
   type: http
-  seq: 14
+  seq: 15
 
 http:
   method: POST

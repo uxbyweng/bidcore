@@ -1,5 +1,5 @@
 info:
-  name: GET - 200 - auctions (withouz id and token)
+  name: GET - 200 - show auctions (withouz id and token)
   type: http
   seq: 5
 

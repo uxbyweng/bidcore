@@ -33,29 +33,19 @@ export class BidsService {
       throw new ConflictException('This auction has already ended');
     }
 
-    // alle gebote für auktion aus datenbank holen
-    const bids = await this.bidsRepository.find({
-      where: { auction: { id: auctionId } },
-    });
+    // aktueller preis + anzahl gebote vom auctionsService holen
+    const bidInfo = await this.auctionsService.getBidInfo(auction);
 
-    // höchstes gebot suchen
-    let highestAmount = 0;
-    for (const bid of bids) {
-      if (bid.amountInCents > highestAmount) {
-        highestAmount = bid.amountInCents;
-      }
-    }
-
-    if (bids.length === 0) {
+    if (bidInfo.bidCount === 0) {
       // noch kein gebot da -> mindestens der startpreis
-      if (amountInCents < auction.startingPriceInCents) {
+      if (amountInCents < bidInfo.currentPriceInCents) {
         throw new ConflictException(
-          'Bid mus be equal or higher then start price',
+          'Bid must be equal to or higher than the starting price',
         );
       }
     } else {
-      // es gibt schon gebote -> muss höher sein als 'highestAmount'
-      if (amountInCents <= highestAmount) {
+      // es gibt schon gebote -> muss höher sein als das höchste gebot
+      if (amountInCents <= bidInfo.currentPriceInCents) {
         throw new ConflictException(
           'Bid must be higher than the current highest bid',
         );

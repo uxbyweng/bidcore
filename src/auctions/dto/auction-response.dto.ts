@@ -10,6 +10,7 @@ export class AuctionResponseDto {
   sellerUsername: string;
   currentPriceInCents: number;
   bidCount: number;
+  status: string;
 
   static fromEntity(auction: Auction): AuctionResponseDto {
     const dto = new AuctionResponseDto();
@@ -23,6 +24,16 @@ export class AuctionResponseDto {
     // standardwerte: noch keine gebote -> preis = startpreis
     dto.currentPriceInCents = auction.startingPriceInCents;
     dto.bidCount = 0;
+
+    // status:
+    // wenn datum vor endsAt -> "open"
+    // wenn datum gleich oder nach endsAt "closed"
+    const now = new Date();
+    if (auction.endsAt > now) {
+      dto.status = 'open';
+    } else {
+      dto.status = 'closed';
+    }
     return dto;
   }
 }

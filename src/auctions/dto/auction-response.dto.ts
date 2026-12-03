@@ -8,6 +8,8 @@ export class AuctionResponseDto {
   endsAt: Date;
   createdAt: Date;
   sellerUsername: string;
+  currentPriceInCents: number;
+  bidCount: number;
 
   static fromEntity(auction: Auction): AuctionResponseDto {
     const dto = new AuctionResponseDto();
@@ -18,6 +20,9 @@ export class AuctionResponseDto {
     dto.endsAt = auction.endsAt;
     dto.createdAt = auction.createdAt;
     dto.sellerUsername = auction.seller.username;
+    // standardwerte: noch keine gebote -> preis = startpreis
+    dto.currentPriceInCents = auction.startingPriceInCents;
+    dto.bidCount = 0;
     return dto;
   }
 }

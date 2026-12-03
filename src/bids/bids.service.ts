@@ -7,6 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Bid } from './bid.entity.js';
 import { AuctionsService } from '../auctions/auctions.service.js';
+import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class BidsService {
@@ -60,5 +61,23 @@ export class BidsService {
         );
       }
     }
+
+    // neues gebot bauen (noch nicht db)
+    const newBid = this.bidsRepository.create({
+      amountInCents: amountInCents,
+      bidder: { id: bidderId },
+      auction: { id: auctionId },
+    });
+
+    // gebot in der db speichern
+    const savedBid = await this.bidsRepository.save(newBid);
+
+    // reload, damit der bieter (eager) mit username dabei ist
+    const loadedBid = await this.bidsRepository.findOneBy({ id: savedBid.id });
+    if (loadedBid === null) {
+      throw new NotFoundException('Bid not found after saving');
+    }
+
+    return loadedBid;
   }
 }

@@ -43,4 +43,27 @@ export class AuctionsService {
     }
     return auction;
   }
+
+  // aktuellen preis für aktion ausrechenen
+  async getBidInfo(auction: Auction) {
+    // alle gebote dieser auktion holen
+    const bids = await this.bidsRepository.find({
+      where: { auction: { id: auction.id } },
+    });
+
+    // ohne gebote -> startpreis = aktueller preis
+    let currentPriceInCents = auction.startingPriceInCents;
+
+    // höchstes gebot suchen
+    for (const bid of bids) {
+      if (bid.amountInCents > currentPriceInCents) {
+        currentPriceInCents = bid.amountInCents;
+      }
+    }
+
+    // anzahl gebote = länge der liste
+    const bidCount = bids.length;
+
+    return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
+  }
 }

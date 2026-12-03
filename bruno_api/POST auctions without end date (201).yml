@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "title": "Fujifilm 100 iV",
-        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
-        "startingPriceInCents": 135000
+        "title": "Google Pixel Watch 3",
+        "description": "Smartwatch Google Pixel Watch 3, Größe 43, sogut wie neu, silbernes Armband",
+        "startingPriceInCents": 35000
       }
   auth:
     type: bearer

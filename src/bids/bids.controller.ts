@@ -5,7 +5,6 @@ import { CurrentUser } from '../auth/current-user.decorator.js';
 import { CreateBidDto } from './dto/create-bid.dto.js';
 import { BidsService } from './bids.service.js';
 
-// alle routen hier fangen mit /auctions/<id>/bids an
 @Controller()
 export class BidsController {
   constructor(private readonly bidsService: BidsService) {}

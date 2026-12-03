@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "amountInCents": 55000
+        "amountInCents": 50000
       }
   auth:
     type: bearer

@@ -6,11 +6,7 @@ import { BidsController } from './bids.controller.js';
 import { AuctionsModule } from '../auctions/auctions.module.js';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Bid]),
-    // damit wir den AuctionsService benutzen können
-    AuctionsModule,
-  ],
+  imports: [TypeOrmModule.forFeature([Bid]), AuctionsModule],
   providers: [BidsService],
   controllers: [BidsController],
 })

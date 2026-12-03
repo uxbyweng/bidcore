@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { NotFoundException } from '@nestjs/common';
 import { Auction } from './auction.entity.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
+import { Bid } from '../bids/bid.entity.js';
 
 // 3 Tage ausrechnen in Millisekunden
 const THREE_DAYS_IN_MS = 3 * 24 * 60 * 60 * 1000;
@@ -13,6 +14,8 @@ export class AuctionsService {
   constructor(
     @InjectRepository(Auction)
     private readonly auctionsRepository: Repository<Auction>,
+    @InjectRepository(Bid)
+    private readonly bidsRepository: Repository<Bid>,
   ) {}
 
   async create(dto: CreateAuctionDto, sellerId: string): Promise<Auction> {

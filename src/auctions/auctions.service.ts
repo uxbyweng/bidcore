@@ -23,17 +23,37 @@ export class AuctionsService {
       title: dto.title,
       description: dto.description,
       startingPriceInCents: dto.startingPriceInCents,
-      // Ohne endsAt endet die Auktion drei Tage nach dem Anlegen
+      // ohne endsAt endet die Auktion drei Tage nach dem Anlegen
       endsAt: dto.endsAt ?? new Date(Date.now() + THREE_DAYS_IN_MS),
       seller: { id: sellerId },
     });
     const saved = await this.auctionsRepository.save(auction);
-    // Neu laden, damit der Verkäufer (eager) mit Username dabei ist
+    // reload, damit der Verkäufer (eager) mit Username dabei ist
     return this.findOne(saved.id);
   }
 
-  findAll(): Promise<Auction[]> {
-    return this.auctionsRepository.find({ order: { createdAt: 'DESC' } });
+  async findAll(status: string | undefined): Promise<Auction[]> {
+    const now = new Date();
+
+    // abfrage für auctions-tabelle
+    const query = this.auctionsRepository
+      .createQueryBuilder('auction')
+      // verkäufer holen (sellerUsername)
+      .leftJoinAndSelect('auction.seller', 'seller');
+
+    if (status === 'closed') {
+      // beendete auktionen, die zuletzt beendete zuerst
+      query.where('auction.endsAt <= :now', { now: now });
+      query.orderBy('auction.endsAt', 'DESC');
+    } else {
+      // laufende auktionen (auch ohne status),
+      // sortiert nach 'bald endende zuerst'
+      query.where('auction.endsAt > :now', { now: now });
+      query.orderBy('auction.endsAt', 'ASC');
+    }
+
+    // an db senen
+    return query.getMany();
   }
 
   async findOne(id: string): Promise<Auction> {

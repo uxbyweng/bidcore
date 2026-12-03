@@ -25,7 +25,7 @@ export class AuctionsController {
   async findAll(
     @Query() query: FindAuctionsQueryDto,
   ): Promise<AuctionResponseDto[]> {
-    const auctions = await this.auctionsService.findAll();
+    const auctions = await this.auctionsService.findAll(query.status);
     return auctions.map((auction) => AuctionResponseDto.fromEntity(auction));
   }
 

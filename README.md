@@ -6,7 +6,7 @@ REST API for online auctions: users list items, place bids and see who won.
 
 > **Work in progress.** Progress is tracked on the [Kanban board](https://github.com/users/uxbyweng/projects/9).
 
-## Architekturentscheidungen
+## Überlegungen & Entscheidungen
 
 1. Wo sollen die Gebote leben? Im AuctionSmodule oder in einem eingenen BidsModule (src/bids) mit Bid-Entity, BidService und BidsController?
 
@@ -19,6 +19,14 @@ REST API for online auctions: users list items, place bids and see who won.
 3. Was soll für ein Preis soll bei einer Auktion ohne Gebote angezeigt werden?
 
 > Entscheidung: Der Startpreis -> currentPriceInCents = startingPriceInCents
+
+4. Refactoring-Idee im BidsService - eventuell den höchsten Preis nur an einer Stelle anstatt an drei Stellen berechnen
+
+- mit BidsService.placeBid() werden nochmal alle Gebote geholt und per Schleife der höchste Preis gesucht, obwohl AuctionsService.getBidInfo() genau das Gleiche macht.
+- in findAll() mache ich das über SQL - aber das ist gut so ...
+- Idee: placeBid() rauswerfen und einfach getBidInfo() wiederverwenden
+
+> Entscheidung: ja, machen
 
 ## Reihenfolge für Gebotsabgabe / mögliche status codes
 

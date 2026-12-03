@@ -1,0 +1,44 @@
+info:
+  name: POST - 400 - create auction (without title)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions
+  body:
+    type: json
+    data: |-
+      {
+        "title": "  ",
+        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
+        "startingPriceInCents": 135000,
+        "endsAt": "2027-01-01T20:00:00.000Z"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("auctionId", res.body.id);
+    - type: tests
+      code: |-
+        test("answers 201", () => {
+          expect(res.status).to.equal(201);
+        });
+
+        test("contains id, endsAt, createdAt and seller username", () => {
+          expect(res.body.id).to.be.a("string");
+          expect(res.body.endsAt).to.be.a("string");
+          expect(res.body.createdAt).to.be.a("string");
+          expect(res.body.sellerUsername).to.equal("ada");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

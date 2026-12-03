@@ -1,18 +1,16 @@
 info:
-  name: POST auctions without end date (201)
+  name: POST - 201 , 409, 403 - place a bid (auctions id)
   type: http
-  seq: 4
+  seq: 15
 
 http:
   method: POST
-  url: http://localhost:3000/auctions
+  url: http://localhost:3000/auctions/e0319e4e-fc7a-474d-8e11-50529608351c/bids
   body:
     type: json
     data: |-
       {
-        "title": "Fujifilm 100 iV",
-        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
-        "startingPriceInCents": 135000
+        "amountInCents": 5000
       }
   auth:
     type: bearer

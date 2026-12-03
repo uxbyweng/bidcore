@@ -1,15 +1,17 @@
 info:
-  name: POST auth register 201
+  name: GET - 200 - Auth Bearer Token
   type: http
-  seq: 1
+  seq: 4
 
 http:
-  method: POST
-  url: http://localhost:3000/auth/register/
+  method: GET
+  url: http://localhost:3000/
   body:
     type: json
     data: '{ "username": "ada", "password": "korrekt-pferd-batterie" }'
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
 
 settings:
   encodeUrl: true

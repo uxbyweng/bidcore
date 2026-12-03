@@ -1,11 +1,17 @@
 info:
-  name: GET auctions id without token 200
+  name: GET - 200 - show auction (auction id)
   type: http
-  seq: 6
+  seq: 19
 
 http:
   method: GET
-  url: http://localhost:3000/auctions/{{auctionId}}
+  url: http://localhost:3000AUCTION-ID/
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
 
 runtime:
   scripts:

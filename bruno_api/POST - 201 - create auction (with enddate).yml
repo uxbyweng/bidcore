@@ -1,7 +1,7 @@
 info:
-  name: POST auctions without title (400)
+  name: POST - 201 - create auction (with enddate)
   type: http
-  seq: 9
+  seq: 2
 
 http:
   method: POST
@@ -10,10 +10,10 @@ http:
     type: json
     data: |-
       {
-        "title": "  ",
-        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
-        "startingPriceInCents": 135000,
-        "endsAt": "2027-01-01T20:00:00.000Z"
+        "title": "Katze",
+        "description": "Bengal Katze, 5 jahre alt, schwarz",
+        "startingPriceInCents": 30000,
+        "endsAt": "2027-02-01T20:00:00.000Z"
       }
   auth:
     type: bearer

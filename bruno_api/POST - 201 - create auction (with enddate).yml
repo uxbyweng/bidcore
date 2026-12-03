@@ -1,7 +1,7 @@
 info:
-  name: POST auctions with end date (201)
+  name: POST - 201 - create auction (with enddate)
   type: http
-  seq: 10
+  seq: 2
 
 http:
   method: POST

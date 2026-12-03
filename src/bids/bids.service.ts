@@ -80,4 +80,17 @@ export class BidsService {
 
     return loadedBid;
   }
+
+  async findBids(auctionId: string) {
+    // checkenob ob auktion existiert -> wenn nicht 404
+    await this.auctionsService.findOne(auctionId);
+
+    // alle gebote der auktion holen, höchstes gebot zuerst
+    const bids = await this.bidsRepository.find({
+      where: { auction: { id: auctionId } },
+      order: { amountInCents: 'DESC' },
+    });
+
+    return bids;
+  }
 }

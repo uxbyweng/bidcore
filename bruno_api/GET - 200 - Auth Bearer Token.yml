@@ -1,20 +1,17 @@
 info:
-  name: POST auth login (ada) 200
+  name: GET - 200 - Auth Bearer Token
   type: http
-  seq: 3
+  seq: 4
 
 http:
-  method: POST
-  url: http://localhost:3000/auth/login/
+  method: GET
+  url: http://localhost:3000/
   body:
     type: json
     data: '{ "username": "ada", "password": "korrekt-pferd-batterie" }'
-  auth: inherit
-
-runtime:
-  scripts:
-    - type: after-response
-      code: bru.setVar("accessToken", res.body.accessToken);
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
 
 settings:
   encodeUrl: true

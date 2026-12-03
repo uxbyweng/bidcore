@@ -1,7 +1,7 @@
 info:
-  name: GET auctions id without token 200
+  name: GET - 200 - show auctions (of logged in seller)
   type: http
-  seq: 8
+  seq: 6
 
 http:
   method: GET

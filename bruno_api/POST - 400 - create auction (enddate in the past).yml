@@ -1,7 +1,7 @@
 info:
-  name: POST auctions endsAt in past 400
+  name: POST - 400 - create auction (enddate in the past)
   type: http
-  seq: 7
+  seq: 1
 
 http:
   method: POST

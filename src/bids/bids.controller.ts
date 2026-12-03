@@ -1,5 +1,6 @@
 import { Controller } from '@nestjs/common';
-import { Post, Body, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Post, Body, Param, ParseUUIDPipe, Get } from '@nestjs/common';
+import { Public } from '../auth/public.decorator.js';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CurrentUser } from '../auth/current-user.decorator.js';
 import { CreateBidDto } from './dto/create-bid.dto.js';
@@ -24,5 +25,21 @@ export class BidsController {
     );
     // nur die felder zurückgeben, die die api zeigen soll
     return BidResponseDto.fromEntity(bid);
+  }
+
+  // zeigealle gebote einer auktion (auch ohne token^)
+  @Public()
+  @Get('auctions/:id/bids')
+  async findBids(
+    @Param('id', ParseUUIDPipe) auctionId: string,
+  ): Promise<BidResponseDto[]> {
+    const bids = await this.bidsService.findBids(auctionId);
+
+    // jedes gebot in ein dto umwandeln (ohne passwordHash)
+    const result: BidResponseDto[] = [];
+    for (const bid of bids) {
+      result.push(BidResponseDto.fromEntity(bid));
+    }
+    return result;
   }
 }

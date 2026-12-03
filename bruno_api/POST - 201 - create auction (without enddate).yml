@@ -1,7 +1,7 @@
 info:
-  name: POST auctions without title (400)
+  name: POST - 201 - create auction (without enddate)
   type: http
-  seq: 11
+  seq: 13
 
 http:
   method: POST
@@ -10,10 +10,9 @@ http:
     type: json
     data: |-
       {
-        "title": "  ",
-        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
-        "startingPriceInCents": 135000,
-        "endsAt": "2027-01-01T20:00:00.000Z"
+        "title": "Wecker",
+        "description": "Gebraucht, analog, mit Alarm",
+        "startingPriceInCents": 1500
       }
   auth:
     type: bearer

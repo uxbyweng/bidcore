@@ -1,7 +1,7 @@
 info:
-  name: POST auth register (ada) 201
+  name: "POST - 201 - auth register (ada) "
   type: http
-  seq: 1
+  seq: 7
 
 http:
   method: POST

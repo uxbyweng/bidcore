@@ -1,16 +1,16 @@
 info:
-  name: POST bid
+  name: POST - 201 , 409, 403 - place a bid (auctions id)
   type: http
-  seq: 12
+  seq: 14
 
 http:
   method: POST
-  url: http://localhost:3000/auctions/AUKTIONS-ID/bids
+  url: http://localhost:3000/auctions/e0319e4e-fc7a-474d-8e11-50529608351c/bids
   body:
     type: json
     data: |-
       {
-        "amountInCents": 50000
+        "amountInCents": 5000
       }
   auth:
     type: bearer

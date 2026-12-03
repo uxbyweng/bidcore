@@ -1,11 +1,12 @@
 import { Controller } from '@nestjs/common';
-import { Post, Body, Get, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Post, Body, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
 import { CurrentUser } from '../auth/current-user.decorator.js';
 import { AuctionsService } from './auctions.service.js';
 import { Public } from '../auth/public.decorator.js';
+import { FindAuctionsQueryDto } from './dto/find-auctions-query.dto.js';
 
 @Controller('auctions')
 export class AuctionsController {
@@ -21,7 +22,9 @@ export class AuctionsController {
   // Alle Auktionen, auch ohne Token
   @Public()
   @Get()
-  async findAll(): Promise<AuctionResponseDto[]> {
+  async findAll(
+    @Query() query: FindAuctionsQueryDto,
+  ): Promise<AuctionResponseDto[]> {
     const auctions = await this.auctionsService.findAll();
     return auctions.map((auction) => AuctionResponseDto.fromEntity(auction));
   }

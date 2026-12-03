@@ -33,6 +33,12 @@ export class AuctionsController {
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.findOne(id);
-    return AuctionResponseDto.fromEntity(auction);
+    const bidInfo = await this.auctionsService.getBidInfo(auction);
+
+    const dto = AuctionResponseDto.fromEntity(auction);
+    // standardwerte mit den echten zahlen überschreiben
+    dto.currentPriceInCents = bidInfo.currentPriceInCents;
+    dto.bidCount = bidInfo.bidCount;
+    return dto;
   }
 }

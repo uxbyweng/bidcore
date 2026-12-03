@@ -16,6 +16,10 @@ REST API for online auctions: users list items, place bids and see who won.
 
 > Entscheidung: Bei jedem Lesen berechnen, dadurch gibt es eine einzige Wahrheit. Keine doppelten Daten. Alles ist in den geboten und es kann nichts auseionandergehen
 
+3. Was soll für ein Preis soll bei einer Auktion ohne Gebote angezeigt werden?
+
+> Entscheidung: Der Startpreis -> currentPriceInCents = startingPriceInCents
+
 ## Reihenfolge für Gebotsabgabe / mögliche status codes
 
 - 1 Auktion laden -> 404 wenn es sie nicht gibt (unbekannt)

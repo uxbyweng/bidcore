@@ -1,7 +1,7 @@
 info:
   name: POST auctions endsAt in past 400
   type: http
-  seq: 5
+  seq: 7
 
 http:
   method: POST

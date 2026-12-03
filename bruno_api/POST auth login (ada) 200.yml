@@ -1,7 +1,7 @@
 info:
-  name: POST auth login 200
+  name: POST auth login (ada) 200
   type: http
-  seq: 2
+  seq: 3
 
 http:
   method: POST

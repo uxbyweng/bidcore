@@ -1,0 +1,41 @@
+info:
+  name: POST bid
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions/AUKTIONS-ID/bids
+  body:
+    type: json
+    data: |-
+      {
+        "amountInCents": 55000
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("auctionId", res.body.id);
+    - type: tests
+      code: |-
+        test("answers 201", () => {
+          expect(res.status).to.equal(201);
+        });
+
+        test("contains id, endsAt, createdAt and seller username", () => {
+          expect(res.body.id).to.be.a("string");
+          expect(res.body.endsAt).to.be.a("string");
+          expect(res.body.createdAt).to.be.a("string");
+          expect(res.body.sellerUsername).to.equal("ada");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

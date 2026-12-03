@@ -1,7 +1,7 @@
 info:
   name: POST auctions with end date (201)
   type: http
-  seq: 8
+  seq: 10
 
 http:
   method: POST
@@ -10,10 +10,10 @@ http:
     type: json
     data: |-
       {
-        "title": "Fujifilm 100 iV",
-        "description": "Digitalkamera mit 3 Objektiven, so gut wie neu, nur 10000 Auslösungen, inkl Tasche",
-        "startingPriceInCents": 135000,
-        "endsAt": "2027-01-01T20:00:00.000Z"
+        "title": "Katze",
+        "description": "Bengal Katze, 5 jahre alt, schwarz",
+        "startingPriceInCents": 30000,
+        "endsAt": "2027-02-01T20:00:00.000Z"
       }
   auth:
     type: bearer

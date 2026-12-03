@@ -3,7 +3,7 @@ import { IsIn, IsInt, IsOptional, Min } from 'class-validator';
 
 export class FindAuctionsQueryDto {
   @IsOptional() // GET /auctions ohne parameter funktioniert weiter
-  @IsIn(['open', 'closed']) // nur "open" oder "closed"
+  @IsIn(['open', 'closed'], { message: 'status must be "open" or "closed"' })
   status?: string;
 
   // optional: höchster aktueller preis in cent

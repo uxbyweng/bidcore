@@ -25,8 +25,20 @@ export class AuctionsController {
   async findAll(
     @Query() query: FindAuctionsQueryDto,
   ): Promise<AuctionResponseDto[]> {
-    const auctions = await this.auctionsService.findAll(query.status);
-    return auctions.map((auction) => AuctionResponseDto.fromEntity(auction));
+    const results = await this.auctionsService.findAll(
+      query.status,
+      query.maxPriceInCents,
+    );
+
+    // jede auktion in ein dto umwandeln und preis + anzahl eintragen
+    const list: AuctionResponseDto[] = [];
+    for (const item of results) {
+      const dto = AuctionResponseDto.fromEntity(item.auction);
+      dto.currentPriceInCents = item.currentPriceInCents;
+      dto.bidCount = item.bidCount;
+      list.push(dto);
+    }
+    return list;
   }
 
   // Eine Auktion, auch ohne Token

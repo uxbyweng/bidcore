@@ -75,7 +75,74 @@
 
             <button type="submit">Log in</button>
         </form>
+
+        <!-- meldung nach dem login (screenreader lesen sie automatisch vor) -->
+        <p id="message" role="status"></p>
     </main>
+
+    <script>
+        // hier merken wir uns den token nach dem login (für spätere requests)
+        let accessToken = null;
+
+        // formular, button und meldung aus seite holen
+        const form = document.getElementById('login-form');
+        const button = form.querySelector('button');
+        const message = document.getElementById('message');
+
+        // wenn auf "Log in" geklickt wird
+        form.addEventListener('submit', async (event) => {
+
+            // verhindern dass die seite nicht neu lädt
+            event.preventDefault();
+
+            // felder auslesen
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // button doppelklick verhindern
+            button.disabled = true;
+            message.textContent = '';
+
+            // login an api schicken
+            const response = await fetch('/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, password: password }),
+            });
+
+            if (response.ok) {
+                // antwort lesen: { "accessToken": "eyJ..." }
+                const data = await response.json();
+                accessToken = data.accessToken;
+
+                // username aus dem token lesen
+                const usernameFromToken = getUsernameFromToken(accessToken);
+
+                // login o.k -> formular ausblenden, name anzeigen
+                form.hidden = true;
+                message.textContent = 'Logged in as ' + usernameFromToken;
+            } else {
+                // login hat nicht geklappt -> fehlermeldung, button wieder frei
+                message.textContent = 'Login failed. Please check username and password.';
+                button.disabled = false;
+            }
+        });
+
+        function getUsernameFromToken(token) {
+            // token an den punkten trennen und den mittleren teil nehmen
+            const parts = token.split('.');
+            let payload = parts[1];
+
+            // der inhalt ist "base64url" -> in normales base64 umwandeln
+            payload = payload.replaceAll('-', '+').replaceAll('_', '/');
+
+            // base64 in text umwandeln und den text als json lesen
+            const json = atob(payload);
+            const data = JSON.parse(json);
+
+            return data.username;
+        }
+    </script>
 </body>
 
 </html>

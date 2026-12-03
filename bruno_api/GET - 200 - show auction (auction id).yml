@@ -1,0 +1,37 @@
+info:
+  name: GET - 200 - show auction (auction id)
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: http://localhost:3000AUCTION-ID/
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("answers 200 without token", () => {
+          expect(res.status).to.equal(200);
+          expect(res.body.id).to.equal(bru.getVar("auctionId"));
+        });
+
+        test("endsAt is three days after createdAt", () => {
+          const diff = new Date(res.body.endsAt) - new Date(res.body.createdAt);
+          const threeDays = 3 * 24 * 60 * 60 * 1000;
+          // etwas Toleranz: endsAt setzt der Service (mit ms), createdAt die DB (SQLite: nur Sekunden)
+          expect(Math.abs(diff - threeDays)).to.be.below(2000);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -267,6 +267,11 @@
         const button = form.querySelector('button');
         const message = document.getElementById('message');
 
+        // auktions-bereich, liste und noAuctions texte aus seite holen
+        const auctionsSection = document.getElementById('auctions');
+        const auctionList = document.getElementById('auction-list');
+        const noAuctions = document.getElementById('no-auctions');
+
         // wenn auf "Log in" geklickt wird
         form.addEventListener('submit', async (event) => {
 
@@ -300,6 +305,10 @@
                     // login o.k -> formular ausblenden, name anzeigen
                     form.hidden = true;
                     message.textContent = 'Logged in as ' + usernameFromToken;
+
+                    // list emit auktionen laden und anzeigen 
+                    auctionsSection.hidden = false;
+                    await loadAuctions();
                 } else {
                     // login hat nicht geklappt -> fehlermeldung
                     message.textContent = 'Login failed. Please check username and password.';

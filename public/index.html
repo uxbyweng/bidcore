@@ -76,12 +76,12 @@
             <button type="submit">Log in</button>
         </form>
 
-        <!-- meldung nach dem login (screenreader lesen sie automatisch vor) -->
+        <!-- meldung nach dem login -->
         <p id="message" role="status"></p>
     </main>
 
     <script>
-        // hier merken wir uns den token nach dem login (für spätere requests)
+        // token merken  (nach dem login)
         let accessToken = null;
 
         // formular, button und meldung aus seite holen
@@ -127,6 +127,7 @@
                 button.disabled = false;
             }
         });
+
 
         function getUsernameFromToken(token) {
             // token an den punkten trennen und den mittleren teil nehmen

@@ -244,6 +244,18 @@
             <!-- meldung nach dem login (screenreader lesen sie automatisch vor) -->
             <p id="message" role="status"></p>
         </div>
+
+        <!-- auktionsliste  -->
+        <section id="auctions" hidden>
+            <h2>Auctions</h2>
+
+            <!-- auktionen mit javascript reinrendern -->
+            <ul id="auction-list"></ul>
+
+            <!-- meldung, wenn keine auktionen da sind -->
+            <p id="no-auctions" hidden>No auctions yet</p>
+        </section>
+
     </main>
 
     <script>

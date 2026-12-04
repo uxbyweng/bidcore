@@ -389,3 +389,46 @@ h2 {
   margin: 0;
   padding: 0 20px;
 }
+
+/* ---------- formular "edit auction" ---------- */
+.edit-card {
+  margin-bottom: 12px;
+}
+
+.edit-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+
+/* "Save" und "Cancel" nebeneinander */
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-buttons button {
+  flex: 1;
+}
+
+/* heller zweiter button (abbrechen) */
+.secondary-button {
+  background: var(--white);
+  border: 1.5px solid var(--input-border);
+}
+
+.secondary-button:hover {
+  background: var(--fog);
+}
+
+/* fehlermeldung im formular (rot), ohne text kein abstand */
+#edit-auction-message {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#edit-auction-message:not(:empty) {
+  margin-top: 12px;
+}

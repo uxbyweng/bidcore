@@ -409,7 +409,12 @@
                 } else {
                     // fehler von der api anzeigen
                     const errorData = await response.json();
-                    newAuctionMessage.textContent = errorData.message;
+                    if (Array.isArray(errorData.message)) {
+                        // mehrere fehler (vom dto) -> mit komma verbinden
+                        newAuctionMessage.textContent = errorData.message.join(', ');
+                    } else {
+                        newAuctionMessage.textContent = errorData.message;
+                    }
                 }
 
             } catch (error) {

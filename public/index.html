@@ -295,7 +295,7 @@
         // token merken  (nach dem login)
         let accessToken = null;
 
-        // formular, button und meldung aus seite holen
+        // (login) formular, button und meldung aus seite holen
         const form = document.getElementById('login-form');
         const button = form.querySelector('button');
         const message = document.getElementById('message');
@@ -304,6 +304,11 @@
         const auctionsSection = document.getElementById('auctions');
         const auctionList = document.getElementById('auction-list');
         const noAuctions = document.getElementById('no-auctions');
+
+        // (neue auction) formular eingaben aus formular holen
+        const newAuctionForm = document.getElementById('new-auction-form');
+        const newAuctionButton = newAuctionForm.querySelector('button');
+        const newAuctionMessage = document.getElementById('new-auction-message');
 
         // wenn auf "Log in" geklickt wird
         form.addEventListener('submit', async (event) => {
@@ -352,6 +357,67 @@
             } finally {
                 // egal was passiert ist: button wieder frei
                 button.disabled = false;
+            }
+        });
+
+        // wenn auf "Create auction" geklickt wird
+        newAuctionForm.addEventListener('submit', async (event) => {
+            // seite nicht neu laden
+            event.preventDefault();
+
+            // felder auslesen
+            const title = document.getElementById('new-title').value;
+            const description = document.getElementById('new-description').value;
+            const priceInEuro = document.getElementById('new-price').value;
+            const endsAt = document.getElementById('new-ends-at').value;
+
+            // euro -> cent 
+            const startingPriceInCents = Math.round(Number(priceInEuro) * 100);
+
+            // daten für die api zusammenbauen
+            const newAuction = {
+                title: title,
+                description: description,
+                startingPriceInCents: startingPriceInCents,
+            };
+
+            // enddatum mitschicken (wenn vorhanden)
+            if (endsAt !== '') {
+                newAuction.endsAt = new Date(endsAt).toISOString();
+            }
+
+            // doppelklick verhindern, alte meldung löschen
+            newAuctionButton.disabled = true;
+            newAuctionMessage.textContent = '';
+
+            try {
+                // auktion an die api schicken (inkl token)
+                const response = await fetch('/auctions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + accessToken,
+                    },
+                    body: JSON.stringify(newAuction),
+                });
+
+                if (response.ok) {
+                    // felder leeren, liste neu laden
+                    newAuctionForm.reset();
+                    newAuctionMessage.textContent = 'Auction created.';
+                    await loadAuctions();
+                } else {
+                    // fehler von der api anzeigen
+                    const errorData = await response.json();
+                    newAuctionMessage.textContent = errorData.message;
+                }
+
+            } catch (error) {
+                console.error(error);
+                newAuctionMessage.textContent = 'Could not reach the server. Please try again.';
+            } finally {
+                // button wieder frei
+                newAuctionButton.disabled = false;
             }
         });
 

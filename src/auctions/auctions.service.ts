@@ -130,7 +130,7 @@ export class AuctionsService {
     return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
   }
 
-  // checken, ob user auktion ändern/löschen darf
+  // checken, ob user auktion updaten darf
   async checkCanChange(auction: Auction, userId: string) {
     // nur der verkäufer darf  -> sonst 403
     if (auction.seller.id !== userId) {
@@ -144,19 +144,19 @@ export class AuctionsService {
     }
   }
 
-  // titel und/oder beschreibung ändern
+  // titel/beschreibung updaten
   async update(
     id: string,
     dto: UpdateAuctionDto,
     userId: string,
   ): Promise<Auction> {
-    // 1. auktion laden (gibt es sie nicht -> findOne wirft 404)
+    // auktion laden (keine auktion? -> 404)
     const auction = await this.findOne(id);
 
-    // 2. + 3. verkäufer? noch keine gebote?
+    // user = verifzirter verkäufer? noch keine gebote?
     await this.checkCanChange(auction, userId);
 
-    // 4. nur die felder ändern, die mitgeschickt wurden
+    // nur titel bzw beschreibung updaten (wenn vorhanden)
     if (dto.title !== undefined) {
       auction.title = dto.title;
     }
@@ -164,7 +164,18 @@ export class AuctionsService {
       auction.description = dto.description;
     }
 
-    // 5. speichern und zurückgeben
     return this.auctionsRepository.save(auction);
+  }
+
+  // auktion löschen
+  async remove(id: string, userId: string): Promise<void> {
+    // auktion laden (nicht da? -> 404)
+    const auction = await this.findOne(id);
+
+    // user = verifzirter verkäufer? noch keine gebote?
+    await this.checkCanChange(auction, userId);
+
+    // auktion aus db löschen
+    await this.auctionsRepository.remove(auction);
   }
 }

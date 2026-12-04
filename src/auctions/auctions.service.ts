@@ -123,9 +123,9 @@ export class AuctionsService {
 
     // höchstes gebot suchen
     let highestBid: Bid | null = null;
-    for (const bids of bids) {
+    for (const bid of bids) {
       if (highestBid === null || bid.amountInCents > highestBid.amountInCents) {
-        highestBid = bids;
+        highestBid = bid;
       }
     }
 

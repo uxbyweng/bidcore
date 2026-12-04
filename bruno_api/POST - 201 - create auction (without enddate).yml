@@ -8,11 +8,12 @@ http:
   url: http://localhost:3000/auctions
   body:
     type: json
-    data: |-
+    data: |
       {
-        "title": "Papagei",
-        "description": "Bunt, gebraucht, ohne Flügel, spricht nur Russisch, weckt einen jeden morgen um 6:33 Uhr",
-        "startingPriceInCents": 10000
+        "title": "Peugeot 403",
+        "description": "Silber, 170.000 km, unfallfrei, Allwetterreifen, Schiebedach",
+        "startingPriceInCents": 100,
+        "endsAt": "2026-12-04T16:11:00.000Z"
       }
   auth:
     type: bearer

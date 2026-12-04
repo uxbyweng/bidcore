@@ -61,11 +61,18 @@ export class AuctionsController {
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.findOne(id);
     const bidInfo = await this.auctionsService.getBidInfo(auction);
+    // console.log(bidInfo); -> { currentPriceInCents: 3000,  bidCount: 2,  highestBidderUsername: 'eva' }
 
     const dto = AuctionResponseDto.fromEntity(auction);
     // standardwerte mit den echten zahlen überschreiben
     dto.currentPriceInCents = bidInfo.currentPriceInCents;
     dto.bidCount = bidInfo.bidCount;
+
+    // gewinner (nur wenn auktion beendet is)
+    if (dto.status === 'closed') {
+      dto.winner = bidInfo.highestBidderUsername;
+    }
+
     return dto;
   }
 

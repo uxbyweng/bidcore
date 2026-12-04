@@ -1,5 +1,14 @@
 import { Controller } from '@nestjs/common';
-import { Post, Body, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
+import {
+  Post,
+  Body,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Query,
+  Patch,
+} from '@nestjs/common';
+import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
@@ -41,7 +50,7 @@ export class AuctionsController {
     return list;
   }
 
-  // Eine Auktion, auch ohne Token
+  // eine Auktion, auch ohne Token
   @Public()
   @Get(':id')
   async findOne(
@@ -55,5 +64,16 @@ export class AuctionsController {
     dto.currentPriceInCents = bidInfo.currentPriceInCents;
     dto.bidCount = bidInfo.bidCount;
     return dto;
+  }
+
+  // titel bzw beschreibung updaten (nur verkäufer, nur ohne Gebote)
+  @Patch(':id')
+  async update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateAuctionDto,
+    @CurrentUser() user: AuthUser,
+  ): Promise<AuctionResponseDto> {
+    const auction = await this.auctionsService.update(id, dto, user.id);
+    return AuctionResponseDto.fromEntity(auction);
   }
 }

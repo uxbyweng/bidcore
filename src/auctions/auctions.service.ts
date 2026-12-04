@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
+import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import { Auction } from './auction.entity.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { Bid } from '../bids/bid.entity.js';
@@ -123,5 +128,19 @@ export class AuctionsService {
     const bidCount = bids.length;
 
     return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
+  }
+
+  // checken, ob user auktion ändern/löschen darf
+  async checkCanChange(auction: Auction, userId: string) {
+    // nur der verkäufer darf  -> sonst 403
+    if (auction.seller.id !== userId) {
+      throw new ForbiddenException('Oly the seller can change this auction');
+    }
+
+    // wenn schon geboten wurde darf nichts mehr geändert werden -> 409
+    const bidInfo = await this.getBidInfo(auction);
+    if (bidInfo.bidCount > 0) {
+      throw new ConflictException('Auction already has bids');
+    }
   }
 }

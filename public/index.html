@@ -361,6 +361,41 @@
 
                     item.appendChild(priceBox);
 
+                    // eigen auktionen bearbeiten und löschen  (Stift), fremde auktionen bieten
+                    const actions = document.createElement('div');
+                    actions.className = 'auction-actions';
+
+                    if (auction.sellerUsername === currentUsername) {
+                        // meine auktion -> bearbeiten + löschen
+                        const editButton = createIconButton('pencil', 'Edit: ' + auction.title);
+                        editButton.classList.add('edit-button');
+                        actions.appendChild(editButton);
+
+                        const deleteButton = createIconButton('trash', 'Delete: ' + auction.title);
+                        deleteButton.classList.add('delete-button');
+                        actions.appendChild(deleteButton);
+                    } else {
+                        // fremde auktion
+                        actions.classList.add('bid-actions');
+
+                        const amountInput = document.createElement('input');
+                        amountInput.type = 'number';
+                        amountInput.min = '0.01';
+                        amountInput.step = '0.01';
+                        amountInput.placeholder = 'Amount in €';
+                        amountInput.className = 'bid-amount';
+                        amountInput.setAttribute('aria-label', 'Bid amount for ' + auction.title);
+                        actions.appendChild(amountInput);
+
+                        const bidButton = document.createElement('button');
+                        bidButton.type = 'button';
+                        bidButton.className = 'bid-button';
+                        bidButton.textContent = 'Place bid';
+                        actions.appendChild(bidButton);
+                    }
+
+                    item.appendChild(actions);
+
                     // fertige karte in die liste hängen
                     auctionList.appendChild(item);
                 }
@@ -445,7 +480,7 @@
 
             // icon -> in
             button.innerHTML =
-                '<svg width="20" height=""none" stroke="currentColor"stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 ICONS[iconName] +
                 '</svg>';
 

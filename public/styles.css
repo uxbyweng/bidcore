@@ -337,3 +337,55 @@ h2 {
 #list-message:not(:empty) {
   margin-bottom: 12px;
 }
+
+/* ---------- aktionen in der karte ---------- */
+.auction-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* stift + papierkorb: kleine weiße quadrate
+   (überschreibt den großen orangen button-stil von oben) */
+.icon-button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.icon-button:hover {
+  background: var(--fog);
+}
+
+.edit-button {
+  color: var(--plum);
+}
+
+.delete-button {
+  color: var(--danger);
+}
+
+/* bieten: eigene zeile unten in der karte */
+.bid-actions {
+  flex: 1 1 100%;
+}
+
+.bid-amount {
+  flex: 1;
+  min-width: 0;
+}
+
+.bid-button {
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 20px;
+}

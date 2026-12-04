@@ -306,7 +306,7 @@
                     form.hidden = true;
                     message.textContent = 'Logged in as ' + usernameFromToken;
 
-                    // list emit auktionen laden und anzeigen 
+                    // list emit auktionen laden undanzeigen 
                     auctionsSection.hidden = false;
                     await loadAuctions();
                 } else {
@@ -335,6 +335,65 @@
             const data = JSON.parse(json);
 
             return data.username;
+        }
+
+        // alle auktionen von  api holen und anzeigen
+        async function loadAuctions() {
+            try {
+                // GET /auctions braucht keinen token (ist @Public)
+                const response = await fetch('/auctions');
+                console.log(response);
+
+                if (!response.ok) {
+                    noAuctions.textContent = "Couldn't load auctions.";
+                    noAuctions.hidden = false;
+                    return;
+                }
+
+                const auctions = await response.json();
+
+                // alte einträge aus der liste löschen
+                auctionList.replaceChildren();
+
+                // keine auktionen -> text zeigen, sonst text verstecken
+                if (auctions.length === 0) {
+                    noAuctions.textContent = 'No auctions yet';
+                    noAuctions.hidden = false;
+                    return;
+                }
+                noAuctions.hidden = true;
+
+                // für jede auktion einen eintrag bauen
+                for (const auction of auctions) {
+                    const item = document.createElement('li');
+
+                    // titel
+                    const title = document.createElement('h3');
+                    title.textContent = auction.title;
+                    item.appendChild(title);
+
+                    // preis + anzahl gebote
+                    const priceLine = document.createElement('p');
+                    priceLine.textContent =
+                        'Current price: ' + formatPrice(auction.currentPriceInCents) +
+                        ' · Bids: ' + auction.bidCount;
+                    item.appendChild(priceLine);
+
+                    // enddatum + verkäufer
+                    const infoLine = document.createElement('p');
+                    infoLine.textContent =
+                        'Ends: ' + formatDate(auction.endsAt) +
+                        ' · Seller: ' + auction.sellerUsername;
+                    item.appendChild(infoLine);
+
+                    // fertigen eintrag in die liste hängen
+                    auctionList.appendChild(item);
+                }
+            } catch (error) {
+                // server nicht erreichbar
+                noAuctions.textContent = "Couldn't load auctions.";
+                noAuctions.hidden = false;
+            }
         }
     </script>
 </body>

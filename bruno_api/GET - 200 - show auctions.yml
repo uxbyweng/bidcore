@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:3000/auctions/c641e120-16a0-44ba-9b58-a7657a34fcd2
+  url: http://localhost:3000/auctions
   body:
     type: json
     data: ""

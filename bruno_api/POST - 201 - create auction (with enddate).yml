@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "title": "Porsche",
-        "description": "Braun, 70er Jahre, 276000 km",
+        "title": "Kekse",
+        "description": "100 Stück, schön krümelig, selbst gebacken",
         "startingPriceInCents": 100,
         "endsAt": "{{endsAt}}"
       }

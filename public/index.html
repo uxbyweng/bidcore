@@ -53,6 +53,32 @@
                 <span id="auction-count" class="auction-count"></span>
             </div>
 
+            <!-- fehlermeldungen zu aktionen in der liste (bieten, löschen, bearbeiten) -->
+            <p id="list-message" role="status"></p>
+
+            <!-- formular "edit auction" (erst sichtbar nach klick auf den stift) -->
+            <form id="edit-auction-form" class="card edit-card" hidden>
+                <h3>Edit auction</h3>
+
+                <div class="field">
+                    <label for="edit-title">Title</label>
+                    <input type="text" id="edit-title" maxlength="120" required />
+                </div>
+
+                <div class="field">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" rows="4" maxlength="2000" required></textarea>
+                </div>
+
+                <div class="edit-buttons">
+                    <button type="submit">Save</button>
+                    <button type="button" id="edit-cancel" class="secondary-button">Cancel</button>
+                </div>
+
+                <!-- fehlermeldung zum bearbeiten -->
+                <p id="edit-auction-message" role="status"></p>
+            </form>
+
             <!-- auktionen mit javascript reinrendern -->
             <ul id="auction-list"></ul>
 
@@ -96,6 +122,9 @@
         // token merken  (nach dem login)
         let accessToken = null;
 
+        // eingeloggten username merken (um eigene auktionen zu erkennen)
+        let currentUsername = null;
+
         // (login) formular, button und meldung aus seite holen
         const form = document.getElementById('login-form');
         const button = form.querySelector('button');
@@ -106,6 +135,18 @@
         const auctionList = document.getElementById('auction-list');
         const noAuctions = document.getElementById('no-auctions');
         const auctionCount = document.getElementById('auction-count');
+        const listMessage = document.getElementById('list-message');
+
+        // (bearbeiten) formular, felder, buttons und meldung aus seite holen
+        const editAuctionForm = document.getElementById('edit-auction-form');
+        const editTitleInput = document.getElementById('edit-title');
+        const editDescriptionInput = document.getElementById('edit-description');
+        const editSaveButton = editAuctionForm.querySelector('button[type="submit"]');
+        const editCancelButton = document.getElementById('edit-cancel');
+        const editAuctionMessage = document.getElementById('edit-auction-message');
+
+        // welche auktion wird gerade bearbeitet? (null = keine)
+        let editingAuctionId = null;
 
         // (neue auction) formular eingaben aus formular holen
         const newAuctionForm = document.getElementById('new-auction-form');
@@ -141,6 +182,9 @@
 
                     // username aus dem token lesen
                     const usernameFromToken = getUsernameFromToken(accessToken);
+                    currentUsername = usernameFromToken;
+
+                    //console.log(currentUsername);
 
                     // login o.k -> formular ausblenden, name anzeigen
                     form.hidden = true;
@@ -226,6 +270,53 @@
                 // button wieder frei
                 newAuctionButton.disabled = false;
             }
+        });
+
+        // wenn im bearbeiten-formular auf "Save" geklickt wird
+        editAuctionForm.addEventListener('submit', async (event) => {
+            // seite nicht neu laden
+            event.preventDefault();
+
+            // nur title und description schicken (mehr erlaubt die api nicht)
+            const changes = {
+                title: editTitleInput.value,
+                description: editDescriptionInput.value,
+            };
+
+            // doppelklick verhindern, alte meldung löschen
+            editSaveButton.disabled = true;
+            editAuctionMessage.textContent = '';
+
+            try {
+                const response = await fetch('/auctions/' + editingAuctionId, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + accessToken,
+                    },
+                    body: JSON.stringify(changes),
+                });
+
+                if (response.ok) {
+                    // gespeichert -> formular zu, liste neu laden
+                    stopEditing();
+                    await loadAuctions();
+                } else {
+                    // z. b. 409 "Auction already has bids"
+                    editAuctionMessage.textContent = await getErrorText(response);
+                }
+            } catch (error) {
+                console.error(error);
+                editAuctionMessage.textContent = 'Could not reach the server. Please try again.';
+            } finally {
+                // button wieder frei
+                editSaveButton.disabled = false;
+            }
+        });
+
+        // klick auf "Cancel" -> formular zu, nichts speichern
+        editCancelButton.addEventListener('click', () => {
+            stopEditing();
         });
 
         function getUsernameFromToken(token) {
@@ -351,6 +442,59 @@
 
                     item.appendChild(priceBox);
 
+                    // eigen auktionen bearbeiten und löschen  (Stift), fremde auktionen bieten
+                    const actions = document.createElement('div');
+                    actions.className = 'auction-actions';
+
+                    if (auction.sellerUsername === currentUsername) {
+                        // meine auktion -> bearbeiten + löschen,
+                        // aber nur ohne gebote (mit geboten -> api sagt sowieso 409)
+                        if (auction.bidCount === 0) {
+                            const editButton = createIconButton('pencil', 'Edit: ' + auction.title);
+                            editButton.classList.add('edit-button');
+                            actions.appendChild(editButton);
+
+                            // klick auf stift -> bearbeiten-formular öffnen
+                            editButton.addEventListener('click', () => {
+                                startEditing(auction);
+                            });
+
+                            const deleteButton = createIconButton('trash', 'Delete: ' + auction.title);
+                            deleteButton.classList.add('delete-button');
+                            actions.appendChild(deleteButton);
+
+                            // klick auf papierkorb -> löschen
+                            deleteButton.addEventListener('click', () => {
+                                deleteAuction(auction);
+                            });
+                        }
+                    } else {
+                        // fremde auktion
+                        actions.classList.add('bid-actions');
+
+                        const amountInput = document.createElement('input');
+                        amountInput.type = 'number';
+                        amountInput.min = '0.01';
+                        amountInput.step = '0.01';
+                        amountInput.placeholder = 'Amount in €';
+                        amountInput.className = 'bid-amount';
+                        amountInput.setAttribute('aria-label', 'Bid amount for ' + auction.title);
+                        actions.appendChild(amountInput);
+
+                        const bidButton = document.createElement('button');
+                        bidButton.type = 'button';
+                        bidButton.className = 'bid-button';
+                        bidButton.textContent = 'Place bid';
+                        actions.appendChild(bidButton);
+
+                        // klick auf "Place bid" -> bieten
+                        bidButton.addEventListener('click', () => {
+                            placeBid(auction, amountInput);
+                        });
+                    }
+
+                    item.appendChild(actions);
+
                     // fertige karte in die liste hängen
                     auctionList.appendChild(item);
                 }
@@ -397,12 +541,12 @@
             return minutes + 'm';
         }
 
-        // feste icons (tabler). das ist unser eigener text, keine daten von usern
-        // -> deshalb ist innerHTML hier o.k.
         const ICONS = {
             'clock': '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
             'trending-up': '<path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/>',
             'user': '<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>',
+            'pencil': '<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>',
+            'trash': '<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>',
         };
 
         // ein teil der infozeile: icon + text
@@ -422,6 +566,122 @@
             item.appendChild(label);
 
             return item;
+        }
+
+        // kleiner button mit icon (stift, papierkorb)
+        function createIconButton(iconName, label) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'icon-button';
+
+            // für screenreader: was macht der button? 
+            button.setAttribute('aria-label', label);
+
+            // icon -> in
+            button.innerHTML =
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                ICONS[iconName] +
+                '</svg>';
+
+            return button;
+        }
+
+        // auktion löschen (nach nachfrage)
+        async function deleteAuction(auction) {
+            // nachfragen – bei "abbrechen" passiert nichts
+            const isSure = confirm('Delete "' + auction.title + '"?');
+            if (!isSure) {
+                return;
+            }
+
+            // alte meldung löschen
+            listMessage.textContent = '';
+
+            try {
+                const response = await fetch('/auctions/' + auction.id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + accessToken },
+                });
+
+                if (response.ok) {
+                    // gelöscht -> liste neu laden
+                    await loadAuctions();
+                } else {
+                    // z. b. 409 "Auction already has bids"
+                    listMessage.textContent = await getErrorText(response);
+                }
+            } catch (error) {
+                console.error(error);
+                listMessage.textContent = 'Could not reach the server. Please try again.';
+            }
+        }
+
+        // bearbeiten-formular öffnen und mit den werten der auktion füllen
+        function startEditing(auction) {
+            // merken, welche auktion beim speichern geändert wird
+            editingAuctionId = auction.id;
+
+            // aktuelle werte in die felder schreiben
+            editTitleInput.value = auction.title;
+            editDescriptionInput.value = auction.description;
+            editAuctionMessage.textContent = '';
+
+            // formular zeigen und ins titel-feld springen (scrollt auch nach oben)
+            editAuctionForm.hidden = false;
+            editTitleInput.focus();
+        }
+
+        // bearbeiten-formular schließen
+        function stopEditing() {
+            editingAuctionId = null;
+            editAuctionForm.hidden = true;
+        }
+
+        // auf eine fremde auktion bieten
+        async function placeBid(auction, amountInput) {
+            // feld leer -> hinweis, nichts schicken
+            if (amountInput.value === '') {
+                listMessage.textContent = 'Please enter an amount.';
+                return;
+            }
+
+            // euro -> cent (z. b. "12.50" -> 1250)
+            const amountInCents = Math.round(Number(amountInput.value) * 100);
+
+            // alte meldung löschen
+            listMessage.textContent = '';
+
+            try {
+                const response = await fetch('/auctions/' + auction.id + '/bids', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + accessToken,
+                    },
+                    body: JSON.stringify({ amountInCents: amountInCents }),
+                });
+
+                if (response.ok) {
+                    // gebot gespeichert -> liste neu laden (neuer preis, mehr gebote)
+                    await loadAuctions();
+                } else {
+                    // z. b. 409 "zu niedrig" -> titel davor, damit man weiß, welche auktion
+                    listMessage.textContent = auction.title + ': ' + await getErrorText(response);
+                }
+            } catch (error) {
+                console.error(error);
+                listMessage.textContent = 'Could not reach the server. Please try again.';
+            }
+        }
+
+        // fehlermeldung aus der api-antwort lesen
+        // nest schickt { "message": "..." } oder { "message": ["...", "..."] }
+        async function getErrorText(response) {
+            const errorData = await response.json();
+            if (Array.isArray(errorData.message)) {
+                return errorData.message.join(', ');
+            }
+            return errorData.message;
         }
     </script>
 </body>

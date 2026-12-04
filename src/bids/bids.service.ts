@@ -8,6 +8,8 @@ import { Repository } from 'typeorm';
 import { Bid } from './bid.entity.js';
 import { AuctionsService } from '../auctions/auctions.service.js';
 import { NotFoundException } from '@nestjs/common';
+import type { AuthUser } from '../auth/auth.types.js';
+import { MyBidResponseDto } from './dto/my-bid-response.dto.js';
 
 @Injectable()
 export class BidsService {
@@ -82,5 +84,67 @@ export class BidsService {
     });
 
     return bids;
+  }
+
+  // alle auktionen, auf die der user geboten hat (jede nur einmal) + status
+  async findMyBids(user: AuthUser): Promise<MyBidResponseDto[]> {
+    // alle gebote des users holen, die auktion gleich mitladen
+    const myBids = await this.bidsRepository.find({
+      where: { bidder: { id: user.id } },
+      relations: { auction: true },
+    });
+
+    // pro auktion nur höchstes gebot behalten
+    // schlüssel = auktions-id, wert = mein höchstes gebot dort
+    const highestBidPerAuction = new Map<string, Bid>();
+    for (const bid of myBids) {
+      const savedBid = highestBidPerAuction.get(bid.auction.id);
+      if (
+        savedBid === undefined ||
+        bid.amountInCents > savedBid.amountInCents
+      ) {
+        highestBidPerAuction.set(bid.auction.id, bid);
+      }
+    }
+
+    // für jede auktion status ausrechnen
+    const now = new Date();
+    const result: MyBidResponseDto[] = [];
+
+    for (const myBid of highestBidPerAuction.values()) {
+      const auction = myBid.auction;
+
+      // wer hat insgesamt das höchste gebot?
+      const bidInfo = await this.auctionsService.getBidInfo(auction);
+      const iAmHighest = bidInfo.highestBidderUsername === user.username;
+      const hasEnded = auction.endsAt <= now;
+
+      let status = '';
+      if (hasEnded) {
+        // auktion vorbei -> gewonnen oder verloren
+        if (iAmHighest) {
+          status = 'won';
+        } else {
+          status = 'lost';
+        }
+      } else {
+        // auktion läuft -> vorne oder überboten
+        if (iAmHighest) {
+          status = 'leading';
+        } else {
+          status = 'outbid';
+        }
+      }
+
+      // eintrag bauen
+      const entry = new MyBidResponseDto();
+      entry.id = auction.id;
+      entry.title = auction.title;
+      entry.myHighestBidInCents = myBid.amountInCents;
+      entry.status = status;
+      result.push(entry);
+    }
+
+    return result;
   }
 }

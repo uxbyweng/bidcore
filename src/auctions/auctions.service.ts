@@ -143,4 +143,28 @@ export class AuctionsService {
       throw new ConflictException('Auction already has bids');
     }
   }
+
+  // titel und/oder beschreibung ändern
+  async update(
+    id: string,
+    dto: UpdateAuctionDto,
+    userId: string,
+  ): Promise<Auction> {
+    // 1. auktion laden (gibt es sie nicht -> findOne wirft 404)
+    const auction = await this.findOne(id);
+
+    // 2. + 3. verkäufer? noch keine gebote?
+    await this.checkCanChange(auction, userId);
+
+    // 4. nur die felder ändern, die mitgeschickt wurden
+    if (dto.title !== undefined) {
+      auction.title = dto.title;
+    }
+    if (dto.description !== undefined) {
+      auction.description = dto.description;
+    }
+
+    // 5. speichern und zurückgeben
+    return this.auctionsRepository.save(auction);
+  }
 }

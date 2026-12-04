@@ -447,24 +447,27 @@
                     actions.className = 'auction-actions';
 
                     if (auction.sellerUsername === currentUsername) {
-                        // meine auktion -> bearbeiten + löschen
-                        const editButton = createIconButton('pencil', 'Edit: ' + auction.title);
-                        editButton.classList.add('edit-button');
-                        actions.appendChild(editButton);
+                        // meine auktion -> bearbeiten + löschen,
+                        // aber nur ohne gebote (mit geboten -> api sagt sowieso 409)
+                        if (auction.bidCount === 0) {
+                            const editButton = createIconButton('pencil', 'Edit: ' + auction.title);
+                            editButton.classList.add('edit-button');
+                            actions.appendChild(editButton);
 
-                        // klick auf stift -> bearbeiten-formular öffnen
-                        editButton.addEventListener('click', () => {
-                            startEditing(auction);
-                        });
+                            // klick auf stift -> bearbeiten-formular öffnen
+                            editButton.addEventListener('click', () => {
+                                startEditing(auction);
+                            });
 
-                        const deleteButton = createIconButton('trash', 'Delete: ' + auction.title);
-                        deleteButton.classList.add('delete-button');
-                        actions.appendChild(deleteButton);
+                            const deleteButton = createIconButton('trash', 'Delete: ' + auction.title);
+                            deleteButton.classList.add('delete-button');
+                            actions.appendChild(deleteButton);
 
-                        // klick auf papierkorb -> löschen
-                        deleteButton.addEventListener('click', () => {
-                            deleteAuction(auction);
-                        });
+                            // klick auf papierkorb -> löschen
+                            deleteButton.addEventListener('click', () => {
+                                deleteAuction(auction);
+                            });
+                        }
                     } else {
                         // fremde auktion
                         actions.classList.add('bid-actions');

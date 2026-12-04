@@ -35,6 +35,12 @@ REST API for online auctions: users list items, place bids and see who won.
 
 > Entscheidung: Ein Papagei als App-Icon. Papagei „ruft die Gebote aus“. Farbkonzept Pflaume & Blutorange. Alle Farben und Schriften stehen als CSS-Variablen in `:root`. so hat auch das design seine single source of trueth
 
+6. bei jedem Reload muss man sich neue einloggen. das nervt.
+
+- eventuell wenn zeit noch ein Ticket schreiben und sessionStorage implementieren
+
+> Entscheidung: noch nicht final entschieden. Erst die wichtigeren dinge umsetzen und
+
 ## Reihenfolge für Gebotsabgabe / mögliche status codes
 
 - 1 Auktion laden -> 404 wenn es sie nicht gibt (unbekannt)

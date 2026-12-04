@@ -7,6 +7,9 @@ import {
   ParseUUIDPipe,
   Query,
   Patch,
+  Delete,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
@@ -75,5 +78,15 @@ export class AuctionsController {
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.update(id, dto, user.id);
     return AuctionResponseDto.fromEntity(auction);
+  }
+
+  // auktion löshen (nur verkäufer, nur ohne gebote)
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async remove(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthUser,
+  ): Promise<void> {
+    await this.auctionsService.remove(id, user.id);
   }
 }

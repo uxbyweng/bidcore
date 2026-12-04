@@ -343,6 +343,7 @@
                 // GET /auctions braucht keinen token (ist @Public)
                 const response = await fetch('/auctions');
                 console.log(response);
+                // Response {type: 'basic', url: 'http://localhost:3000/auctions', redirected: false, status: 200, ok: true, …}
 
                 if (!response.ok) {
                     noAuctions.textContent = "Couldn't load auctions.";
@@ -394,6 +395,18 @@
                 noAuctions.textContent = "Couldn't load auctions.";
                 noAuctions.hidden = false;
             }
+        }
+
+        // cent -> euro
+        function formatPrice(cents) {
+            const euros = cents / 100;
+            return new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(euros);
+        }
+
+        // datum -> text
+        function formatDate(dateText) {
+            const date = new Date(dateText);
+            return date.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
         }
     </script>
 </body>

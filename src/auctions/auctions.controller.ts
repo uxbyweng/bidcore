@@ -48,6 +48,12 @@ export class AuctionsController {
       const dto = AuctionResponseDto.fromEntity(item.auction);
       dto.currentPriceInCents = item.currentPriceInCents;
       dto.bidCount = item.bidCount;
+
+      // gewinner nur, wenn die auktion beendet ist
+      if (dto.status === 'closed') {
+        dto.winner = item.highestBidderUsername;
+      }
+
       list.push(dto);
     }
     return list;

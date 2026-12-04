@@ -19,6 +19,7 @@ export type AuctionWithBidInfo = {
   auction: Auction;
   currentPriceInCents: number;
   bidCount: number;
+  highestBidderUsername: string | null;
 };
 
 // alle infos zu einem bid einer auktion
@@ -61,6 +62,13 @@ export class AuctionsService {
     const currentPriceSql =
       'COALESCE(MAX(bid.amountInCents), auction.startingPriceInCents)';
 
+    // höchstbietender in sql: username vom höchsten gebot (ohne gebote -> null)
+    const highestBidderSql =
+      '(SELECT u.username FROM bids b2 ' +
+      'INNER JOIN users u ON u.id = b2.bidderId ' +
+      'WHERE b2.auctionId = auction.id ' +
+      'ORDER BY b2.amountInCents DESC LIMIT 1)';
+
     // abfrage für auctions-tabelle
     const query = this.auctionsRepository
       .createQueryBuilder('auction')
@@ -68,7 +76,8 @@ export class AuctionsService {
       .leftJoinAndSelect('auction.seller', 'seller') // verkäufer holen (sellerUsername)
       .leftJoin(Bid, 'bid', 'bid.auctionId = auction.id') // alle gebote der auktion dazuholen
       .addSelect(currentPriceSql, 'currentPriceInCents') // zwei extra werte von der datenbank ausrechnen lassen
-      .addSelect('COUNT(bid.id)', 'bidCount')
+      .addSelect('COUNT(bid.id)', 'bidCount') // anzahl gebote
+      .addSelect(highestBidderSql, 'highestBidderUsername') // höchstbietender hinzufügen
       // pro auktion wieder nur eine zeile
       .groupBy('auction.id')
       .addGroupBy('seller.id');
@@ -101,6 +110,7 @@ export class AuctionsService {
         auction: result.entities[i],
         currentPriceInCents: Number(result.raw[i].currentPriceInCents),
         bidCount: Number(result.raw[i].bidCount),
+        highestBidderUsername: result.raw[i].highestBidderUsername,
       });
     }
     return list;

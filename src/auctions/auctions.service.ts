@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
+import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import { Auction } from './auction.entity.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { Bid } from '../bids/bid.entity.js';
@@ -123,5 +128,54 @@ export class AuctionsService {
     const bidCount = bids.length;
 
     return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
+  }
+
+  // checken, ob user auktion updaten darf
+  async checkCanChange(auction: Auction, userId: string) {
+    // nur der verkäufer darf  -> sonst 403
+    if (auction.seller.id !== userId) {
+      throw new ForbiddenException('Oly the seller can change this auction');
+    }
+
+    // wenn schon geboten wurde darf nichts mehr geändert werden -> 409
+    const bidInfo = await this.getBidInfo(auction);
+    if (bidInfo.bidCount > 0) {
+      throw new ConflictException('Auction already has bids');
+    }
+  }
+
+  // titel/beschreibung updaten
+  async update(
+    id: string,
+    dto: UpdateAuctionDto,
+    userId: string,
+  ): Promise<Auction> {
+    // auktion laden (keine auktion? -> 404)
+    const auction = await this.findOne(id);
+
+    // user = verifzirter verkäufer? noch keine gebote?
+    await this.checkCanChange(auction, userId);
+
+    // nur titel bzw beschreibung updaten (wenn vorhanden)
+    if (dto.title !== undefined) {
+      auction.title = dto.title;
+    }
+    if (dto.description !== undefined) {
+      auction.description = dto.description;
+    }
+
+    return this.auctionsRepository.save(auction);
+  }
+
+  // auktion löschen
+  async remove(id: string, userId: string): Promise<void> {
+    // auktion laden (nicht da? -> 404)
+    const auction = await this.findOne(id);
+
+    // user = verifzirter verkäufer? noch keine gebote?
+    await this.checkCanChange(auction, userId);
+
+    // auktion aus db löschen
+    await this.auctionsRepository.remove(auction);
   }
 }

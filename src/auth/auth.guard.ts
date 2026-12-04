@@ -17,7 +17,10 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    // if route or controller has @Public() decorator, skip auth check
+    // guard läuft vor jeder Route
+    // wenn Route @Public(), darf man rein.
+    // sonst muss ist ein gültiger Token enthalten sein
+    // Signatur und Ablaufdatum checken und User aus  Token extrahieren
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
       context.getClass(),

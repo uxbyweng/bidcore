@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "title": "Wecker",
-        "description": "Gebraucht, analog, mit Alarm",
-        "startingPriceInCents": 1500
+        "title": "Papagei",
+        "description": "Bunt, gebraucht, ohne Flügel, spricht nur Russisch, weckt einen jeden morgen um 6:33 Uhr",
+        "startingPriceInCents": 10000
       }
   auth:
     type: bearer

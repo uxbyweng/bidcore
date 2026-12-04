@@ -28,16 +28,31 @@ REST API for online auctions: users list items, place bids and see who won.
 
 > Entscheidung: ja, machen
 
+5. Wie soll BidCore aussehen und wo werden Farben und Schriften festgelegt?
+
+- Alte Dinge verkaufen geht in Richtung 'Vintage'. dazu wäre ein eigener Look statt Standard-Blau cool
+- farben, schriften besser an einer stelle vorhalten und nicht verstreut im CSS
+
+> Entscheidung: Ein Papagei als App-Icon. Papagei „ruft die Gebote aus“. Farbkonzept Pflaume & Blutorange. Alle Farben und Schriften stehen als CSS-Variablen in `:root`. so hat auch das design seine single source of trueth
+
 ## Reihenfolge für Gebotsabgabe / mögliche status codes
 
 - 1 Auktion laden -> 404 wenn es sie nicht gibt (unbekannt)
 - 2 Auusschliessen dass Biieter nicht gleich Verkäufer ist -> 403
 - 3 checken ob das Auktions Enddatum erreicht ist -> wenn ja 409
-- 4 Mindestgebot ermitteln,
-  - 4.1 Wenn noch kein Gebot vorhanden dann -> gebot muss > als der startpreis sein
+- 4 Mindestgebot ermitteln, (mit getBidInfo() aus dem AuctionsService)
+  - 4.1 Wenn noch kein Gebot vorhanden dann -> gebot muss >= als der startpreis sein (genau der startpreis ist erlaubt)
   - 4.2 wenn bereits ein gebot abgeben worden ist -> gebot muss höher als das zuvor abgegebnee Gebot sein
-  - 4.3 wenn fehler (z.b. weil gebot zuniedrig ist) dann -> 400
+  - 4.3 wenn fehler (z.b. weil gebot zuniedrig ist) dann -> 409
 - 5 Gebot speichernn
+
+## Reihenfolge für Auktion ändern / löschen (PATCH / DELETE)
+
+- 1 Auktion laden -> 404 wenn es sie nicht gibt
+- 2 checken ob der user der verkäufer ist -> wenn nicht 403
+- 3 checken ob es schon gebote gibt -> wenn ja 409
+- 4 PATCH: nur title und description übernehmen und mit save() speichern -> 200
+- 4 DELETE: auktion löschen -> 204, danach gibt es 404
 
 ## Getting Started
 

@@ -15,11 +15,11 @@ export class AuthController {
     return { id: user.id, username: user.username };
   }
 
-  // POST antwortet sonst mit 201, ein Login legt aber nichts an, darum 200
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() dto: LoginDto) {
+    // checken, ob username und password wirklich Strings sind
     const accessToken = await this.authService.login(dto);
     return { accessToken };
   }

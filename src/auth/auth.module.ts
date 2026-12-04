@@ -10,7 +10,8 @@ import { UsersModule } from '../users/users.module.js';
 @Module({
   imports: [
     UsersModule,
-    // Der Schlüssel kommt aus der .env (JWT_SECRET), nicht aus dem Code
+
+    // Token (JWT_SECRET) mit geheimen Schlüssel aus der .env signieren
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

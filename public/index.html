@@ -1,25 +1,144 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BidCore – Login</title>
+    <!-- favicon: der papagei -->
+    <link rel="icon" type="image/svg+xml" href="/app/icon.svg" />
     <style>
-        body {
-            font-family: system-ui, sans-serif;
-            background: #f4f5f7;
-            color: #1a1a1a;
-            margin: 0;
-            padding: 2rem 1rem;
+        /* schriften liegen selbst in /app/fonts/ (kein google-cdn)
+           solange die dateien fehlen, greifen die fallbacks */
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('/app/fonts/bricolage-grotesque-700.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
         }
 
+        @font-face {
+            font-family: 'Bricolage Grotesque';
+            src: url('/app/fonts/bricolage-grotesque-800.woff2') format('woff2');
+            font-weight: 800;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('/app/fonts/dm-sans-400.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('/app/fonts/dm-sans-600.woff2') format('woff2');
+            font-weight: 600;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'DM Sans';
+            src: url('/app/fonts/dm-sans-700.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'DM Mono';
+            src: url('/app/fonts/dm-mono-400.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'DM Mono';
+            src: url('/app/fonts/dm-mono-500.woff2') format('woff2');
+            font-weight: 500;
+            font-display: swap;
+        }
+
+        /* farben und schriften an einer stelle (design-tokens) */
+        :root {
+            --plum: #24113A;
+            --blood-orange: #FF5A30;
+            --blood-orange-hover: #F04A20;
+            --blood-orange-dark: #C2381A;
+            --butter: #FFC93C;
+            --fog: #F4F1F8;
+            --white: #FFFFFF;
+            --muted: #6B5E7B;
+            --input-border: #8A7E99;
+            --line: #E4DDEE;
+            --vintage-fg: #8A4B00;
+            --vintage-bg: #FFE7C2;
+            --new-fg: #086458;
+            --new-bg: #D9F3EE;
+            --danger: #B4234A;
+
+            --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --font-mono: 'DM Mono', ui-monospace, monospace;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--fog);
+            color: var(--plum);
+            margin: 0;
+        }
+
+        /* spalte in der mitte */
         main {
-            max-width: 22rem;
+            max-width: 36rem;
             margin: 0 auto;
-            background: #ffffff;
-            padding: 2rem;
-            border-radius: 12px;
+            padding: 48px 16px 64px;
+        }
+
+        /* weiße login-karte */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 1px 0 var(--line), 0 16px 40px -24px rgb(36 17 58 / .35);
+        }
+
+        /* logo: icon + schriftzug nebeneinander */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .wordmark {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 30px;
+            letter-spacing: -0.02em;
+        }
+
+        /* "Core" in orange */
+        .wordmark span {
+            color: var(--blood-orange-dark);
+        }
+
+        .intro {
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 26px;
+            margin: 0 0 4px;
+        }
+
+        .intro p {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 0;
         }
 
         /* label über dem eingabefeld */
@@ -30,58 +149,105 @@
             margin-bottom: 1rem;
         }
 
+        label {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
         input,
         button {
-            font: inherit;
-            font-size: max(1rem, 1em);
-            min-height: 48px;
-            padding: 0.5rem 0.75rem;
+            font-family: inherit;
             box-sizing: border-box;
         }
 
         input {
-            border: 1px solid #767676;
-            border-radius: 6px;
+            font-size: 16px;
+            min-height: 48px;
+            padding: 0.5rem 0.75rem;
+            color: var(--plum);
+            background: var(--white);
+            border: 1.5px solid var(--input-border);
+            border-radius: 10px;
         }
 
+        /* orange button mit dunkler schrift (weiß wäre zu wenig kontrast) */
         button {
             width: 100%;
-            background: #1f4fd1;
-            color: #ffffff;
+            min-height: 52px;
+            margin-top: 0.5rem;
+            background: var(--blood-orange);
+            color: var(--plum);
+            font-size: 17px;
+            font-weight: 700;
             border: none;
-            border-radius: 6px;
+            border-radius: 12px;
             cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--blood-orange-hover);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* sichtbarer rahmen, wenn man mit der tastatur navigiert */
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--plum);
+            outline-offset: 2px;
+        }
+
+        /* meldung: nur abstand, wenn auch text drin steht */
+        #message {
+            margin: 0;
+        }
+
+        #message:not(:empty) {
+            margin-top: 24px;
         }
     </style>
 </head>
 
 <body>
     <main>
-        <!-- logo (pfad mit /app/ davor, damit er immer stimmt) -->
-        <img src="/app/logo.svg" alt="BidCore" width="200" height="48" />
-
-        <!-- login-formular -->
-        <form id="login-form" action="/auth/login" method="post">
-            <div class="field">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none"
-                    autocorrect="off" spellcheck="false" required />
+        <div class="card">
+            <!-- logo: papagei-icon + schriftzug als text, damit die schrift greift -->
+            <div class="brand">
+                <img src="/app/icon.svg" width="44" height="44" alt="" />
+                <span class="wordmark">Bid<span>Core</span></span>
             </div>
 
-            <div class="field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" autocomplete="current-password" required />
+            <div class="intro">
+                <h1>Raise your paddle.</h1>
+                <p>Log in to bid on vintage finds and brand-new items.</p>
             </div>
 
-            <button type="submit">Log in</button>
-        </form>
+            <!-- login-formular -->
+            <form id="login-form" action="/auth/login" method="post">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none"
+                        autocorrect="off" spellcheck="false" required />
+                </div>
 
-        <!-- meldung nach dem login (screenreader lesen sie automatisch vor) -->
-        <p id="message" role="status"></p>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required />
+                </div>
+
+                <button type="submit">Log in</button>
+            </form>
+
+            <!-- meldung nach dem login (screenreader lesen sie automatisch vor) -->
+            <p id="message" role="status"></p>
+        </div>
     </main>
 
     <script>
-        // hier merken wir uns den token nach dem login (für spätere requests)
+        // token merken  (nach dem login)
         let accessToken = null;
 
         // formular, button und meldung aus seite holen
@@ -103,27 +269,34 @@
             button.disabled = true;
             message.textContent = '';
 
-            // login an api schicken
-            const response = await fetch('/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: username, password: password }),
-            });
+            try {
+                // login an api schicken
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: username, password: password }),
+                });
 
-            if (response.ok) {
-                // antwort lesen: { "accessToken": "eyJ..." }
-                const data = await response.json();
-                accessToken = data.accessToken;
+                if (response.ok) {
+                    // antwort lesen: { "accessToken": "eyJ..." }
+                    const data = await response.json();
+                    accessToken = data.accessToken;
 
-                // username aus dem token lesen
-                const usernameFromToken = getUsernameFromToken(accessToken);
+                    // username aus dem token lesen
+                    const usernameFromToken = getUsernameFromToken(accessToken);
 
-                // login o.k -> formular ausblenden, name anzeigen
-                form.hidden = true;
-                message.textContent = 'Logged in as ' + usernameFromToken;
-            } else {
-                // login hat nicht geklappt -> fehlermeldung, button wieder frei
-                message.textContent = 'Login failed. Please check username and password.';
+                    // login o.k -> formular ausblenden, name anzeigen
+                    form.hidden = true;
+                    message.textContent = 'Logged in as ' + usernameFromToken;
+                } else {
+                    // login hat nicht geklappt -> fehlermeldung
+                    message.textContent = 'Login failed. Please check username and password.';
+                }
+            } catch (error) {
+                // server nicht erreichbar (z. b. kein internet, server aus)
+                message.textContent = 'Could not reach the server. Please try again.';
+            } finally {
+                // egal was passiert ist: button wieder frei
                 button.disabled = false;
             }
         });

@@ -374,6 +374,11 @@
                         const deleteButton = createIconButton('trash', 'Delete: ' + auction.title);
                         deleteButton.classList.add('delete-button');
                         actions.appendChild(deleteButton);
+
+                        // klick auf papierkorb -> löschen
+                        deleteButton.addEventListener('click', () => {
+                            deleteAuction(auction);
+                        });
                     } else {
                         // fremde auktion
                         actions.classList.add('bid-actions');
@@ -485,6 +490,46 @@
                 '</svg>';
 
             return button;
+        }
+
+        // auktion löschen (nach nachfrage)
+        async function deleteAuction(auction) {
+            // nachfragen – bei "abbrechen" passiert nichts
+            const isSure = confirm('Delete "' + auction.title + '"?');
+            if (!isSure) {
+                return;
+            }
+
+            // alte meldung löschen
+            listMessage.textContent = '';
+
+            try {
+                const response = await fetch('/auctions/' + auction.id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + accessToken },
+                });
+
+                if (response.ok) {
+                    // gelöscht -> liste neu laden
+                    await loadAuctions();
+                } else {
+                    // z. b. 409 "Auction already has bids"
+                    listMessage.textContent = await getErrorText(response);
+                }
+            } catch (error) {
+                console.error(error);
+                listMessage.textContent = 'Could not reach the server. Please try again.';
+            }
+        }
+
+        // fehlermeldung aus der api-antwort lesen
+        // nest schickt { "message": "..." } oder { "message": ["...", "..."] }
+        async function getErrorText(response) {
+            const errorData = await response.json();
+            if (Array.isArray(errorData.message)) {
+                return errorData.message.join(', ');
+            }
+            return errorData.message;
         }
     </script>
 </body>

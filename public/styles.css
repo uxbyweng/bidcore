@@ -1,326 +1,339 @@
 /* schriften liegen selbst in /app/fonts/ (kein google-cdn)
    solange die dateien fehlen, greifen die fallbacks */
 @font-face {
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/fonts/bricolage-grotesque-700.woff2') format('woff2');
-    font-weight: 700;
-    font-display: swap;
+  font-family: 'Bricolage Grotesque';
+  src: url('/app/fonts/bricolage-grotesque-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Bricolage Grotesque';
-    src: url('/app/fonts/bricolage-grotesque-800.woff2') format('woff2');
-    font-weight: 800;
-    font-display: swap;
+  font-family: 'Bricolage Grotesque';
+  src: url('/app/fonts/bricolage-grotesque-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'DM Sans';
-    src: url('/app/fonts/dm-sans-400.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'DM Sans';
+  src: url('/app/fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'DM Sans';
-    src: url('/app/fonts/dm-sans-600.woff2') format('woff2');
-    font-weight: 600;
-    font-display: swap;
+  font-family: 'DM Sans';
+  src: url('/app/fonts/dm-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'DM Sans';
-    src: url('/app/fonts/dm-sans-700.woff2') format('woff2');
-    font-weight: 700;
-    font-display: swap;
+  font-family: 'DM Sans';
+  src: url('/app/fonts/dm-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'DM Mono';
-    src: url('/app/fonts/dm-mono-400.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'DM Mono';
+  src: url('/app/fonts/dm-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'DM Mono';
-    src: url('/app/fonts/dm-mono-500.woff2') format('woff2');
-    font-weight: 500;
-    font-display: swap;
+  font-family: 'DM Mono';
+  src: url('/app/fonts/dm-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
 }
 
 /* farben und schriften an einer stelle (design-tokens) */
 :root {
-    --plum: #24113A;
-    --blood-orange: #FF5A30;
-    --blood-orange-hover: #F04A20;
-    --blood-orange-dark: #C2381A;
-    --butter: #FFC93C;
-    --fog: #F4F1F8;
-    --white: #FFFFFF;
-    --muted: #6B5E7B;
-    --input-border: #8A7E99;
-    --line: #E4DDEE;
-    --vintage-fg: #8A4B00;
-    --vintage-bg: #FFE7C2;
-    --new-fg: #086458;
-    --new-bg: #D9F3EE;
-    --danger: #B4234A;
+  --plum: #24113a;
+  --blood-orange: #ff5a30;
+  --blood-orange-hover: #f04a20;
+  --blood-orange-dark: #c2381a;
+  --butter: #ffc93c;
+  --fog: #f4f1f8;
+  --white: #ffffff;
+  --muted: #6b5e7b;
+  --input-border: #8a7e99;
+  --line: #e4ddee;
+  --vintage-fg: #8a4b00;
+  --vintage-bg: #ffe7c2;
+  --new-fg: #086458;
+  --new-bg: #d9f3ee;
+  --danger: #b4234a;
 
-    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
-    --font-mono: 'DM Mono', ui-monospace, monospace;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
 }
 
 body {
-    font-family: var(--font-body);
-    background: var(--fog);
-    color: var(--plum);
-    margin: 0;
+  font-family: var(--font-body);
+  background: var(--fog);
+  color: var(--plum);
+  margin: 0;
 }
 
 /* spalte in der mitte */
 main {
-    max-width: 36rem;
-    margin: 0 auto;
-    padding: 48px 16px 64px;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 48px 16px 64px;
 }
 
 /* weiße login-karte */
 .card {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 32px;
-    box-shadow: 0 1px 0 var(--line), 0 16px 40px -24px rgb(36 17 58 / .35);
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow:
+    0 1px 0 var(--line),
+    0 16px 40px -24px rgb(36 17 58 / 0.35);
 }
 
 /* logo: icon + schriftzug nebeneinander */
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .wordmark {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 30px;
-    letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.02em;
 }
 
 /* "Core" in orange */
 .wordmark span {
-    color: var(--blood-orange-dark);
+  color: var(--blood-orange-dark);
 }
 
 .intro {
-    margin-bottom: 24px;
+  margin-bottom: 24px;
 }
 
 h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 26px;
-    margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  margin: 0 0 4px;
 }
 
 .intro p {
-    font-size: 15px;
-    color: var(--muted);
-    margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
 }
 
 /* label über dem eingabefeld */
 .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
 }
 
 label {
-    font-weight: 600;
-    font-size: 15px;
+  font-weight: 600;
+  font-size: 15px;
 }
 
 input,
 textarea,
 button {
-    font-family: inherit;
-    box-sizing: border-box;
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
 input,
 textarea {
-    font-size: 16px;
-    min-height: 48px;
-    padding: 0.5rem 0.75rem;
-    color: var(--plum);
-    background: var(--white);
-    border: 1.5px solid var(--input-border);
-    border-radius: 10px;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  color: var(--plum);
+  background: var(--white);
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
 }
 
 /* orange button mit dunkler schrift (weiß wäre zu wenig kontrast) */
 button {
-    width: 100%;
-    min-height: 52px;
-    margin-top: 0.5rem;
-    background: var(--blood-orange);
-    color: var(--plum);
-    font-size: 17px;
-    font-weight: 700;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.5rem;
+  background: var(--blood-orange);
+  color: var(--plum);
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
 }
 
 button:hover {
-    background: var(--blood-orange-hover);
+  background: var(--blood-orange-hover);
 }
 
 button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* sichtbarer rahmen, wenn man mit der tastatur navigiert */
 input:focus-visible,
 textarea:focus-visible,
 button:focus-visible {
-    outline: 3px solid var(--plum);
-    outline-offset: 2px;
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
 }
 
 /* meldung: nur abstand, wenn auch text drin steht */
 #message {
-    margin: 0;
+  margin: 0;
 }
 
 #message:not(:empty) {
-    margin-top: 24px;
+  margin-top: 24px;
 }
 
 /* ---------- auktionsliste ---------- */
 #auctions {
-    margin-top: 32px;
+  margin-top: 32px;
 }
 
 /* überschrift "Auctions" links, anzahl rechts */
 .auctions-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 h2 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 22px;
-    margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0;
 }
 
 /* abstand vor "New auction" */
 #auctions > h2 {
-    margin: 40px 0 12px;
+  margin: 40px 0 12px;
 }
 
 .auction-count {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
 }
 
 #no-auctions {
-    color: var(--muted);
+  color: var(--muted);
 }
 
 /* liste ohne punkte, 12px abstand zwischen den karten */
 #auction-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 /* eine auktion = eine weiße karte */
 .auction {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 /* links: lot, titel, infozeile */
 .auction-info {
-    flex: 1 1 240px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .lot {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .auction-info h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 19px;
-    margin: 0;
-    /* lange titel umbrechen statt abschneiden */
-    overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin: 0;
+  /* lange titel umbrechen statt abschneiden */
+  overflow-wrap: anywhere;
 }
 
 /* infozeile: icon + text, bricht bei wenig platz um */
 .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* weniger als 1 stunde übrig -> orange und fett */
 .meta-item.ending-soon {
-    color: var(--blood-orange-dark);
-    font-weight: 600;
+  color: var(--blood-orange-dark);
+  font-weight: 600;
 }
 
 /* rechts: label + preis */
 .auction-price {
-    flex: none;
-    text-align: right;
+  flex: none;
+  text-align: right;
 }
 
 .price-label {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .price {
-    display: block;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 22px;
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 22px;
+}
+
+/* fehlermeldung über der liste (rot), ohne text kein abstand */
+#list-message {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#list-message:not(:empty) {
+  margin-bottom: 12px;
 }

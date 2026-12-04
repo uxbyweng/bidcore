@@ -39,7 +39,14 @@ REST API for online auctions: users list items, place bids and see who won.
 
 - eventuell wenn zeit noch ein Ticket schreiben und sessionStorage implementieren
 
-> Entscheidung: noch nicht final entschieden. Erst die wichtigeren dinge umsetzen und
+> Entscheidung: noch nicht final entschieden. Erst die wichtigeren dinge umsetzen
+
+7. Wie soll die neue Route heißen, wo die User ihre Gebote mit Status sehen?
+
+- Vatiante 01: GET /me/bids
+- Variante 02: GET /users/me/bids
+
+> Entscheidung: GET /me/bids -> dann könnte es später perspektivisch auf eine profil dahsboard seite aufbauen mit /me/auctions, /me/settings etc ..
 
 ## Reihenfolge für Gebotsabgabe / mögliche status codes
 

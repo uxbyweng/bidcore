@@ -6,6 +6,7 @@ import { CurrentUser } from '../auth/current-user.decorator.js';
 import { CreateBidDto } from './dto/create-bid.dto.js';
 import { BidResponseDto } from './dto/bid-response.dto.js';
 import { BidsService } from './bids.service.js';
+import { MyBidResponseDto } from './dto/my-bid-response.dto.js';
 
 @Controller()
 export class BidsController {
@@ -41,5 +42,11 @@ export class BidsController {
       result.push(BidResponseDto.fromEntity(bid));
     }
     return result;
+  }
+
+  // meine gebote: jede auktion einmal mit status (nur eingeloggt)
+  @Get('me/bids')
+  async findMyBids(@CurrentUser() user: AuthUser): Promise<MyBidResponseDto[]> {
+    return this.bidsService.findMyBids(user);
   }
 }

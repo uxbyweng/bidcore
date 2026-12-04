@@ -11,6 +11,7 @@ export class AuctionResponseDto {
   currentPriceInCents: number;
   bidCount: number;
   status: string;
+  winner: string | null;
 
   static fromEntity(auction: Auction): AuctionResponseDto {
     const dto = new AuctionResponseDto();
@@ -34,6 +35,7 @@ export class AuctionResponseDto {
     } else {
       dto.status = 'closed';
     }
+    dto.winner = null;
     return dto;
   }
 }

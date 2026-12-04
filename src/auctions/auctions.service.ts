@@ -19,6 +19,14 @@ export type AuctionWithBidInfo = {
   auction: Auction;
   currentPriceInCents: number;
   bidCount: number;
+  highestBidderUsername: string | null;
+};
+
+// alle infos zu einem bid einer auktion
+export type BidInfo = {
+  currentPriceInCents: number;
+  bidCount: number;
+  highestBidderUsername: string | null; // null = noch keine gebote
 };
 
 @Injectable()
@@ -54,6 +62,13 @@ export class AuctionsService {
     const currentPriceSql =
       'COALESCE(MAX(bid.amountInCents), auction.startingPriceInCents)';
 
+    // höchstbietender in sql: username vom höchsten gebot (ohne gebote -> null)
+    const highestBidderSql =
+      '(SELECT u.username FROM bids b2 ' +
+      'INNER JOIN users u ON u.id = b2.bidderId ' +
+      'WHERE b2.auctionId = auction.id ' +
+      'ORDER BY b2.amountInCents DESC LIMIT 1)';
+
     // abfrage für auctions-tabelle
     const query = this.auctionsRepository
       .createQueryBuilder('auction')
@@ -61,7 +76,8 @@ export class AuctionsService {
       .leftJoinAndSelect('auction.seller', 'seller') // verkäufer holen (sellerUsername)
       .leftJoin(Bid, 'bid', 'bid.auctionId = auction.id') // alle gebote der auktion dazuholen
       .addSelect(currentPriceSql, 'currentPriceInCents') // zwei extra werte von der datenbank ausrechnen lassen
-      .addSelect('COUNT(bid.id)', 'bidCount')
+      .addSelect('COUNT(bid.id)', 'bidCount') // anzahl gebote
+      .addSelect(highestBidderSql, 'highestBidderUsername') // höchstbietender hinzufügen
       // pro auktion wieder nur eine zeile
       .groupBy('auction.id')
       .addGroupBy('seller.id');
@@ -94,6 +110,7 @@ export class AuctionsService {
         auction: result.entities[i],
         currentPriceInCents: Number(result.raw[i].currentPriceInCents),
         bidCount: Number(result.raw[i].bidCount),
+        highestBidderUsername: result.raw[i].highestBidderUsername,
       });
     }
     return list;
@@ -107,27 +124,36 @@ export class AuctionsService {
     return auction;
   }
 
-  // aktuellen preis für aktion ausrechenen
-  async getBidInfo(auction: Auction) {
-    // alle gebote dieser auktion holen
+  // aktuellen preis, anzahl gebote und höchstbietenden ausrechnen
+  async getBidInfo(auction: Auction): Promise<BidInfo> {
+    // alle gebote dieser auktion holen (bieter ist eager -> username ist dabei)
     const bids = await this.bidsRepository.find({
       where: { auction: { id: auction.id } },
     });
 
-    // ohne gebote -> startpreis = aktueller preis
-    let currentPriceInCents = auction.startingPriceInCents;
-
     // höchstes gebot suchen
+    let highestBid: Bid | null = null;
     for (const bid of bids) {
-      if (bid.amountInCents > currentPriceInCents) {
-        currentPriceInCents = bid.amountInCents;
+      if (highestBid === null || bid.amountInCents > highestBid.amountInCents) {
+        highestBid = bid;
       }
     }
 
-    // anzahl gebote = länge der liste
-    const bidCount = bids.length;
+    // ohne gebote -> startpreis und kein höchstbietender
+    let currentPriceInCents = auction.startingPriceInCents;
+    let highestBidderUsername: string | null = null;
 
-    return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
+    // mit geboten -> preis und bieter vom höchsten gebot
+    if (highestBid !== null) {
+      currentPriceInCents = highestBid.amountInCents;
+      highestBidderUsername = highestBid.bidder.username;
+    }
+
+    return {
+      currentPriceInCents: currentPriceInCents,
+      bidCount: bids.length,
+      highestBidderUsername: highestBidderUsername,
+    };
   }
 
   // checken, ob user auktion updaten darf

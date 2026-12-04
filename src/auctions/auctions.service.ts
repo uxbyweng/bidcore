@@ -21,6 +21,13 @@ export type AuctionWithBidInfo = {
   bidCount: number;
 };
 
+// alle infos zu einem bid einer auktion
+export type BidInfo = {
+  currentPriceInCents: number;
+  bidCount: number;
+  highestBidderUsername: string | null; // null = noch keine gebote
+};
+
 @Injectable()
 export class AuctionsService {
   constructor(
@@ -107,27 +114,36 @@ export class AuctionsService {
     return auction;
   }
 
-  // aktuellen preis für aktion ausrechenen
-  async getBidInfo(auction: Auction) {
-    // alle gebote dieser auktion holen
+  // aktuellen preis, anzahl gebote und höchstbietenden ausrechnen
+  async getBidInfo(auction: Auction): Promise<BidInfo> {
+    // alle gebote dieser auktion holen (bieter ist eager -> username ist dabei)
     const bids = await this.bidsRepository.find({
       where: { auction: { id: auction.id } },
     });
 
-    // ohne gebote -> startpreis = aktueller preis
-    let currentPriceInCents = auction.startingPriceInCents;
-
     // höchstes gebot suchen
-    for (const bid of bids) {
-      if (bid.amountInCents > currentPriceInCents) {
-        currentPriceInCents = bid.amountInCents;
+    let highestBid: Bid | null = null;
+    for (const bids of bids) {
+      if (highestBid === null || bid.amountInCents > highestBid.amountInCents) {
+        highestBid = bids;
       }
     }
 
-    // anzahl gebote = länge der liste
-    const bidCount = bids.length;
+    // ohne gebote -> startpreis und kein höchstbietender
+    let currentPriceInCents = auction.startingPriceInCents;
+    let highestBidderUsername: string | null = null;
 
-    return { currentPriceInCents: currentPriceInCents, bidCount: bidCount };
+    // mit geboten -> preis und bieter vom höchsten gebot
+    if (highestBid !== null) {
+      currentPriceInCents = highestBid.amountInCents;
+      highestBidderUsername = highestBid.bidder.username;
+    }
+
+    return {
+      currentPriceInCents: currentPriceInCents,
+      bidCount: bids.length,
+      highestBidderUsername: highestBidderUsername,
+    };
   }
 
   // checken, ob user auktion updaten darf

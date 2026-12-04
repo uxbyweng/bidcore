@@ -211,6 +211,129 @@
         #message:not(:empty) {
             margin-top: 24px;
         }
+
+        /* ---------- auktionsliste ---------- */
+        #auctions {
+            margin-top: 32px;
+        }
+
+        /* überschrift "Auctions" links, anzahl rechts */
+        .auctions-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        /* abstand vor "New auction" */
+        #auctions > h2 {
+            margin: 40px 0 12px;
+        }
+
+        .auction-count {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        #no-auctions {
+            color: var(--muted);
+        }
+
+        /* liste ohne punkte, 12px abstand zwischen den karten */
+        #auction-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* eine auktion = eine weiße karte */
+        .auction {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* links: lot, titel, infozeile */
+        .auction-info {
+            flex: 1 1 240px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .lot {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .auction-info h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 19px;
+            margin: 0;
+            /* lange titel umbrechen statt abschneiden */
+            overflow-wrap: anywhere;
+        }
+
+        /* infozeile: icon + text, bricht bei wenig platz um */
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 14px;
+            margin: 0;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* weniger als 1 stunde übrig -> orange und fett */
+        .meta-item.ending-soon {
+            color: var(--blood-orange-dark);
+            font-weight: 600;
+        }
+
+        /* rechts: label + preis */
+        .auction-price {
+            flex: none;
+            text-align: right;
+        }
+
+        .price-label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .price {
+            display: block;
+            font-family: var(--font-mono);
+            font-weight: 500;
+            font-size: 22px;
+        }
     </style>
 </head>
 
@@ -249,8 +372,12 @@
         </div>
 
         <!-- auktionsliste  -->
-        <section id="auctions" hidden>
-            <h2>Auctions</h2>
+        <section id="auctions" aria-labelledby="auctions-title" hidden>
+            <!-- überschrift + anzahl der auktionen ("5 lots") -->
+            <div class="auctions-header">
+                <h2 id="auctions-title">Auctions</h2>
+                <span id="auction-count" class="auction-count"></span>
+            </div>
 
             <!-- auktionen mit javascript reinrendern -->
             <ul id="auction-list"></ul>
@@ -304,6 +431,7 @@
         const auctionsSection = document.getElementById('auctions');
         const auctionList = document.getElementById('auction-list');
         const noAuctions = document.getElementById('no-auctions');
+        const auctionCount = document.getElementById('auction-count');
 
         // (neue auction) formular eingaben aus formular holen
         const newAuctionForm = document.getElementById('new-auction-form');
@@ -460,6 +588,13 @@
                 // alte einträge aus der liste löschen
                 auctionList.replaceChildren();
 
+                // anzahl neben der überschrift, z. b. "5 lots"
+                if (auctions.length === 1) {
+                    auctionCount.textContent = '1 lot';
+                } else {
+                    auctionCount.textContent = auctions.length + ' lots';
+                }
+
                 // keine auktionen -> text zeigen, sonst text verstecken
                 if (auctions.length === 0) {
                     noAuctions.textContent = 'No auctions yet';
@@ -468,30 +603,81 @@
                 }
                 noAuctions.hidden = true;
 
-                // für jede auktion einen eintrag bauen
-                for (const auction of auctions) {
+                // für jede auktion eine karte bauen
+                for (let i = 0; i < auctions.length; i++) {
+                    const auction = auctions[i];
+
                     const item = document.createElement('li');
+                    item.className = 'auction';
+
+                    // ----- links: lot, titel, infozeile -----
+                    const info = document.createElement('div');
+                    info.className = 'auction-info';
+
+                    // "LOT 001" = position in der liste (die id ist eine lange uuid)
+                    const lot = document.createElement('span');
+                    lot.className = 'lot';
+                    lot.textContent = 'LOT ' + String(i + 1).padStart(3, '0');
+                    info.appendChild(lot);
 
                     // titel
                     const title = document.createElement('h3');
                     title.textContent = auction.title;
-                    item.appendChild(title);
+                    info.appendChild(title);
 
-                    // preis + anzahl gebote
-                    const priceLine = document.createElement('p');
-                    priceLine.textContent =
-                        'Current price: ' + formatPrice(auction.currentPriceInCents) +
-                        ' · Bids: ' + auction.bidCount;
-                    item.appendChild(priceLine);
+                    // infozeile
+                    const meta = document.createElement('p');
+                    meta.className = 'meta';
 
-                    // enddatum + verkäufer
-                    const infoLine = document.createElement('p');
-                    infoLine.textContent =
-                        'Ends: ' + formatDate(auction.endsAt) +
-                        ' · Seller: ' + auction.sellerUsername;
-                    item.appendChild(infoLine);
+                    // 1. restzeit + enddatum, z. b. "ends in 2d 5h (07/12/2026, 15:24)"
+                    const timeText = 'ends in ' + formatTimeLeft(auction.endsAt) + ' (' + formatDate(auction.endsAt) + ')';
+                    const timeItem = createMetaItem('clock', timeText);
+                    // weniger als 1 stunde übrig -> hervorheben
+                    const msLeft = new Date(auction.endsAt) - new Date();
+                    if (msLeft < 60 * 60 * 1000) {
+                        timeItem.classList.add('ending-soon');
+                    }
+                    meta.appendChild(timeItem);
 
-                    // fertigen eintrag in die liste hängen
+                    // 2. anzahl gebote
+                    let bidsText = '';
+                    if (auction.bidCount === 0) {
+                        bidsText = 'no bids yet';
+                    } else if (auction.bidCount === 1) {
+                        bidsText = '1 bid';
+                    } else {
+                        bidsText = auction.bidCount + ' bids';
+                    }
+                    meta.appendChild(createMetaItem('trending-up', bidsText));
+
+                    // 3. verkäufer
+                    meta.appendChild(createMetaItem('user', 'by ' + auction.sellerUsername));
+
+                    info.appendChild(meta);
+                    item.appendChild(info);
+
+                    // ----- rechts: label + preis -----
+                    const priceBox = document.createElement('div');
+                    priceBox.className = 'auction-price';
+
+                    // ohne gebote -> "starting price", sonst "current bid"
+                    const priceLabel = document.createElement('span');
+                    priceLabel.className = 'price-label';
+                    if (auction.bidCount === 0) {
+                        priceLabel.textContent = 'starting price';
+                    } else {
+                        priceLabel.textContent = 'current bid';
+                    }
+                    priceBox.appendChild(priceLabel);
+
+                    const price = document.createElement('span');
+                    price.className = 'price';
+                    price.textContent = formatPrice(auction.currentPriceInCents);
+                    priceBox.appendChild(price);
+
+                    item.appendChild(priceBox);
+
+                    // fertige karte in die liste hängen
                     auctionList.appendChild(item);
                 }
             } catch (error) {
@@ -511,6 +697,57 @@
         function formatDate(dateText) {
             const date = new Date(dateText);
             return date.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+        }
+
+        // restzeit als kurzer text: "3d", "1d 6h", "2h 14m", "18m"
+        function formatTimeLeft(endsAtText) {
+            const msLeft = new Date(endsAtText) - new Date();
+            if (msLeft <= 0) {
+                return '0m';
+            }
+
+            const totalMinutes = Math.floor(msLeft / 60000);
+            const days = Math.floor(totalMinutes / (60 * 24));
+            const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+            const minutes = totalMinutes % 60;
+
+            if (days >= 3) {
+                return days + 'd';
+            }
+            if (days >= 1) {
+                return days + 'd ' + hours + 'h';
+            }
+            if (hours >= 1) {
+                return hours + 'h ' + minutes + 'm';
+            }
+            return minutes + 'm';
+        }
+
+        // feste icons (tabler). das ist unser eigener text, keine daten von usern
+        // -> deshalb ist innerHTML hier o.k.
+        const ICONS = {
+            'clock': '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
+            'trending-up': '<path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/>',
+            'user': '<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>',
+        };
+
+        // ein teil der infozeile: icon + text
+        function createMetaItem(iconName, text) {
+            const item = document.createElement('span');
+            item.className = 'meta-item';
+
+            // icon (fest, von uns)
+            item.innerHTML =
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                ICONS[iconName] +
+                '</svg>';
+
+            // text (kann von usern kommen -> textContent!)
+            const label = document.createElement('span');
+            label.textContent = text;
+            item.appendChild(label);
+
+            return item;
         }
     </script>
 </body>

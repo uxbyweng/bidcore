@@ -96,6 +96,9 @@
         // token merken  (nach dem login)
         let accessToken = null;
 
+        // eingeloggten username merken (um eigene auktionen zu erkennen)
+        let currentUsername = null;
+
         // (login) formular, button und meldung aus seite holen
         const form = document.getElementById('login-form');
         const button = form.querySelector('button');
@@ -141,6 +144,7 @@
 
                     // username aus dem token lesen
                     const usernameFromToken = getUsernameFromToken(accessToken);
+                    currentUsername = usernameFromToken;
 
                     // login o.k -> formular ausblenden, name anzeigen
                     form.hidden = true;

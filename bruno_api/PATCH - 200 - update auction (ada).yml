@@ -5,7 +5,7 @@ info:
 
 http:
   method: PATCH
-  url: http://localhost:3000/auctions/07976743-2717-4761-bcfe-307120425b88
+  url: http://localhost:3000/auctions/{{auctionId}}
   body:
     type: json
     data: |-

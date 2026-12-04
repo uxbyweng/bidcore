@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3000/auctions/e0319e4e-fc7a-474d-8e11-50529608351c/bids
+  url: http://localhost:3000/auctions/{{auctionId}}/bids
   body:
     type: json
     data: |-
@@ -18,8 +18,6 @@ http:
 
 runtime:
   scripts:
-    - type: after-response
-      code: bru.setVar("auctionId", res.body.id);
     - type: tests
       code: |-
         test("answers 201", () => {

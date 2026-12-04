@@ -1,5 +1,5 @@
 info:
-  name: GET - 200 - show auction (auction id)
+  name: GET - 200 - show auctions
   type: http
   seq: 19
 

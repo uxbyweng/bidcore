@@ -397,6 +397,11 @@
                         bidButton.className = 'bid-button';
                         bidButton.textContent = 'Place bid';
                         actions.appendChild(bidButton);
+
+                        // klick auf "Place bid" -> bieten
+                        bidButton.addEventListener('click', () => {
+                            placeBid(auction, amountInput);
+                        });
                     }
 
                     item.appendChild(actions);
@@ -515,6 +520,43 @@
                 } else {
                     // z. b. 409 "Auction already has bids"
                     listMessage.textContent = await getErrorText(response);
+                }
+            } catch (error) {
+                console.error(error);
+                listMessage.textContent = 'Could not reach the server. Please try again.';
+            }
+        }
+
+        // auf eine fremde auktion bieten
+        async function placeBid(auction, amountInput) {
+            // feld leer -> hinweis, nichts schicken
+            if (amountInput.value === '') {
+                listMessage.textContent = 'Please enter an amount.';
+                return;
+            }
+
+            // euro -> cent (z. b. "12.50" -> 1250)
+            const amountInCents = Math.round(Number(amountInput.value) * 100);
+
+            // alte meldung löschen
+            listMessage.textContent = '';
+
+            try {
+                const response = await fetch('/auctions/' + auction.id + '/bids', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + accessToken,
+                    },
+                    body: JSON.stringify({ amountInCents: amountInCents }),
+                });
+
+                if (response.ok) {
+                    // gebot gespeichert -> liste neu laden (neuer preis, mehr gebote)
+                    await loadAuctions();
+                } else {
+                    // z. b. 409 "zu niedrig" -> titel davor, damit man weiß, welche auktion
+                    listMessage.textContent = auction.title + ': ' + await getErrorText(response);
                 }
             } catch (error) {
                 console.error(error);

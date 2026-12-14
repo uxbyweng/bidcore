@@ -1,17 +1,39 @@
 import Link from 'next/link';
-import { getAuction, getBids } from '@/lib/api';
+import { ApiError, getAuction, getBids } from '@/lib/api';
 import { formatDate, formatPrice } from '@/lib/format';
 import { Countdown } from '@/components/countdown';
+import { notFound } from 'next/navigation';
+import type { Auction, Bid } from '@/lib/types';
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
 };
 
+// uuid: 8-4-4-4-12 zeichen aus 0-9 und a-f
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export default async function AuctionPage({ params }: AuctionPageProps) {
   const { id } = await params;
 
-  // beide anfragen gleichzeitig starten
-  const [auction, bids] = await Promise.all([getAuction(id), getBids(id)]);
+  // keine uuid (z.b. /auctions/abc) -> gar nicht erst die api fragen
+  if (!UUID_PATTERN.test(id)) {
+    notFound();
+  }
+
+  let auction: Auction;
+  let bids: Bid[];
+
+  try {
+    [auction, bids] = await Promise.all([getAuction(id), getBids(id)]);
+  } catch (error) {
+    // api kennt auktion nicht -> not-found-seite
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    // alles andere (api aus, 500, ...) -> weiter an error.tsx
+    throw error;
+  }
 
   const isClosed = auction.status === 'closed';
 

@@ -16,6 +16,10 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
+  afterEach(async () => {
+    await app.close();
+  });
+
   it('GET / gibt es nicht mehr (404)', () => {
     return request(app.getHttpServer()).get('/').expect(404);
   });

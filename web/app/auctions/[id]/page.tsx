@@ -34,6 +34,12 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
     resultText = 'Ended without bids';
   }
 
+  // meldung ohne gebote
+  let noBidsText = 'No bids yet. Be the first to bid';
+  if (isClosed) {
+    noBidsText = 'No bids were placed.';
+  }
+
   return (
     <main className="mx-auto max-w-3xl p-8">
       {/* Link zurück zu allen Auktionen */}
@@ -65,6 +71,46 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
         <dt className="text-muted-foreground">{endLabel}</dt>
         <dd>{formatDate(auction.endsAt)}</dd>
       </dl>
+      <section aria-labelledby="bids-title" className="mt-10">
+        <h2 id="bids-title" className="text-2xl font-bold">
+          Bid history
+        </h2>
+
+        {bids.length === 0 ? (
+          <p className="mt-4 rounded-2xl border border-dashed p-6 text-center text-muted-foreground">
+            {noBidsText}
+          </p>
+        ) : (
+          <table className="mt-4 w-full text-left">
+            <thead className="text-sm text-muted-foreground">
+              <tr>
+                <th scope="col" className="py-2 font-normal">
+                  Bidder
+                </th>
+                <th scope="col" className="py-2 font-normal">
+                  Amount
+                </th>
+                <th scope="col" className="py-2 font-normal">
+                  Time
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {bids.map((bid) => (
+                <tr key={bid.id} className="border-t">
+                  <td className="py-2">{bid.bidderUsername}</td>
+                  <td className="py-2 font-mono">
+                    {formatPrice(bid.amountInCents)}
+                  </td>
+                  <td className="py-2 text-sm text-muted-foreground">
+                    {formatDate(bid.createdAt)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
     </main>
   );
 }

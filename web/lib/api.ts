@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Auction, AuctionStatus } from '@/lib/types';
+import type { Auction, AuctionStatus, Bid } from '@/lib/types';
 
 // http-status- error codes (404, 401, 500, ...)
 export class ApiError extends Error {
@@ -62,4 +62,9 @@ export async function getAuctions(status?: AuctionStatus): Promise<Auction[]> {
 // GET /auctions/:id
 export async function getAuction(id: string): Promise<Auction> {
   return request<Auction>('/auctions/' + encodeURIComponent(id));
+}
+
+// GET /auctions/:id/bids
+export async function getBids(auctionId: string): Promise<Bid[]> {
+  return request<Bid[]>('/auctions/' + encodeURIComponent(auctionId) + '/bids');
 }

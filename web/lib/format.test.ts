@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatPrice } from './format';
+import { formatDate, formatPrice, formatTimeLeft } from './format';
 
 describe('formatPrice', () => {
   it('turns cents into euros with two decimals', () => {
@@ -22,5 +22,21 @@ describe('formatPrice', () => {
 describe('formatDate', () => {
   it('shows month, day and year', () => {
     expect(formatDate('2026-12-17T12:12:37.703Z')).toContain('Dec 17, 2026');
+  });
+});
+
+describe('formatTimeLeft', () => {
+  it('shows days, hours, minutes and seconds', () => {
+    // 2 tage + 4 stunden + 12 minuten + 5 sekunden
+    const ms = (2 * 86400 + 4 * 3600 + 12 * 60 + 5) * 1000;
+    expect(formatTimeLeft(ms)).toBe('2d 4h 12m 05s');
+  });
+
+  it('leaves out days when there are none', () => {
+    expect(formatTimeLeft((3 * 3600 + 7) * 1000)).toBe('3h 0m 07s');
+  });
+
+  it('shows only minutes and seconds under an hour', () => {
+    expect(formatTimeLeft(65 * 1000)).toBe('1m 05s');
   });
 });

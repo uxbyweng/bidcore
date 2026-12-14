@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAuction, getBids } from '@/lib/api';
 import { formatDate, formatPrice } from '@/lib/format';
+import { Countdown } from '@/components/countdown';
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
@@ -70,6 +71,14 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
 
         <dt className="text-muted-foreground">{endLabel}</dt>
         <dd>{formatDate(auction.endsAt)}</dd>
+        {!isClosed && (
+          <>
+            <dt className="text-muted-foreground">Time left</dt>
+            <dd className="font-mono">
+              <Countdown endsAt={auction.endsAt} />
+            </dd>
+          </>
+        )}
       </dl>
       <section aria-labelledby="bids-title" className="mt-10">
         <h2 id="bids-title" className="text-2xl font-bold">

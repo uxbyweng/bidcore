@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { connection } from 'next/server';
 import { AuctionCard } from '@/components/auction-card';
 import { buttonVariants } from '@/components/ui/button';
 import { getAuctions } from '@/lib/api';
@@ -11,9 +10,6 @@ type HomeProps = {
 
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
-
-  // seite bei jeder anfrage neu erzeugen
-  await connection();
 
   // beendete auktionen (mit closed)
   let status: AuctionStatus = 'open';

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAuction } from '@/lib/api';
+import { getAuction, getBids } from '@/lib/api';
 import { formatDate, formatPrice } from '@/lib/format';
 
 type AuctionPageProps = {
@@ -8,7 +8,9 @@ type AuctionPageProps = {
 
 export default async function AuctionPage({ params }: AuctionPageProps) {
   const { id } = await params;
-  const auction = await getAuction(id);
+
+  // beide anfragen gleichzeitig starten
+  const [auction, bids] = await Promise.all([getAuction(id), getBids(id)]);
 
   const isClosed = auction.status === 'closed';
 

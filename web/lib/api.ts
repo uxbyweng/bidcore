@@ -13,19 +13,45 @@ export class ApiError extends Error {
   }
 }
 
+// optionen für anfragen ohne GET
+type RequestOptions = {
+  method?: string;
+  body?: unknown;
+};
+
 // helper function fur alle api anfragen
-async function request<T>(path: string): Promise<T> {
+async function request<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
   console.log('API request:', getBaseUrl() + path);
+
   // wenn eingeloggt: token mitschicken
   const headers: Record<string, string> = {};
   const token = await getToken();
+
   if (token) {
     headers['Authorization'] = 'Bearer ' + token;
     console.log('API auth: with token', token.slice(0, 12) + '...'); // TEST
   } else {
     console.log('API auth: no token'); // TEST
   }
-  const response = await fetch(getBaseUrl() + path, { headers });
+
+  // standard ist GET
+  let method = 'GET';
+  if (options.method) {
+    method = options.method;
+  }
+
+  // body (json) mitschicken
+  let body: string | undefined = undefined;
+  if (options.body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(options.body);
+  }
+
+  const response = await fetch(getBaseUrl() + path, { method, headers, body });
+
   console.log('API response status:', response.status);
 
   if (!response.ok) {
@@ -77,4 +103,19 @@ export async function getAuction(id: string): Promise<Auction> {
 // GET /auctions/:id/bids
 export async function getBids(auctionId: string): Promise<Bid[]> {
   return request<Bid[]>('/auctions/' + encodeURIComponent(auctionId) + '/bids');
+}
+
+type LoginResponse = {
+  accessToken: string;
+};
+
+// POST /auth/login
+export async function login(
+  username: string,
+  password: string,
+): Promise<LoginResponse> {
+  return request<LoginResponse>('/auth/login', {
+    method: 'POST',
+    body: { username, password },
+  });
 }

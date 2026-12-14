@@ -10,5 +10,7 @@ export default defineConfig({
     include: ['**/*.spec.ts'],
     // tests in next.js app in web/
     exclude: ['**/node_modules/**', 'web/**'],
+    // kein fehler, solange es (noch) keine unit tests gibt
+    passWithNoTests: true,
   },
 });

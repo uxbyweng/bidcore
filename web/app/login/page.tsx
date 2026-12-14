@@ -1,25 +1,18 @@
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { getUsername } from '@/lib/session';
+import { AuthPageLayout } from '@/components/auth-page-layout';
+import { redirectIfSignedIn } from '@/lib/session';
 import { LoginForm } from './login-form';
 
 export default async function LoginPage() {
-  // eingeloggte user auf startseite umleiten
-  const username = await getUsername();
-  if (username) {
-    redirect('/');
-  }
+  await redirectIfSignedIn();
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="text-3xl font-bold">Sign in</h1>
-      <p className="mt-2 text-muted-foreground">
-        No account yet?{' '}
-        <Link href="/register" className="underline">
-          Sign up
-        </Link>
-      </p>
+    <AuthPageLayout
+      title="Sign in"
+      question="No account yet?"
+      linkText="Sign up"
+      linkHref="/register"
+    >
       <LoginForm />
-    </main>
+    </AuthPageLayout>
   );
 }

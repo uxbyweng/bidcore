@@ -11,6 +11,9 @@ type HomeProps = {
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
 
+  // künstliche zeitverzögerung (2 sek.) um skeleton loading zu testen
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
   // beendete auktionen (mit closed)
   let status: AuctionStatus = 'open';
   if (params.status === 'closed') {

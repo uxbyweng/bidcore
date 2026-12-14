@@ -58,3 +58,8 @@ export async function getAuctions(status?: AuctionStatus): Promise<Auction[]> {
 
   return request<Auction[]>(path);
 }
+
+// GET /auctions/:id
+export async function getAuction(id: string): Promise<Auction> {
+  return request<Auction>('/auctions/' + encodeURIComponent(id));
+}

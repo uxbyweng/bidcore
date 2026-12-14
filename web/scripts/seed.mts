@@ -2,7 +2,7 @@
 // Run it with: npm run seed (reads BIDCORE_API_URL from .env.local)
 // It only uses the public HTTP API, no direct database access.
 
-const apiUrl = process.env.RETROBID_API_URL ?? 'http://localhost:4000';
+const apiUrl = process.env.BIDCORE_API_URL ?? 'http://localhost:4000';
 const password = 'retro-demo-password';
 
 type Listing = {

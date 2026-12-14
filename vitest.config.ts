@@ -8,5 +8,7 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
+    // tests in next.js app in web/
+    exclude: ['**/node_modules/**', 'web/**'],
   },
 });

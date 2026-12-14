@@ -1,25 +1,18 @@
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { getUsername } from '@/lib/session';
+import { AuthPageLayout } from '@/components/auth-page-layout';
+import { redirectIfSignedIn } from '@/lib/session';
 import { RegisterForm } from './register-form';
 
 export default async function RegisterPage() {
-  // wer schon eingeloggt ist, braucht kein neues konto
-  const username = await getUsername();
-  if (username) {
-    redirect('/');
-  }
+  await redirectIfSignedIn();
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="text-3xl font-bold">Create an account</h1>
-      <p className="mt-2 text-muted-foreground">
-        Already have an account?{' '}
-        <Link href="/login" className="underline">
-          Sign in
-        </Link>
-      </p>
+    <AuthPageLayout
+      title="Create an account"
+      question="Already have an account?"
+      linkText="Sign in"
+      linkHref="/login"
+    >
       <RegisterForm />
-    </main>
+    </AuthPageLayout>
   );
 }

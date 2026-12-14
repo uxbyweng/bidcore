@@ -1,5 +1,6 @@
 import 'server-only';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 const COOKIE_NAME = 'bidcore_session';
 const ONE_HOUR_IN_SECONDS = 60 * 60;
@@ -67,5 +68,13 @@ export async function getUsername(): Promise<string | null> {
   } catch {
     // kein gültiges json -> wie nicht eingeloggt behandeln
     return null;
+  }
+}
+
+// eingeloggte user auf startseite umleiten
+export async function redirectIfSignedIn() {
+  const username = await getUsername();
+  if (username) {
+    redirect('/');
   }
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { formatDate, formatPrice } from '@/lib/format';
 import type { Auction } from '@/lib/types';
 
@@ -42,7 +43,11 @@ export function AuctionCard({ auction }: AuctionCardProps) {
     <article className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card px-5 py-4">
       {/* links: titel, verkäufer, ende, gebote */}
       <div className="min-w-0 flex-[1_1_240px] space-y-1.5">
-        <h3 className="text-lg font-bold">{auction.title}</h3>
+        <h3 className="text-lg font-bold">
+          <Link href={'/auctions/' + auction.id} className="hover:underline">
+            {auction.title}
+          </Link>
+        </h3>
         <p className="text-sm text-muted-foreground">
           by {auction.sellerUsername}
         </p>

@@ -4,6 +4,8 @@ import { buttonVariants } from '@/components/ui/button';
 import { getAuctions } from '@/lib/api';
 import type { AuctionStatus } from '@/lib/types';
 
+import { getUsername } from '@/lib/session';
+
 type HomeProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
@@ -11,8 +13,10 @@ type HomeProps = {
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
 
+  console.log('Signed in as:', await getUsername()); // TEST
+
   // künstliche zeitverzögerung (2 sek.) um skeleton loading zu testen
-  //  await new Promise((resolve) => setTimeout(resolve, 2000));
+  // await new Promise((resolve) => setTimeout(resolve, 2000));
 
   // beendete auktionen (mit closed)
   let status: AuctionStatus = 'open';

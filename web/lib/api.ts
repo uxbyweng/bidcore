@@ -1,0 +1,60 @@
+import 'server-only';
+import type { Auction, AuctionStatus } from '@/lib/types';
+
+// http-status- error codes (404, 401, 500, ...)
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+// helper function fur alle api anfragen
+async function request<T>(path: string): Promise<T> {
+  console.log('API request:', getBaseUrl() + path);
+  const response = await fetch(getBaseUrl() + path);
+  console.log('API response status:', response.status);
+
+  if (!response.ok) {
+    let message = response.statusText; //  { message: '...' } oder { message: ['...', '...'] }
+
+    try {
+      const body = await response.json();
+      if (Array.isArray(body.message)) {
+        message = body.message.join(', ');
+      } else if (body.message) {
+        message = body.message;
+      }
+    } catch {
+      // wenn kein json -> statusText behalten
+    }
+
+    throw new ApiError(response.status, message);
+  }
+
+  return response.json();
+}
+
+function getBaseUrl(): string {
+  const baseUrl = process.env.BIDCORE_API_URL;
+
+  if (!baseUrl) {
+    throw new Error('BIDCORE_API_URL is not set');
+  }
+
+  return baseUrl;
+}
+
+// GET /auctions bzw /auctions?status=open
+export async function getAuctions(status?: AuctionStatus): Promise<Auction[]> {
+  let path = '/auctions';
+
+  if (status) {
+    path = path + '?status=' + status;
+  }
+
+  return request<Auction[]>(path);
+}

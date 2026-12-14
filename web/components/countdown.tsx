@@ -10,7 +10,7 @@ type CountdownProps = {
 export function Countdown({ endsAt }: CountdownProps) {
   const endTime = new Date(endsAt).getTime();
 
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     // jede sekunde aktualisieren

@@ -2,8 +2,6 @@ import { Module, ValidationPipe } from '@nestjs/common';
 import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuctionsModule } from './auctions/auctions.module.js';
@@ -29,9 +27,7 @@ import { BidsModule } from './bids/bids.module.js';
     AuctionsModule,
     BidsModule,
   ],
-  controllers: [AppController],
   providers: [
-    AppService,
     {
       // Prüft jeden Request-Body gegen sein DTO
       provide: APP_PIPE,

@@ -24,17 +24,12 @@ async function request<T>(
   path: string,
   options: RequestOptions = {},
 ): Promise<T> {
-  console.log('API request:', getBaseUrl() + path);
-
   // wenn eingeloggt: token mitschicken
   const headers: Record<string, string> = {};
   const token = await getToken();
 
   if (token) {
     headers['Authorization'] = 'Bearer ' + token;
-    console.log('API auth: with token', token.slice(0, 12) + '...'); // TEST
-  } else {
-    console.log('API auth: no token'); // TEST
   }
 
   // standard ist GET
@@ -51,8 +46,6 @@ async function request<T>(
   }
 
   const response = await fetch(getBaseUrl() + path, { method, headers, body });
-
-  console.log('API response status:', response.status);
 
   if (!response.ok) {
     let message = response.statusText; //  { message: '...' } oder { message: ['...', '...'] }

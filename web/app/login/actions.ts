@@ -32,7 +32,10 @@ export async function signIn(
     await setSession(result.accessToken);
   } catch (error) {
     // falsches passwort
-    if (error instanceof ApiError && error.st === 400) {
+    if (
+      error instanceof ApiError &&
+      (error.status === 401 || error.status === 400)
+    ) {
       return { error: 'Invalid username or password.', username };
     }
 

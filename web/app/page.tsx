@@ -22,6 +22,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   console.log('API URL:', process.env.BIDCORE_API_URL);
   const auctions = await getAuctions(status);
+  // const auctions: Auction[] = []; // TEST: leere liste
   console.log('Auctions:', auctions.length);
 
   // count

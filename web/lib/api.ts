@@ -1,4 +1,5 @@
 import 'server-only';
+import { getToken } from '@/lib/session';
 import type { Auction, AuctionStatus, Bid } from '@/lib/types';
 
 // http-status- error codes (404, 401, 500, ...)
@@ -15,7 +16,16 @@ export class ApiError extends Error {
 // helper function fur alle api anfragen
 async function request<T>(path: string): Promise<T> {
   console.log('API request:', getBaseUrl() + path);
-  const response = await fetch(getBaseUrl() + path);
+  // wenn eingeloggt: token mitschicken
+  const headers: Record<string, string> = {};
+  const token = await getToken();
+  if (token) {
+    headers['Authorization'] = 'Bearer ' + token;
+    console.log('API auth: with token', token.slice(0, 12) + '...'); // TEST
+  } else {
+    console.log('API auth: no token'); // TEST
+  }
+  const response = await fetch(getBaseUrl() + path, { headers });
   console.log('API response status:', response.status);
 
   if (!response.ok) {

@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { ApiError, login } from '@/lib/api';
-import { setSession } from '@/lib/session';
+import { deleteSession, setSession } from '@/lib/session';
 
 export type LoginState = {
   error: string | null;
@@ -43,5 +43,11 @@ export async function signIn(
     return { error: 'Sign-in is not available later.', username };
   }
 
+  redirect('/');
+}
+
+// abmelden: cookie löschen und zur startseite
+export async function signOut() {
+  await deleteSession();
   redirect('/');
 }

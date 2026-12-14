@@ -1,7 +1,10 @@
 import { Button } from '@/components/ui/button';
+import { getAuctions } from '@/lib/api';
 
-export default function Home() {
+export default async function Home() {
   console.log('API URL:', process.env.BIDCORE_API_URL);
+  const auctions = await getAuctions('open');
+  console.log('Open auctions:', auctions.length);
 
   return (
     <main className="mx-auto max-w-3xl p-8">

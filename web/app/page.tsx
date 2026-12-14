@@ -11,6 +11,9 @@ type HomeProps = {
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
 
+  // künstliche zeitverzögerung (2 sek.) um skeleton loading zu testen
+  //  await new Promise((resolve) => setTimeout(resolve, 2000));
+
   // beendete auktionen (mit closed)
   let status: AuctionStatus = 'open';
   if (params.status === 'closed') {
@@ -19,6 +22,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   console.log('API URL:', process.env.BIDCORE_API_URL);
   const auctions = await getAuctions(status);
+  // const auctions: Auction[] = []; // TEST: leere liste
   console.log('Auctions:', auctions.length);
 
   // count
@@ -34,6 +38,12 @@ export default async function Home({ searchParams }: HomeProps) {
     openVariant = 'default';
   } else {
     closedVariant = 'default';
+  }
+
+  // meldung bei leerer liste
+  let emptyText = 'No open auctions right now. Check back soon.';
+  if (status === 'closed') {
+    emptyText = 'No auctions have ended yet.';
   }
 
   return (
@@ -63,13 +73,19 @@ export default async function Home({ searchParams }: HomeProps) {
           Auctions
         </h2>
         <p className="mt-1 text-muted-foreground">{countText}</p>
-        <ul className="mt-4 space-y-3">
-          {auctions.map((auction) => (
-            <li key={auction.id}>
-              <AuctionCard auction={auction} />
-            </li>
-          ))}
-        </ul>
+        {auctions.length === 0 ? (
+          <p className="mt-4 rounded-2xl border border-dashed p-8 text-center text-muted-foreground">
+            {emptyText}
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {auctions.map((auction) => (
+              <li key={auction.id}>
+                <AuctionCard auction={auction} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </main>
   );

@@ -1,6 +1,6 @@
-// Fills a running RetroBid API with demo users, auctions, and bids.
-// Run it with: node scripts/seed.mts
-// It only uses the HTTP API, so it works with every backend that follows the RetroBid contract.
+// Fills a running bidcore API with demo users, auctions, and bids.
+// Run it with: npm run seed (reads BIDCORE_API_URL from .env.local)
+// It only uses the public HTTP API, no direct database access.
 
 const apiUrl = process.env.RETROBID_API_URL ?? 'http://localhost:4000';
 const password = 'retro-demo-password';

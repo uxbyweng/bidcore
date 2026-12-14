@@ -1,33 +1,68 @@
-import { connection } from 'next/server';
+import Link from 'next/link';
 import { AuctionCard } from '@/components/auction-card';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { getAuctions } from '@/lib/api';
+import type { AuctionStatus } from '@/lib/types';
 
-export default async function Home() {
-  // seite bei jeder anfrage neu erzeugen
-  await connection();
+type HomeProps = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
+
+export default async function Home({ searchParams }: HomeProps) {
+  const params = await searchParams;
+
+  // beendete auktionen (mit closed)
+  let status: AuctionStatus = 'open';
+  if (params.status === 'closed') {
+    status = 'closed';
+  }
 
   console.log('API URL:', process.env.BIDCORE_API_URL);
-  const auctions = await getAuctions('open');
-  console.log('Open auctions:', auctions.length);
+  const auctions = await getAuctions(status);
+  console.log('Auctions:', auctions.length);
 
-  // einzahl / mehrzahl
-  let countText = auctions.length + ' open auctions';
-  if (auctions.length === 1) {
-    countText = '1 open auction';
+  // count
+  let countText = auctions.length + ' open auctions right now';
+  if (status === 'closed') {
+    countText = auctions.length + ' ended auctions';
+  }
+
+  // filter
+  let openVariant: 'default' | 'outline' = 'outline';
+  let closedVariant: 'default' | 'outline' = 'outline';
+  if (status === 'open') {
+    openVariant = 'default';
+  } else {
+    closedVariant = 'default';
   }
 
   return (
     <main className="mx-auto max-w-3xl p-8">
       <h1 className="text-3xl font-bold">BidCore</h1>
       <p className="mt-2 text-muted-foreground">Raise your paddle.</p>
-      <p className="mt-6 text-lg">{countText} right now</p>
-      <Button className="mt-6">Browse auctions</Button>
 
-      <section aria-labelledby="auctions-title" className="mt-10">
+      <nav aria-label="Auction status" className="mt-6 flex gap-2">
+        <Link
+          href="/"
+          aria-current={status === 'open'}
+          className={buttonVariants({ variant: openVariant })}
+        >
+          Open
+        </Link>
+        <Link
+          href="/?status=closed"
+          aria-current={status === 'closed'}
+          className={buttonVariants({ variant: closedVariant })}
+        >
+          Ended
+        </Link>
+      </nav>
+
+      <section aria-labelledby="auctions-title" className="mt-8">
         <h2 id="auctions-title" className="text-2xl font-bold">
           Auctions
         </h2>
+        <p className="mt-1 text-muted-foreground">{countText}</p>
         <ul className="mt-4 space-y-3">
           {auctions.map((auction) => (
             <li key={auction.id}>

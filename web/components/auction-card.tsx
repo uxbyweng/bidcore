@@ -6,10 +6,20 @@ type AuctionCardProps = {
 };
 
 export function AuctionCard({ auction }: AuctionCardProps) {
-  // beo '0' geboten startpreis anzeigen
+  const isClosed = auction.status === 'closed';
+
+  // label
   let priceLabel = 'current bid';
   if (auction.bidCount === 0) {
     priceLabel = 'starting price';
+  } else if (isClosed) {
+    priceLabel = 'final price';
+  }
+
+  // end text
+  let endText = 'Ends ' + formatDate(auction.endsAt);
+  if (isClosed) {
+    endText = 'Ended ' + formatDate(auction.endsAt);
   }
 
   // einzahl / mehrzahl
@@ -18,6 +28,14 @@ export function AuctionCard({ auction }: AuctionCardProps) {
     bidsText = 'no bids yet';
   } else if (auction.bidCount === 1) {
     bidsText = '1 bid';
+  }
+
+  // ergebnis nur bei beendeten auktionen
+  let resultText = '';
+  if (isClosed && auction.winner) {
+    resultText = 'Won by ' + auction.winner;
+  } else if (isClosed) {
+    resultText = 'Ended without bids';
   }
 
   return (
@@ -29,8 +47,9 @@ export function AuctionCard({ auction }: AuctionCardProps) {
           by {auction.sellerUsername}
         </p>
         <p className="text-sm text-muted-foreground">
-          Ends {formatDate(auction.endsAt)} · {bidsText}
+          {endText} · {bidsText}
         </p>
+        {resultText && <p className="text-sm font-semibold">{resultText}</p>}
       </div>
 
       {/* rechts: preis */}

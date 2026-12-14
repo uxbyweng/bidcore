@@ -36,20 +36,19 @@ Then log in at http://localhost:3000/app/.
 
 ## API routes
 
-| Method   | Path                 | Token | What it does                                                         |
-| -------- | -------------------- | ----- | -------------------------------------------------------------------- |
-| `POST`   | `/auth/register`     | no    | Create a user (password min. 15 characters)                          |
-| `POST`   | `/auth/login`        | no    | Returns `{ accessToken }`, valid for 1 hour                          |
+| Method   | Path                 | Token | What it does                                                           |
+| -------- | -------------------- | ----- | ---------------------------------------------------------------------- |
+| `POST`   | `/auth/register`     | no    | Create a user (password min. 15 characters)                            |
+| `POST`   | `/auth/login`        | no    | Returns `{ accessToken }`, valid for 1 hour                            |
 | `GET`    | `/auctions`          | no    | Running auctions. Filters: `?status=open\|closed`, `?maxPriceInCents=` |
-| `GET`    | `/auctions/:id`      | no    | One auction with current price, bid count, status and winner         |
-| `POST`   | `/auctions`          | yes   | Create an auction (runs 3 days if no `endsAt` is given)              |
-| `PATCH`  | `/auctions/:id`      | yes   | Change title/description (seller only, no bids yet)                  |
-| `DELETE` | `/auctions/:id`      | yes   | Delete an auction (seller only, no bids yet)                         |
-| `GET`    | `/auctions/:id/bids` | no    | All bids of an auction, highest first                                |
-| `POST`   | `/auctions/:id/bids` | yes   | Place a bid `{ amountInCents }`                                      |
-| `GET`    | `/me/bids`           | yes   | My auctions with status `leading`, `outbid`, `won` or `lost`         |
-| `GET`    | `/`                  | yes   | Hello World from the Nest starter                                    |
-| `GET`    | `/app/`              | no    | Web client (static files from `public/`)                             |
+| `GET`    | `/auctions/:id`      | no    | One auction with current price, bid count, status and winner           |
+| `POST`   | `/auctions`          | yes   | Create an auction (runs 3 days if no `endsAt` is given)                |
+| `PATCH`  | `/auctions/:id`      | yes   | Change title/description (seller only, no bids yet)                    |
+| `DELETE` | `/auctions/:id`      | yes   | Delete an auction (seller only, no bids yet)                           |
+| `GET`    | `/auctions/:id/bids` | no    | All bids of an auction, highest first                                  |
+| `POST`   | `/auctions/:id/bids` | yes   | Place a bid `{ amountInCents }`                                        |
+| `GET`    | `/me/bids`           | yes   | My auctions with status `leading`, `outbid`, `won` or `lost`           |
+| `GET`    | `/app/`              | no    | Web client (static files from `public/`)                               |
 
 Token = `Authorization: Bearer <accessToken>`. All prices are whole cents (`2500` = 25,00 €).
 

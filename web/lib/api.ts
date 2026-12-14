@@ -119,3 +119,14 @@ export async function login(
     body: { username, password },
   });
 }
+
+// POST /auth/register
+export async function register(
+  username: string,
+  password: string,
+): Promise<void> {
+  await request('/auth/register', {
+    method: 'POST',
+    body: { username, password },
+  });
+}

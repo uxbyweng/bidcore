@@ -1,7 +1,12 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // fetch-anfragen an die api im terminal anzeigen
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
   turbopack: {
     // next.js app liegt in web/, nicht im hauptordner (dort wo die api liegt)
     root: __dirname,

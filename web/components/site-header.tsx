@@ -9,8 +9,12 @@ export async function SiteHeader() {
   return (
     <header className="border-b bg-card">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-8 py-4">
-        <Link href="/" className="text-xl font-bold">
-          BidCore
+        <Link
+          href="/"
+          aria-label="BidCore home"
+          className="font-heading text-2xl font-extrabold tracking-tight"
+        >
+          Bid<span className="text-blood-orange-dark">Core</span>
         </Link>
 
         <nav aria-label="Account" className="flex items-center gap-3">

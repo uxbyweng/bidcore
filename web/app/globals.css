@@ -36,6 +36,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  /* orange als textfarbe (wordmark) */
+  --color-blood-orange-dark: var(--blood-orange-dark);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -80,6 +83,7 @@
   /* buttons */
   --primary: var(--blood-orange);
   --primary-foreground: var(--plum);
+  --primary-hover: var(--blood-orange-hover);
 
   /* ruhige flächen */
   --secondary: var(--fog);

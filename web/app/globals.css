@@ -152,7 +152,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
@@ -160,4 +160,18 @@
   html {
     @apply font-sans;
   }
+
+  /* alle headlines in display-schrift */
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+/* fokus-rahmen für tastatur-nutzer, 
+extra außerhalb von @layer, damit er "outline-none" overruled */
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
 }

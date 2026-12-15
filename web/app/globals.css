@@ -171,6 +171,12 @@
   h3 {
     @apply font-heading;
   }
+
+  /* hand-cursor für alle buttons  */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* fokus-rahmen für tastatur-nutzer, 

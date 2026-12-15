@@ -24,6 +24,12 @@ export async function SiteHeader() {
         <nav aria-label="Account" className="flex items-center gap-1 sm:gap-3">
           {username ? (
             <>
+              <Link
+                href="/auctions/new"
+                className={buttonVariants({ size: 'sm' })}
+              >
+                New listing
+              </Link>
               <span className="text-sm text-muted-foreground">
                 Signed in as{' '}
                 <strong className="text-foreground">{username}</strong>

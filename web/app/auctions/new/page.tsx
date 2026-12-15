@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { requireSignIn } from '@/lib/session';
+import { ListingForm } from './listing-form';
 
 export const metadata: Metadata = {
   title: 'New listing | BidCore',
@@ -16,7 +17,7 @@ export default async function NewAuctionPage() {
         Describe your item and set a starting price.
       </p>
 
-      {/* formular platzhalter*/}
+      <ListingForm />
     </main>
   );
 }

@@ -78,3 +78,11 @@ export async function redirectIfSignedIn() {
     redirect('/');
   }
 }
+
+// gäste auf login-seite umleiten
+export async function requireSignIn() {
+  const username = await getUsername();
+  if (!username) {
+    redirect('/login');
+  }
+}

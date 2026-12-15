@@ -43,3 +43,11 @@ export function formatTimeLeft(ms: number): string {
   }
   return minutes + 'm ' + secondsText + 's';
 }
+
+// funktion zum texte kürzen: ("pixel_pete_the_collector", 12) -> "pixel_pete_t…"
+export function truncateText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+  return text.slice(0, maxLength) + '…';
+}

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatPrice, formatTimeLeft } from './format';
+import {
+  formatDate,
+  formatPrice,
+  formatTimeLeft,
+  truncateText,
+} from './format';
 
 describe('formatPrice', () => {
   it('turns cents into euros with two decimals', () => {
@@ -38,5 +43,19 @@ describe('formatTimeLeft', () => {
 
   it('shows only minutes and seconds under an hour', () => {
     expect(formatTimeLeft(65 * 1000)).toBe('1m 05s');
+  });
+});
+
+describe('truncateText', () => {
+  it('keeps short text', () => {
+    expect(truncateText('karsten', 12)).toBe('karsten');
+  });
+
+  it('keeps text with exactly the max length', () => {
+    expect(truncateText('retro_rita12', 12)).toBe('retro_rita12');
+  });
+
+  it('cuts after the max length and adds an ellipsis', () => {
+    expect(truncateText('pixel_pete_the_collector', 12)).toBe('pixel_pete_t…');
   });
 });

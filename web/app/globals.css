@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -49,38 +49,70 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* bidcore brand-farben */
+  --plum: #24113a;
+  --blood-orange: #ff5a30;
+  --blood-orange-hover: #f04a20;
+  --blood-orange-dark: #c2381a;
+  --butter: #ffc93c;
+  --fog: #f4f1f8;
+  --white: #ffffff;
+  --muted-text: #6b5e7b;
+  --input-border: #8a7e99;
+  --line: #e4ddee;
+  --danger: #b4234a;
+
+  /* seite */
+  --background: var(--fog);
+  --foreground: var(--plum);
+  --card: var(--white);
+  --card-foreground: var(--plum);
+  --popover: var(--white);
+  --popover-foreground: var(--plum);
+
+  /* cards und popover */
+  --card: var(--white);
+  --card-foreground: var(--plum);
+  --popover: var(--white);
+  --popover-foreground: var(--plum);
+
+  /* buttons */
+  --primary: var(--blood-orange);
+  --primary-foreground: var(--plum);
+
+  /* ruhige flächen */
+  --secondary: var(--fog);
+  --secondary-foreground: var(--plum);
+  --muted: var(--fog);
+  --muted-foreground: var(--muted-text);
+
+  /* akzent */
+  --accent: var(--butter);
+  --accent-foreground: var(--plum);
+
+  /* fehler */
+  --destructive: var(--danger);
+
+  /* linien, eingabefelder, fokus */
+  --border: var(--line);
+  --input: var(--input-border);
+  --ring: var(--plum);
+
+  /* diagramme und sidebar */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--plum);
+  --sidebar-primary: var(--blood-orange);
+  --sidebar-primary-foreground: var(--plum);
+  --sidebar-accent: var(--fog);
+  --sidebar-accent-foreground: var(--plum);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--plum);
 }
 
 .dark {

@@ -1,34 +1,56 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { checkBid } from '@/lib/bid-rules';
 import { formatPrice } from '@/lib/format';
+import { submitBid } from './actions';
 
 type BidFormValues = {
   amount: string;
 };
 
 type BidFormProps = {
+  auctionId: string;
   minimumInCents: number;
 };
 
-export function BidForm({ minimumInCents }: BidFormProps) {
+export function BidForm({ auctionId, minimumInCents }: BidFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<BidFormValues>({
     defaultValues: {
       amount: '',
     },
   });
 
-  // wenn gebot ok
-  function onSubmit(values: BidFormValues) {
-    console.log('valid bid:', values); // TEST
+  // fehler von dapi
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  // wenn gebot ok -> an die server function schicken
+  async function onSubmit(values: BidFormValues) {
+    setServerError(null);
+
+    const result = await submitBid(auctionId, values.amount);
+
+    if (result.error) {
+      // abgelehnt -> grund anzeigen, eingabe stehen lassen
+      setServerError(result.error);
+    } else {
+      // geklappt -> feld leeren
+      reset();
+    }
+  }
+
+  let buttonText = 'Place bid';
+  if (isSubmitting) {
+    buttonText = 'Placing…';
   }
 
   return (
@@ -36,7 +58,6 @@ export function BidForm({ minimumInCents }: BidFormProps) {
       <div className="space-y-1.5">
         <Label htmlFor="amount">Your bid (€)</Label>
 
-        {/* feld und button nebeneinander */}
         <div className="flex gap-2">
           <Input
             id="amount"
@@ -48,8 +69,8 @@ export function BidForm({ minimumInCents }: BidFormProps) {
               validate: (value) => checkBid(value, minimumInCents),
             })}
           />
-          <Button type="submit" size="lg">
-            Place bid
+          <Button type="submit" size="lg" disabled={isSubmitting}>
+            {buttonText}
           </Button>
         </div>
 
@@ -59,6 +80,11 @@ export function BidForm({ minimumInCents }: BidFormProps) {
         {errors.amount && (
           <p id="amount-error" className="text-sm text-destructive">
             {errors.amount.message}
+          </p>
+        )}
+        {serverError && (
+          <p role="alert" className="text-sm text-destructive">
+            {serverError}
           </p>
         )}
       </div>

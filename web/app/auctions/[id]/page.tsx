@@ -92,7 +92,9 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
     bidArea = null;
   } else {
     // eingeloggt, fremde auktion -> formular
-    bidArea = <BidForm minimumInCents={getMinimumBid(auction)} />;
+    bidArea = (
+      <BidForm auctionId={auction.id} minimumInCents={getMinimumBid(auction)} />
+    );
   }
 
   return (

@@ -32,22 +32,27 @@ export function BidForm({ minimumInCents }: BidFormProps) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="mt-4 space-y-3"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4">
       <div className="space-y-1.5">
         <Label htmlFor="amount">Your bid (€)</Label>
-        <Input
-          id="amount"
-          inputMode="decimal"
-          aria-invalid={errors.amount !== undefined}
-          aria-describedby="amount-hint amount-error"
-          {...register('amount', {
-            validate: (value) => checkBid(value, minimumInCents),
-          })}
-        />
+
+        {/* feld und button nebeneinander */}
+        <div className="flex gap-2">
+          <Input
+            id="amount"
+            inputMode="decimal"
+            className="h-9 w-40"
+            aria-invalid={errors.amount !== undefined}
+            aria-describedby="amount-hint amount-error"
+            {...register('amount', {
+              validate: (value) => checkBid(value, minimumInCents),
+            })}
+          />
+          <Button type="submit" size="lg">
+            Place bid
+          </Button>
+        </div>
+
         <p id="amount-hint" className="text-sm text-muted-foreground">
           Minimum bid: {formatPrice(minimumInCents)}
         </p>
@@ -57,9 +62,6 @@ export function BidForm({ minimumInCents }: BidFormProps) {
           </p>
         )}
       </div>
-      <Button type="submit" size="lg" className="w-full">
-        Place bid
-      </Button>
     </form>
   );
 }

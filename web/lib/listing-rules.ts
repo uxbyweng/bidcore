@@ -4,6 +4,9 @@
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 2000;
 
+// "19", "19.9", "19,99"
+export const PRICE_PATTERN = /^\d+([.,]\d{1,2})?$/;
+
 // rückgabe: true = ok, text = error
 type RuleResult = true | string;
 
@@ -32,9 +35,7 @@ export function checkPrice(value: string): RuleResult {
     return 'Starting price is required';
   }
 
-  // nur ziffern
-  const pricePattern = /^\d+([.,]\d{1,2})?$/;
-  if (!pricePattern.test(text)) {
+  if (!PRICE_PATTERN.test(text)) {
     return 'Enter a price like 19.99';
   }
 

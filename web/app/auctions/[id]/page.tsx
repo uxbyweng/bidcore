@@ -4,6 +4,11 @@ import { formatDate, formatPrice } from '@/lib/format';
 import { Countdown } from '@/components/countdown';
 import { notFound } from 'next/navigation';
 import type { Auction, Bid } from '@/lib/types';
+import type { ReactNode } from 'react';
+import { buttonVariants } from '@/components/ui/button';
+import { getMinimumBid } from '@/lib/bid-rules';
+import { getUsername } from '@/lib/session';
+import { BidForm } from './bid-form';
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
@@ -63,6 +68,33 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
     noBidsText = 'No bids were placed.';
   }
 
+  // eingeloggter user (nur zur anzeige, die api prüft selbst)
+  const username = await getUsername();
+  const isSeller = username === auction.sellerUsername;
+
+  // "place a bid"
+  let bidArea: ReactNode = null;
+  if (isClosed) {
+    // beendet -> nichts
+    bidArea = null;
+  } else if (!username) {
+    // gast -> link zum login
+    bidArea = (
+      <Link
+        href="/login"
+        className={buttonVariants({ size: 'lg', className: 'mt-4 w-full' })}
+      >
+        Sign in to bid
+      </Link>
+    );
+  } else if (isSeller) {
+    // eigene auktion -> kein formular
+    bidArea = null;
+  } else {
+    // eingeloggt, fremde auktion -> formular
+    bidArea = <BidForm minimumInCents={getMinimumBid(auction)} />;
+  }
+
   return (
     <main className="mx-auto max-w-3xl p-8">
       {/* Link zurück zu allen Auktionen */}
@@ -102,6 +134,19 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
           </>
         )}
       </dl>
+
+      {bidArea && (
+        <section
+          aria-labelledby="place-bid-title"
+          className="mt-8 rounded-2xl border bg-card p-5"
+        >
+          <h2 id="place-bid-title" className="text-xl font-bold">
+            Place a bid
+          </h2>
+          {bidArea}
+        </section>
+      )}
+
       <section aria-labelledby="bids-title" className="mt-10">
         <h2 id="bids-title" className="text-2xl font-bold">
           Bid history

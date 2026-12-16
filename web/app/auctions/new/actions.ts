@@ -35,13 +35,27 @@ export async function createListing(
 
   let newId: string;
 
-  const auction = await createAuction({
-    title: input.title,
-    description: input.description,
-    startingPriceInCents: toCents(input.startingPrice),
-    endsAt: endsAt,
-  });
-  newId = auction.id;
+  try {
+    const auction = await createAuction({
+      title: input.title,
+      description: input.description,
+      startingPriceInCents: toCents(input.startingPrice),
+      endsAt: endsAt,
+    });
+    newId = auction.id;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      // token abgelaufen
+      if (error.status === 401) {
+        return { error: 'Your session has expired. Please sign in again.' };
+      }
+      // sonst: grund  der api anzeigen
+      return { error: error.message };
+    }
+
+    // api nicht erreichbar
+    return { error: 'Could not create the listing. Please try again later.' };
+  }
 
   // startseite neu laden, damit liste neue auktion zeigt
   revalidatePath('/');

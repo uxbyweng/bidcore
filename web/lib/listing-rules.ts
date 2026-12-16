@@ -64,3 +64,11 @@ export function checkEndDate(
   }
   return true;
 }
+
+// euro startpreis in cent umrechnen: "19,99" -> 1999
+export function toCents(value: string): number {
+  const text = value.trim().replace(',', '.');
+  const euros = Number(text);
+
+  return Math.round(euros * 100);
+}

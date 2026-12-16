@@ -139,3 +139,14 @@ export async function createAuction(data: NewAuction): Promise<Auction> {
     body: data,
   });
 }
+
+// POST /auctions/:id/bids -> gibt neues gebot zurück
+export async function placeBid(
+  auctionId: string,
+  amountInCents: number,
+): Promise<Bid> {
+  return request<Bid>('/auctions/' + encodeURIComponent(auctionId) + '/bids', {
+    method: 'POST',
+    body: { amountInCents },
+  });
+}

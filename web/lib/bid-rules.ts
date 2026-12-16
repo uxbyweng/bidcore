@@ -1,7 +1,7 @@
 // prüfregeln für gebote im formular
 
-import { formatPrice } from '@/lib/format';
-import { PRICE_PATTERN, toCents } from '@/lib/listing-rules';
+import { formatPrice } from './format';
+import { PRICE_PATTERN, toCents } from './listing-rules';
 
 // preis-daten einer auktion
 type PriceInfo = {

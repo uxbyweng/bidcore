@@ -123,3 +123,19 @@ export async function register(
     body: { username, password },
   });
 }
+
+// data für neue auktion
+type NewAuction = {
+  title: string;
+  description: string;
+  startingPriceInCents: number;
+  endsAt?: string; // optional -> wenn leer setzt api selbst +3 tage
+};
+
+// POST /auctions -> gibt neue auktion (mit id) zurück
+export async function createAuction(data: NewAuction): Promise<Auction> {
+  return request<Auction>('/auctions', {
+    method: 'POST',
+    body: data,
+  });
+}

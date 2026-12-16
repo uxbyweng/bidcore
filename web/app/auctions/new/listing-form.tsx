@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,6 +13,7 @@ import {
   DESCRIPTION_MAX_LENGTH,
   TITLE_MAX_LENGTH,
 } from '@/lib/listing-rules';
+import { createListing } from './actions';
 
 type ListingFormValues = {
   title: string;
@@ -52,7 +54,7 @@ export function ListingForm() {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<ListingFormValues>({
     defaultValues: {
       title: '',
@@ -62,13 +64,38 @@ export function ListingForm() {
     },
   });
 
+  // api fehler (z.b. "endsAt must be in the future")
+  const [serverError, setServerError] = useState<string | null>(null);
+
   // zeichenzähler
   const title = useWatch({ control, name: 'title' });
   const description = useWatch({ control, name: 'description' });
 
-  // wenn alle regeln ok sind
-  function onSubmit(values: ListingFormValues) {
-    console.log('valid listing:', values);
+  // wenn alle regeln ok sind -> an server function schicken
+  async function onSubmit(values: ListingFormValues) {
+    setServerError(null);
+
+    // datetime-local hat keine zeitzone ("2026-12-24T18:00")
+    // im browser umwandeln -> iso-string mit user zeitzone
+    let endsAt = '';
+    if (values.endsAt !== '') {
+      endsAt = new Date(values.endsAt).toISOString();
+    }
+
+    const result = await createListing({
+      title: values.title,
+      description: values.description,
+      startingPrice: values.startingPrice,
+      endsAt: endsAt,
+    });
+
+    // bei erfolg leitet der server weiter, wir kommen nur bei fehler hier an
+    setServerError(result.error);
+  }
+
+  let buttonText = 'Create listing';
+  if (isSubmitting) {
+    buttonText = 'Creating…';
   }
 
   return (
@@ -148,8 +175,19 @@ export function ListingForm() {
         <FieldError id="endsAt-error" message={errors.endsAt?.message} />
       </div>
 
-      <Button type="submit" size="lg" className="w-full">
-        Create listing
+      {serverError && (
+        <p role="alert" className="text-sm text-destructive">
+          {serverError}
+        </p>
+      )}
+
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full"
+        disabled={isSubmitting}
+      >
+        {buttonText}
       </Button>
     </form>
   );

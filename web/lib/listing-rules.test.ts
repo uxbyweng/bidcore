@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkEndDate, checkPrice, checkText } from './listing-rules';
+import { checkEndDate, checkPrice, checkText, toCents } from './listing-rules';
 
 describe('checkText', () => {
   it('accepts normal text', () => {
@@ -77,5 +77,28 @@ describe('checkEndDate', () => {
 
   it('rejects an invalid date', () => {
     expect(checkEndDate('not-a-date', now)).toBe('Enter a valid date');
+  });
+});
+
+describe('toCents', () => {
+  it('converts euros with cents', () => {
+    expect(toCents('19.99')).toBe(1999);
+  });
+
+  it('accepts a comma as decimal separator', () => {
+    expect(toCents('19,99')).toBe(1999);
+  });
+
+  it('converts one decimal place', () => {
+    expect(toCents('80.5')).toBe(8050);
+  });
+
+  it('converts whole euros', () => {
+    expect(toCents('5')).toBe(500);
+  });
+
+  it('rounds away floating point errors', () => {
+    // 0.29 * 100 = 28.999999999999996
+    expect(toCents('0.29')).toBe(29);
   });
 });

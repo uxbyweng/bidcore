@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isActiveLink } from './nav';
+import { getNavLinks, isActiveLink } from './nav';
 
 describe('isActiveLink', () => {
   it('marks Auctions on the home page', () => {
@@ -21,5 +21,17 @@ describe('isActiveLink', () => {
   it('marks My bids only on its own page', () => {
     expect(isActiveLink('/my-bids', '/my-bids')).toBe(true);
     expect(isActiveLink('/', '/my-bids')).toBe(false);
+  });
+});
+
+describe('getNavLinks', () => {
+  it('shows all links to signed-in users', () => {
+    const labels = getNavLinks(true).map((link) => link.label);
+    expect(labels).toEqual(['Auctions', 'Watchlist', 'My bids', 'New listing']);
+  });
+
+  it('shows only public links to guests', () => {
+    const labels = getNavLinks(false).map((link) => link.label);
+    expect(labels).toEqual(['Auctions', 'Watchlist']);
   });
 });

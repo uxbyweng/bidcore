@@ -6,7 +6,8 @@ import { MenuIcon, XIcon } from 'lucide-react';
 import { signOut } from '@/app/login/actions';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
-import { NAV_LINKS, isActiveLink } from '@/lib/nav';
+import { getNavLinks, isActiveLink } from '@/lib/nav';
+import { WatchlistCount } from '@/components/watchlist-count';
 
 type MobileMenuProps = {
   signedIn: boolean;
@@ -67,37 +68,44 @@ export function MobileMenu({ signedIn }: MobileMenuProps) {
         hidden={!open}
         className="absolute inset-x-0 top-full z-50 border-b bg-card px-4 py-4 shadow-md"
       >
-        {signedIn ? (
-          <div className="flex flex-col gap-2">
-            {NAV_LINKS.map((link) => {
-              const active = isActiveLink(pathname, link.href);
+        <div className="flex flex-col gap-2">
+          {getNavLinks(signedIn).map((link) => {
+            const active = isActiveLink(pathname, link.href);
 
-              // aktiver link orange, alle anderen mit rahmen
-              let variant: 'default' | 'outline' = 'outline';
-              let ariaCurrent: 'page' | undefined = undefined;
-              if (active) {
-                variant = 'default';
-                ariaCurrent = 'page';
-              }
+            // aktiver link orange, alle anderen mit rahmen
+            let variant: 'default' | 'outline' = 'outline';
+            let ariaCurrent: 'page' | undefined = undefined;
+            if (active) {
+              variant = 'default';
+              ariaCurrent = 'page';
+            }
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenu}
-                  aria-current={ariaCurrent}
-                  className={buttonVariants({
-                    variant,
-                    size: 'lg',
-                    className: 'w-full',
-                  })}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            // zähler nur beim watchlist-link
+            let count = null;
+            if (link.href === '/watchlist') {
+              count = <WatchlistCount />;
+            }
 
-            {/* trennlinie, damit sign out nicht wie ein menüpunkt aussieht */}
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                aria-current={ariaCurrent}
+                className={buttonVariants({
+                  variant,
+                  size: 'lg',
+                  className: 'w-full',
+                })}
+              >
+                {link.label}
+                {count}
+              </Link>
+            );
+          })}
+
+          {/* trennlinie: konto-aktionen sehen nicht wie menüpunkte aus */}
+          {signedIn ? (
             <form action={signOut} className="mt-2 border-t pt-4">
               <Button
                 type="submit"
@@ -109,29 +117,29 @@ export function MobileMenu({ signedIn }: MobileMenuProps) {
                 Sign out
               </Button>
             </form>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-2">
-            <Link
-              href="/login"
-              onClick={closeMenu}
-              className={buttonVariants({
-                variant: 'outline',
-                size: 'lg',
-                className: 'w-full',
-              })}
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              onClick={closeMenu}
-              className={buttonVariants({ size: 'lg', className: 'w-full' })}
-            >
-              Sign up
-            </Link>
-          </div>
-        )}
+          ) : (
+            <div className="mt-2 flex flex-col gap-2 border-t pt-4">
+              <Link
+                href="/login"
+                onClick={closeMenu}
+                className={buttonVariants({
+                  variant: 'outline',
+                  size: 'lg',
+                  className: 'w-full',
+                })}
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register"
+                onClick={closeMenu}
+                className={buttonVariants({ size: 'lg', className: 'w-full' })}
+              >
+                Sign up
+              </Link>
+            </div>
+          )}
+        </div>
       </nav>
     </>
   );

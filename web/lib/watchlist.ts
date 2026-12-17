@@ -7,3 +7,8 @@ export function toggleId(ids: string[], id: string): string[] {
   }
   return [...ids, id];
 }
+
+// mehrere ids auf einmal entfernen (auktionen, die es nicht mehr gibt)
+export function removeIds(ids: string[], idsToRemove: string[]): string[] {
+  return ids.filter((id) => !idsToRemove.includes(id));
+}

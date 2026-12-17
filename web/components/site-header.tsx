@@ -33,10 +33,10 @@ export async function SiteHeader() {
         </Link>
 
         {/* desktop navi */}
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
           {username ? (
             <>
-              <DesktopNavLinks />
+              <DesktopNavLinks signedIn={true} />
               {/* zweizeilig wie mobil, spart platz */}
               <p className="text-xs leading-tight text-muted-foreground">
                 Signed in as
@@ -55,6 +55,7 @@ export async function SiteHeader() {
             </>
           ) : (
             <>
+              <DesktopNavLinks signedIn={false} />
               <Link
                 href="/login"
                 className={buttonVariants({ variant: 'ghost', size: 'sm' })}
@@ -69,7 +70,7 @@ export async function SiteHeader() {
         </nav>
 
         {/* mobile navi */}
-        <div className="flex min-w-0 items-center gap-2 sm:hidden">
+        <div className="flex min-w-0 items-center gap-2 md:hidden">
           {username && (
             <p className="min-w-0 text-right text-xs leading-tight text-muted-foreground">
               Signed in as

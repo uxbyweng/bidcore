@@ -63,11 +63,12 @@ export class AuctionsService {
       'COALESCE(MAX(bid.amountInCents), auction.startingPriceInCents)';
 
     // höchstbietender in sql: username vom höchsten gebot (ohne gebote -> null)
+    // spaltennamen mit großbuchstaben in "...": postgres macht sonst kleinbuchstaben daraus (bidderId -> bidderid)
     const highestBidderSql =
       '(SELECT u.username FROM bids b2 ' +
-      'INNER JOIN users u ON u.id = b2.bidderId ' +
-      'WHERE b2.auctionId = auction.id ' +
-      'ORDER BY b2.amountInCents DESC LIMIT 1)';
+      'INNER JOIN users u ON u.id = b2."bidderId" ' +
+      'WHERE b2."auctionId" = auction.id ' +
+      'ORDER BY b2."amountInCents" DESC LIMIT 1)';
 
     // abfrage für auctions-tabelle
     const query = this.auctionsRepository

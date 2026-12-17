@@ -7,8 +7,8 @@ export default defineConfig({
     root: './',
     include: ['**/*.e2e-spec.ts'],
     env: {
-      // Jeder Test bekommt eine frische Datenbank im Arbeitsspeicher
-      DATABASE_PATH: ':memory:',
+      // Verbindung zur Test-Datenbank für PostgreSQL
+      DATABASE_URL: 'postgres://postgres:postgres@localhost:5433/bidcore_test',
       // Fester Schlüssel nur für Tests, damit sie auch ohne .env laufen
       JWT_SECRET: 'test-secret',
     },

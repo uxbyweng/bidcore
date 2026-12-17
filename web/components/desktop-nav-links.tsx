@@ -20,10 +20,10 @@ export function DesktopNavLinks({ signedIn }: DesktopNavLinksProps) {
 
         // hover: orange + unterstrichen, aktiv: immer orange + unterstrichen
         let className =
-          'inline-flex items-center text-sm font-medium underline-offset-4 hover:text-blood-orange-dark hover:underline';
+          'inline-flex items-center text-sm font-medium underline-offset-4 hover:text-primary-text hover:underline';
         let ariaCurrent: 'page' | undefined = undefined;
         if (active) {
-          className = className + ' text-blood-orange-dark underline';
+          className = className + ' text-primary-text underline';
           ariaCurrent = 'page';
         }
 

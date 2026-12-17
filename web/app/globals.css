@@ -2,7 +2,8 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
+/* dark: dunkles theme (standard) – genutzt von shadcn-komponenten  */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -37,8 +38,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  /* orange als textfarbe (wordmark) */
-  --color-blood-orange-dark: var(--blood-orange-dark);
+  /* orange als textfarbe (wordmark, aktiver link) – je nach theme */
+  --color-primary-text: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -52,106 +53,117 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  /* bidcore brand-farben */
-  --plum: #24113a;
-  --blood-orange: #ff5a30;
-  --blood-orange-hover: #f04a20;
-  --blood-orange-dark: #c2381a;
-  --butter: #ffc93c;
-  --fog: #f4f1f8;
-  --white: #ffffff;
-  --muted-text: #6b5e7b;
-  --input-border: #8a7e99;
-  --line: #e4ddee;
-  --danger: #b4234a;
+/* ---------- dark: standard-theme ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
 
-  /* seite */
-  --background: var(--fog);
-  --foreground: var(--plum);
-  --card: var(--white);
-  --card-foreground: var(--plum);
-  --popover: var(--white);
-  --popover-foreground: var(--plum);
+  /* flächen */
+  --background: #0f0a1a;
+  --foreground: #f5f0fa; /* 17,4:1 */
+  --card: #1a1229;
+  --card-foreground: #f5f0fa;
+  --popover: #1a1229;
+  --popover-foreground: #f5f0fa;
 
-  /* cards und popover */
-  --card: var(--white);
-  --card-foreground: var(--plum);
-  --popover: var(--white);
-  --popover-foreground: var(--plum);
+  /* buttons: orange fläche, nie weiße schrift darauf */
+  --primary: #ff5a30;
+  --primary-foreground: #0f0a1a; /* 6,3:1 */
+  --primary-hover: #f04a20;
+  /* orange als textfarbe */
+  --primary-text: #ff5a30;
 
-  /* buttons */
-  --primary: var(--blood-orange);
-  --primary-foreground: var(--plum);
-  --primary-hover: var(--blood-orange-hover);
+  /* ruhige, leicht angehobene flächen */
+  --secondary: #241936;
+  --secondary-foreground: #f5f0fa;
+  --muted: #241936;
+  --muted-foreground: #a99bbe; /* 7,0:1 auf card */
 
-  /* ruhige flächen */
-  --secondary: var(--fog);
-  --secondary-foreground: var(--plum);
-  --muted: var(--fog);
-  --muted-foreground: var(--muted-text);
-
-  /* akzent */
-  --accent: var(--butter);
-  --accent-foreground: var(--plum);
+  /* akzent: butter-gelb (watch, zähler) */
+  --accent: #ffc93c;
+  --accent-foreground: #0f0a1a;
 
   /* fehler */
-  --destructive: var(--danger);
+  --destructive: #ff5c7a;
 
-  /* linien, eingabefelder, fokus */
-  --border: var(--line);
-  --input: var(--input-border);
-  --ring: var(--plum);
+  /* linien, eingabefelder (4,0:1), fokus */
+  --border: #34264a;
+  --input: #7a6a96;
+  --ring: #ffc93c;
+  --focus: #ffc93c;
 
-  /* diagramme und sidebar */
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: var(--white);
-  --sidebar-foreground: var(--plum);
-  --sidebar-primary: var(--blood-orange);
-  --sidebar-primary-foreground: var(--plum);
-  --sidebar-accent: var(--fog);
-  --sidebar-accent-foreground: var(--plum);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--plum);
+  /* für spätere badges und akzente (redesign v2) */
+  --lilac: #b69cff;
+  --leading-fg: #0f0a1a;
+  --leading-bg: #3ddc97;
+  --outbid-fg: #0f0a1a;
+  --outbid-bg: #ff5c7a;
+  --own-fg: #0f0a1a;
+  --own-bg: #b69cff;
+  --sticker-shadow: 12px 12px 0 #ff5a30;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+/* ---------- light: per schalter (#98) ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --background: #f4f1f8;
+  --foreground: #24113a;
+  --card: #ffffff;
+  --card-foreground: #24113a;
+  --popover: #ffffff;
+  --popover-foreground: #24113a;
+
+  --primary: #ff5a30;
+  --primary-foreground: #24113a;
+  --primary-hover: #f04a20;
+  /* dunkleres orange für text, ca. 5:1 auf weiß */
+  --primary-text: #c2381a;
+
+  --secondary: #eee9f5;
+  --secondary-foreground: #24113a;
+  --muted: #eee9f5;
+  --muted-foreground: #6b5e7b;
+
+  --accent: #ffc93c;
+  --accent-foreground: #24113a;
+
+  --destructive: #b4234a;
+
+  --border: #e4ddee;
+  --input: #8a7e99;
+  --ring: #24113a;
+  /* butter-gelb wäre auf weiß zu schwach -> dunkler fokus */
+  --focus: #24113a;
+
+  --lilac: #5b3fb0;
+  --leading-fg: #086458;
+  --leading-bg: #d9f3ee;
+  --outbid-fg: #b4234a;
+  --outbid-bg: #fbe0e7;
+  --own-fg: #4b2c99;
+  --own-bg: #eae2ff;
+  --sticker-shadow: 12px 12px 0 #ff5a30;
+}
+
+/* ---------- unabhängig vom theme ---------- */
+:root {
+  --radius: 0.625rem;
+
+  /* diagramme und sidebar (shadcn, aktuell ungenutzt) */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -182,6 +194,6 @@
 /* fokus-rahmen für tastatur-nutzer, 
 extra außerhalb von @layer, damit er "outline-none" overruled */
 :focus-visible {
-  outline: 3px solid var(--plum);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }

@@ -62,7 +62,12 @@ export function MobileMenu({ signedIn }: MobileMenuProps) {
         {icon}
       </Button>
 
-      <nav>
+      <nav
+        id="mobile-menu"
+        aria-label="Main"
+        hidden={!open}
+        className="absolute inset-x-0 top-full z-50 border-b bg-card px-4 py-4 shadow-md"
+      >
         <div className="flex flex-col gap-2">
           {getNavLinks(signedIn).map((link) => {
             const active = isActiveLink(pathname, link.href);

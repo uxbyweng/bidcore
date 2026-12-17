@@ -3,13 +3,23 @@
 type NavLink = {
   href: string;
   label: string;
+  forGuests: boolean; // auch ohne anmeldung sichtbar?
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: '/', label: 'Auctions' },
-  { href: '/my-bids', label: 'My bids' },
-  { href: '/auctions/new', label: 'New listing' },
+  { href: '/', label: 'Auctions', forGuests: true },
+  { href: '/watchlist', label: 'Watchlist', forGuests: true },
+  { href: '/my-bids', label: 'My bids', forGuests: false },
+  { href: '/auctions/new', label: 'New listing', forGuests: false },
 ];
+
+// links für angemeldete user oder gäste
+export function getNavLinks(signedIn: boolean): NavLink[] {
+  if (signedIn) {
+    return NAV_LINKS;
+  }
+  return NAV_LINKS.filter((link) => link.forGuests);
+}
 
 //  link aktiv?
 export function isActiveLink(pathname: string, href: string): boolean {

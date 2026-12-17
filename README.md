@@ -2,7 +2,7 @@
 
 Auction app for vintage finds and new items. Sellers list items, others bid, and when the time is up the highest bid wins. A NestJS REST API enforces the bidding rules. A Next.js client talks to it from the server only, so the browser never sees the API or the token.
 
-![Auction list in the BidCore web client](docs/screenshot-auctions.png)
+<img src="docs/screenshot-auctions.png" alt="Auction list in the BidCore web client" width="50%">
 
 - **API:** NestJS · TypeScript · TypeORM · SQLite · JWT + Argon2id · Vitest · Bruno
 - **Web client:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · React Hook Form · Vitest
@@ -59,37 +59,37 @@ Creates the users `retro_rita`, `synth_sam` and `pixel_pete` (password for all: 
 
 Both apps come with an example file. The values work locally as they are.
 
-| File | Variable | What it does |
-|---|---|---|
-| `.env` | `DATABASE_PATH` | Path to the SQLite file, created on start |
-| `.env` | `PORT` | Port of the API (default `4000`). If you change it, change `BIDCORE_API_URL` too. |
-| `.env` | `JWT_SECRET` | Signs the login tokens, known only to the API. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `web/.env.local` | `BIDCORE_API_URL` | Base URL of the API. Read on the server only, also used by `npm run seed`. |
+| File             | Variable          | What it does                                                                                                                                |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.env`           | `DATABASE_PATH`   | Path to the SQLite file, created on start                                                                                                   |
+| `.env`           | `PORT`            | Port of the API (default `4000`). If you change it, change `BIDCORE_API_URL` too.                                                           |
+| `.env`           | `JWT_SECRET`      | Signs the login tokens, known only to the API. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `web/.env.local` | `BIDCORE_API_URL` | Base URL of the API. Read on the server only, also used by `npm run seed`.                                                                  |
 
 ## Pages
 
-| Page | Guest | Signed in |
-|---|---|---|
-| `/` Auction list, open or ended | ✓ | ✓ |
-| `/auctions/:id` Details, bid history, countdown | Read only | Bid form, except on your own auctions |
-| `/auctions/new` Create a listing | → `/login` | ✓ |
-| `/my-bids` Leading, outbid, won or lost | → `/login` | ✓ |
-| `/login`, `/register` | ✓ | → `/` |
+| Page                                            | Guest      | Signed in                             |
+| ----------------------------------------------- | ---------- | ------------------------------------- |
+| `/` Auction list, open or ended                 | ✓          | ✓                                     |
+| `/auctions/:id` Details, bid history, countdown | Read only  | Bid form, except on your own auctions |
+| `/auctions/new` Create a listing                | → `/login` | ✓                                     |
+| `/my-bids` Leading, outbid, won or lost         | → `/login` | ✓                                     |
+| `/login`, `/register`                           | ✓          | → `/`                                 |
 
 ## API routes
 
-| Method | Path | Token | What it does |
-|---|---|---|---|
-| POST | `/auth/register` | no | Create a user (password 15–128 characters) |
-| POST | `/auth/login` | no | Returns `{ accessToken }`, valid for 1 hour |
-| GET | `/auctions` | no | List auctions. Filters: `?status=open\|closed`, `?maxPriceInCents=` |
-| GET | `/auctions/:id` | no | One auction with current price, bid count, status and winner |
-| POST | `/auctions` | yes | Create an auction (runs 3 days if no `endsAt` is given) |
-| PATCH | `/auctions/:id` | yes | Change title/description (seller only, no bids yet) |
-| DELETE | `/auctions/:id` | yes | Delete an auction (seller only, no bids yet) |
-| GET | `/auctions/:id/bids` | no | All bids of an auction, highest first |
-| POST | `/auctions/:id/bids` | yes | Place a bid `{ amountInCents }` |
-| GET | `/me/bids` | yes | My auctions with status `leading`, `outbid`, `won` or `lost` |
+| Method | Path                 | Token | What it does                                                        |
+| ------ | -------------------- | ----- | ------------------------------------------------------------------- |
+| POST   | `/auth/register`     | no    | Create a user (password 15–128 characters)                          |
+| POST   | `/auth/login`        | no    | Returns `{ accessToken }`, valid for 1 hour                         |
+| GET    | `/auctions`          | no    | List auctions. Filters: `?status=open\|closed`, `?maxPriceInCents=` |
+| GET    | `/auctions/:id`      | no    | One auction with current price, bid count, status and winner        |
+| POST   | `/auctions`          | yes   | Create an auction (runs 3 days if no `endsAt` is given)             |
+| PATCH  | `/auctions/:id`      | yes   | Change title/description (seller only, no bids yet)                 |
+| DELETE | `/auctions/:id`      | yes   | Delete an auction (seller only, no bids yet)                        |
+| GET    | `/auctions/:id/bids` | no    | All bids of an auction, highest first                               |
+| POST   | `/auctions/:id/bids` | yes   | Place a bid `{ amountInCents }`                                     |
+| GET    | `/me/bids`           | yes   | My auctions with status `leading`, `outbid`, `won` or `lost`        |
 
 Token = `Authorization: Bearer <accessToken>`. All prices are whole cents (`2500` = €25.00).
 

@@ -20,7 +20,7 @@ export function WatchButton({ auctionId, title }: WatchButtonProps) {
   let iconFill = 'none';
   if (isWatched) {
     className =
-      'border-transparent bg-accent text-accent-foreground hover:bg-accent';
+      'border-transparent bg-accent text-accent-foreground hover:bg-accent dark:border-transparent dark:bg-accent dark:hover:bg-accent';
     iconFill = 'currentColor';
   }
 

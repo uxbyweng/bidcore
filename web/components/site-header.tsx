@@ -28,7 +28,7 @@ export async function SiteHeader() {
         >
           <Image src="/icon.svg" alt="" width={32} height={32} />
           <span>
-            Bid<span className="text-blood-orange-dark">Core</span>
+            Bid<span className="text-primary-text">Core</span>
           </span>
         </Link>
 

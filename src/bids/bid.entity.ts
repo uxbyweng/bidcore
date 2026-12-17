@@ -18,7 +18,8 @@ export class Bid {
   @Column('integer')
   amountInCents: number;
 
-  @CreateDateColumn()
+  // timestamptz: exakter zeitpunkt mit zeitzone
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
   // bieter

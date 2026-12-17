@@ -22,11 +22,11 @@ export class Auction {
   @Column('integer')
   startingPriceInCents: number;
 
-  // Wird beim Speichern automatisch auf "jetzt" gesetzt
-  @CreateDateColumn()
+  // timestamptz: exakter zeitpunkt mit zeitzone (timestamp ohne zone liefert falsche zeiten)
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
-  @Column()
+  @Column({ type: 'timestamptz' })
   endsAt: Date;
 
   // Ein User/Verkäufer kann viele Auktionen haben

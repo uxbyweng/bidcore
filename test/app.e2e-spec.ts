@@ -4,6 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { clearDatabase } from './clear-database.js';
+import { signUp } from './sign-up.js';
 
 describe('App (e2e)', () => {
   let app: INestApplication<App>;
@@ -51,5 +52,25 @@ describe('App (e2e)', () => {
       .expect(200);
 
     expect(typeof response.body.accessToken).toBe('string');
+  });
+  it('POST /auctions speichert createdAt mit der aktuellen Zeit', async () => {
+    const token = await signUp(app, 'ada');
+
+    const response = await request(app.getHttpServer())
+      .post('/auctions')
+      .set('Authorization', 'Bearer ' + token)
+      .send({
+        title: 'Atari 2600',
+        description: 'Wood grain model with two joysticks.',
+        startingPriceInCents: 5000,
+      })
+      .expect(201);
+
+    // abstand zwischen createdAt und jetzt in millisekunden
+    const createdAt = new Date(response.body.createdAt).getTime();
+    const difference = Math.abs(Date.now() - createdAt);
+
+    // höchstens 5 sekunden daneben
+    expect(difference).toBeLessThan(5000);
   });
 });

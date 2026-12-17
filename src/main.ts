@@ -14,6 +14,6 @@ async function bootstrap() {
   const port = process.env.PORT ?? 4000;
 
   await app.listen(port);
-  console.log(`Server is running on http://localhost:${port}`);
+  console.log(`BidCore API is running on http://localhost:${port}`);
 }
 await bootstrap();

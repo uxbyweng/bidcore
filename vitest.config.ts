@@ -12,5 +12,12 @@ export default defineConfig({
     exclude: ['**/node_modules/**', 'web/**'],
     // kein fehler, solange es (noch) keine unit tests gibt
     passWithNoTests: true,
+    // falls unit tests die datenbank nutzen: test-datenbank, nacheinander
+    fileParallelism: false,
+    env: {
+      DATABASE_URL: 'postgres://postgres:postgres@localhost:5433/bidcore_test',
+      JWT_SECRET: 'test-secret',
+      TZ: 'Europe/Berlin',
+    },
   },
 });

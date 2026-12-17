@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { formatDate, formatPrice } from '@/lib/format';
 import type { Auction } from '@/lib/types';
+import { WatchButton } from '@/components/watch-button';
 
 type AuctionCardProps = {
   auction: Auction;
@@ -57,12 +58,15 @@ export function AuctionCard({ auction }: AuctionCardProps) {
         {resultText && <p className="text-sm font-semibold">{resultText}</p>}
       </div>
 
-      {/* rechts: preis */}
+      {/* rechts: preis + watch */}
       <div className="flex-none text-right">
         <p className="text-xs text-muted-foreground">{priceLabel}</p>
         <p className="font-mono text-xl font-medium">
           {formatPrice(auction.currentPriceInCents)}
         </p>
+        <div className="mt-2">
+          <WatchButton auctionId={auction.id} title={auction.title} />
+        </div>
       </div>
     </article>
   );

@@ -1,6 +1,6 @@
 import 'server-only';
 import { getToken } from '@/lib/session';
-import type { Auction, AuctionStatus, Bid } from '@/lib/types';
+import type { Auction, AuctionStatus, Bid, MyBid } from '@/lib/types';
 
 // http-status- error codes (404, 401, 500, ...)
 export class ApiError extends Error {
@@ -149,4 +149,9 @@ export async function placeBid(
     method: 'POST',
     body: { amountInCents },
   });
+}
+
+// GET /me/bids -> alle auktionen, auf die ein eingeloggter user geboten hat
+export async function getMyBids(): Promise<MyBid[]> {
+  return request<MyBid[]>('/me/bids');
 }

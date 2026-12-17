@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { signOut } from '@/app/login/actions';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { MobileMenu } from '@/components/mobile-menu';
 import { DesktopNavLinks } from '@/components/desktop-nav-links';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -32,57 +33,65 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        {/* desktop navi */}
-        <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
-          {username ? (
-            <>
-              <DesktopNavLinks signedIn={true} />
-              {/* zweizeilig wie mobil, spart platz */}
-              <p className="text-xs leading-tight text-muted-foreground">
+        {/* navi + theme-button (der button nur einmal für alle breiten) */}
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          {/* desktop navi */}
+          <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
+            {username ? (
+              <>
+                <DesktopNavLinks signedIn={true} />
+                {/* zweizeilig wie mobil, spart platz */}
+                <p className="text-xs leading-tight text-muted-foreground">
+                  Signed in as
+                  <strong
+                    className="block text-sm text-foreground"
+                    title={username}
+                  >
+                    {shortName}
+                  </strong>
+                </p>
+                <form action={signOut}>
+                  <Button type="submit" variant="outline" size="sm">
+                    Sign out
+                  </Button>
+                </form>
+              </>
+            ) : (
+              <>
+                <DesktopNavLinks signedIn={false} />
+                <Link
+                  href="/login"
+                  className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/register"
+                  className={buttonVariants({ size: 'sm' })}
+                >
+                  Sign up
+                </Link>
+              </>
+            )}
+          </nav>
+
+          <ThemeToggle />
+
+          {/* mobile navi */}
+          <div className="flex min-w-0 items-center gap-2 md:hidden">
+            {username && (
+              <p className="min-w-0 text-right text-xs leading-tight text-muted-foreground">
                 Signed in as
                 <strong
-                  className="block text-sm text-foreground"
+                  className="block truncate text-sm text-foreground"
                   title={username}
                 >
                   {shortName}
                 </strong>
               </p>
-              <form action={signOut}>
-                <Button type="submit" variant="outline" size="sm">
-                  Sign out
-                </Button>
-              </form>
-            </>
-          ) : (
-            <>
-              <DesktopNavLinks signedIn={false} />
-              <Link
-                href="/login"
-                className={buttonVariants({ variant: 'ghost', size: 'sm' })}
-              >
-                Sign in
-              </Link>
-              <Link href="/register" className={buttonVariants({ size: 'sm' })}>
-                Sign up
-              </Link>
-            </>
-          )}
-        </nav>
-
-        {/* mobile navi */}
-        <div className="flex min-w-0 items-center gap-2 md:hidden">
-          {username && (
-            <p className="min-w-0 text-right text-xs leading-tight text-muted-foreground">
-              Signed in as
-              <strong
-                className="block truncate text-sm text-foreground"
-                title={username}
-              >
-                {shortName}
-              </strong>
-            </p>
-          )}
-          <MobileMenu signedIn={username !== null} />
+            )}
+            <MobileMenu signedIn={username !== null} />
+          </div>
         </div>
       </div>
     </header>

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { signOut } from '@/app/login/actions';
 import { MobileMenu } from '@/components/mobile-menu';
+import { DesktopNavLinks } from '@/components/desktop-nav-links';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { truncateText } from '@/lib/format';
 import { getUsername } from '@/lib/session';
@@ -32,21 +33,20 @@ export async function SiteHeader() {
         </Link>
 
         {/* desktop navi */}
-        <nav aria-label="Main" className="hidden items-center gap-3 sm:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
           {username ? (
             <>
-              <Link
-                href="/auctions/new"
-                className={buttonVariants({ size: 'sm' })}
-              >
-                New listing
-              </Link>
-              <span className="text-sm text-muted-foreground">
-                Signed in as{' '}
-                <strong className="text-foreground" title={username}>
+              <DesktopNavLinks />
+              {/* zweizeilig wie mobil, spart platz */}
+              <p className="text-xs leading-tight text-muted-foreground">
+                Signed in as
+                <strong
+                  className="block text-sm text-foreground"
+                  title={username}
+                >
                   {shortName}
                 </strong>
-              </span>
+              </p>
               <form action={signOut}>
                 <Button type="submit" variant="outline" size="sm">
                   Sign out

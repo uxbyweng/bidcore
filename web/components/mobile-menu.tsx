@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { MenuIcon, XIcon } from 'lucide-react';
 import { signOut } from '@/app/login/actions';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { usePathname } from 'next/navigation';
+import { NAV_LINKS, isActiveLink } from '@/lib/nav';
 
 type MobileMenuProps = {
   signedIn: boolean;
@@ -14,6 +16,7 @@ type MobileMenuProps = {
 export function MobileMenu({ signedIn }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   // escape schließt menu
   useEffect(() => {
@@ -66,14 +69,36 @@ export function MobileMenu({ signedIn }: MobileMenuProps) {
       >
         {signedIn ? (
           <div className="flex flex-col gap-2">
-            <Link
-              href="/auctions/new"
-              onClick={closeMenu}
-              className={buttonVariants({ size: 'lg', className: 'w-full' })}
-            >
-              New listing
-            </Link>
-            <form action={signOut}>
+            {NAV_LINKS.map((link) => {
+              const active = isActiveLink(pathname, link.href);
+
+              // aktiver link orange, alle anderen mit rahmen
+              let variant: 'default' | 'outline' = 'outline';
+              let ariaCurrent: 'page' | undefined = undefined;
+              if (active) {
+                variant = 'default';
+                ariaCurrent = 'page';
+              }
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={ariaCurrent}
+                  className={buttonVariants({
+                    variant,
+                    size: 'lg',
+                    className: 'w-full',
+                  })}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+
+            {/* trennlinie, damit sign out nicht wie ein menüpunkt aussieht */}
+            <form action={signOut} className="mt-2 border-t pt-4">
               <Button
                 type="submit"
                 variant="outline"

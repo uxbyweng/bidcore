@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { toggleId } from './watchlist';
 import { removeIds, toggleId } from './watchlist';
 
 describe('toggleId', () => {

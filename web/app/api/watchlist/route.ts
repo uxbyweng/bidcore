@@ -3,7 +3,7 @@ import { ApiError, getAuction } from '@/lib/api';
 import type { Auction } from '@/lib/types';
 import { isUuid } from '@/lib/uuid';
 
-// höchstens so viele ids pro anfrage (schutz vor riesigen listen)
+// max ids pro anfrage
 const MAX_IDS = 50;
 
 // eine auktion laden, null wenn es sie nicht mehr gibt (404)

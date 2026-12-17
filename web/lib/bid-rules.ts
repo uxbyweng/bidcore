@@ -37,3 +37,25 @@ export function checkBid(value: string, minimumInCents: number): true | string {
   }
   return true;
 }
+
+// verständliche fehlermeldung je nach statuscode der api
+export function getBidErrorMessage(status: number, apiMessage: string): string {
+  if (status === 400) {
+    return 'Enter a valid amount';
+  }
+  if (status === 401) {
+    return 'Your session has expired. Please sign in again';
+  }
+  if (status === 403) {
+    return "You can't bid on your own auction";
+  }
+  if (status === 404) {
+    return 'This auction no longer exists';
+  }
+  if (status === 409) {
+    return apiMessage;
+  }
+
+  // unknown error
+  return 'Could not place your bid. Please try again later';
+}

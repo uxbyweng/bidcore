@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkBid, getMinimumBid } from './bid-rules';
+import { checkBid, getBidErrorMessage, getMinimumBid } from './bid-rules';
 
 describe('getMinimumBid', () => {
   it('returns the starting price when there are no bids', () => {
@@ -44,5 +44,41 @@ describe('checkBid', () => {
 
   it('rejects text that is not a price', () => {
     expect(checkBid('abc', 2000)).toBe('Enter an amount like 19.99');
+  });
+});
+
+describe('getBidErrorMessage', () => {
+  it('explains an expired session', () => {
+    expect(getBidErrorMessage(401, 'Unauthorized')).toBe(
+      'Your session has expired. Please sign in again',
+    );
+  });
+
+  it('explains a bid on your own auction', () => {
+    expect(getBidErrorMessage(403, 'Forbidden')).toBe(
+      "You can't bid on your own auction",
+    );
+  });
+
+  it('explains a missing auction', () => {
+    expect(getBidErrorMessage(404, 'Auction not found')).toBe(
+      'This auction no longer exists',
+    );
+  });
+
+  it('shows the api message for a bid that is too low', () => {
+    const apiMessage = 'Bid must be higher than the current highest bid';
+    expect(getBidErrorMessage(409, apiMessage)).toBe(apiMessage);
+  });
+
+  it('shows the api message for an ended auction', () => {
+    const apiMessage = 'This auction has already ended';
+    expect(getBidErrorMessage(409, apiMessage)).toBe(apiMessage);
+  });
+
+  it('falls back to a general message for unknown errors', () => {
+    expect(getBidErrorMessage(500, 'Internal Server Error')).toBe(
+      'Could not place your bid. Please try again later',
+    );
   });
 });

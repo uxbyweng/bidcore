@@ -4,7 +4,7 @@ Auction app for vintage finds and new items. Sellers list items, others bid, and
 
 <img src="docs/screenshot-auctions.png" alt="Auction list in the BidCore web client" width="50%">
 
-- **API:** NestJS · TypeScript · TypeORM · SQLite · JWT + Argon2id · Vitest · Bruno
+- **API:** NestJS · TypeScript · TypeORM · PostgreSQL · JWT + Argon2id · Docker · Vitest · Bruno
 - **Web client:** Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · React Hook Form · Vitest
 
 ## Project structure
@@ -16,14 +16,24 @@ bidcore/
 ├── bruno_api/    Bruno collection for manual API tests
 ├── docs/         Design decisions, screenshots
 ├── web/          Next.js web client (port 3000)
-└── public/       first prototype client, removal tracked in #51
+├── public/       first prototype client, removal tracked in #51
+└── Dockerfile    image of the API
 ```
 
 ## Getting started
 
-You need Node.js 24 or newer and npm. No database server: SQLite is a single file. API and web client run side by side in two terminals.
+You need Node.js 24 or newer, npm and [Docker Desktop](https://www.docker.com/products/docker-desktop/). PostgreSQL runs in containers, there is nothing else to install. API and web client run side by side in two terminals.
 
-**1. API (terminal 1)**
+**1. Databases (once)**
+
+```bash
+docker run --name bidcore-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=bidcore -p 127.0.0.1:5432:5432 -d postgres:18
+docker run --name bidcore-db-test -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=bidcore_test -p 127.0.0.1:5433:5432 -d postgres:18
+```
+
+`bidcore-db` holds your data, `bidcore-db-test` is emptied by the end-to-end tests. The ports are published on `127.0.0.1` only, so other devices on your network can't reach them. After a restart of your machine, start both again with `docker start bidcore-db bidcore-db-test`.
+
+**2. API (terminal 1)**
 
 ```bash
 git clone https://github.com/uxbyweng/bidcore.git
@@ -35,7 +45,7 @@ npm run start:dev
 
 The API runs on http://localhost:4000. Quick check: http://localhost:4000/auctions returns `[]`.
 
-**2. Web client (terminal 2, from the folder you cloned into)**
+**3. Web client (terminal 2, from the folder you cloned into)**
 
 ```bash
 cd bidcore/web
@@ -46,7 +56,7 @@ npm run dev
 
 Open http://localhost:3000 and sign up, or load the demo data first.
 
-**3. Demo data (optional, the API must be running)**
+**4. Demo data (optional, the API must be running)**
 
 ```bash
 cd bidcore/web

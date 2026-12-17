@@ -10,20 +10,17 @@ import { getMinimumBid } from '@/lib/bid-rules';
 import { getUsername } from '@/lib/session';
 import { BidForm } from './bid-form';
 import { WatchButton } from '@/components/watch-button';
+import { isUuid } from '@/lib/uuid';
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
 };
 
-// uuid: 8-4-4-4-12 zeichen aus 0-9 und a-f
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export default async function AuctionPage({ params }: AuctionPageProps) {
   const { id } = await params;
 
   // keine uuid (z.b. /auctions/abc) -> gar nicht erst die api fragen
-  if (!UUID_PATTERN.test(id)) {
+  if (!isUuid(id)) {
     notFound();
   }
 

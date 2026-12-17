@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, DM_Mono, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/site-header';
+import { WatchlistHydrator } from '@/components/watchlist-hydrator';
 
 // headlines
 const bricolage = Bricolage_Grotesque({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${bricolage.variable} ${dmSans.variable} ${dmMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <WatchlistHydrator />
         <SiteHeader />
         {children}
       </body>

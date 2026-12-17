@@ -71,10 +71,39 @@ Both apps come with an example file. The values work locally as they are.
 
 | File             | Variable          | What it does                                                                                                                                |
 | ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.env`           | `DATABASE_PATH`   | Path to the SQLite file, created on start                                                                                                   |
+| `.env`           | `DATABASE_URL`    | Connection to PostgreSQL, `postgres://postgres:postgres@localhost:5432/bidcore` for the `bidcore-db` container                              |
 | `.env`           | `PORT`            | Port of the API (default `4000`). If you change it, change `BIDCORE_API_URL` too.                                                           |
 | `.env`           | `JWT_SECRET`      | Signs the login tokens, known only to the API. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `.env.docker`    | same three        | Same as `.env` for the API container. The database host is `host.docker.internal`, because `localhost` inside a container is the container itself. |
 | `web/.env.local` | `BIDCORE_API_URL` | Base URL of the API. Read on the server only, also used by `npm run seed`.                                                                  |
+
+The end-to-end tests don't read `.env`. Their Vitest config points to `bidcore-db-test` on port 5433.
+
+## Run the API in Docker
+
+Instead of `npm run start:dev`, the API can run as a container next to the database. Stop the dev server first, both use port 4000.
+
+```bash
+cp .env.docker.example .env.docker
+docker build -t bidcore-api .
+docker run --name bidcore-api --init --env-file .env.docker -p 127.0.0.1:4000:4000 -d bidcore-api
+docker logs bidcore-api
+```
+
+The web client needs no change, `BIDCORE_API_URL` still points to port 4000. `--init` lets `docker stop bidcore-api` end the container right away.
+
+### Run the published image
+
+To try the API without cloning the repository, start the database from step 1 and run the image from Docker Hub. It is built for `linux/amd64` and `linux/arm64`.
+
+```bash
+docker run --name bidcore-api --init -p 127.0.0.1:4000:4000 \
+  -e DATABASE_URL=postgres://postgres:postgres@host.docker.internal:5432/bidcore \
+  -e JWT_SECRET=a-long-random-secret-for-local-use-only \
+  -d uxbyweng/bidcore-api:1.0
+```
+
+Then open http://localhost:4000/auctions.
 
 ## Pages
 
@@ -119,18 +148,18 @@ All decisions with their reasoning, and the full list of known limits: [docs/dec
 - Two simultaneous bids can both pass the price check (no transaction yet).
 - No bid increments, no extension for last-second bids.
 - Tokens can't be revoked, no rate limiting on login.
-- SQLite without migrations, no pagination.
+- `synchronize: true` instead of migrations, no pagination.
 - No live prices: the page updates on reload or after your own bid (#48).
 
 ## Testing
 
 - **Web client:** unit tests for formatting, form rules and status logic: `cd web && npm test`
-- **API:** end-to-end smoke tests with Vitest and Supertest: `npm run test:e2e`
+- **API:** end-to-end tests with Vitest and Supertest against the `bidcore-db-test` container: `npm run test:e2e`. Every test starts with empty tables, the files run one after another, and the time zone is fixed to `Europe/Berlin`, so time-zone bugs show up on every machine.
 - **Manual:** Bruno collection in `bruno_api/` with happy paths and error cases (400–409)
 
 ## Workflow
 
-Every feature is an issue with acceptance criteria, labels and a milestone ([v0.1 MVP](https://github.com/uxbyweng/bidcore/milestone/1), [v0.2](https://github.com/uxbyweng/bidcore/milestone/2)). One branch per issue, one pull request with `Closes #NN`.
+Every feature is an issue with acceptance criteria, labels and a milestone ([v0.1 MVP](https://github.com/uxbyweng/bidcore/milestone/1), [PostgreSQL & Docker](https://github.com/uxbyweng/bidcore/milestone/3), [v0.2](https://github.com/uxbyweng/bidcore/milestone/2)). One branch per issue, one pull request with `Closes #NN`.
 
 ## Author
 

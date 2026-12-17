@@ -141,6 +141,8 @@ export class BidsService {
       entry.id = auction.id;
       entry.title = auction.title;
       entry.myHighestBidInCents = myBid.amountInCents;
+      entry.currentPriceInCents = bidInfo.currentPriceInCents;
+      entry.endsAt = auction.endsAt;
       entry.status = status;
       result.push(entry);
     }

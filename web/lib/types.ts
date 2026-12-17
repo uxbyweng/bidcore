@@ -23,3 +23,15 @@ export type Bid = {
   bidderUsername: string;
   createdAt: string;
 };
+
+// status "my bids"
+export type MyBidStatus = 'leading' | 'outbid' | 'won' | 'lost';
+
+export type MyBid = {
+  id: string; // id der auktion
+  title: string;
+  myHighestBidInCents: number;
+  currentPriceInCents: number;
+  endsAt: string;
+  status: MyBidStatus;
+};

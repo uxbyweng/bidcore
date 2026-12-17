@@ -1,4 +1,4 @@
-// prüfregeln für das formular "new listing"
+// prüfregeln für das formular "sell an item"
 // angelehnt an die api (src/auctions/dto/create-auction.dto.ts)
 
 export const TITLE_MAX_LENGTH = 120;

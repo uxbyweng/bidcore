@@ -20,9 +20,9 @@ export default async function MyBidsPage() {
   try {
     myBids = await getMyBids();
   } catch (error) {
-    // api lehnt token ab (z.b. abgelaufen) -> login statt fehlerseite
+    // api lehnt token ab (abgelaufen oder ungültig) -> cookie löschen + login
     if (error instanceof ApiError && error.status === 401) {
-      redirect('/login');
+      redirect('/session-expired');
     }
     // alles andere (api aus, 500, ...) -> weiter an error.tsx
     throw error;

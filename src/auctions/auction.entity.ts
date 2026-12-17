@@ -26,7 +26,7 @@ export class Auction {
   @CreateDateColumn()
   createdAt: Date;
 
-  @Column('datetime')
+  @Column()
   endsAt: Date;
 
   // Ein User/Verkäufer kann viele Auktionen haben

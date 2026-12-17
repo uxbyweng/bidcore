@@ -1,0 +1,11 @@
+# alles ausschließen ...
+*
+
+# ... nur erlauben, was der build braucht
+!src
+!public
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!nest-cli.json

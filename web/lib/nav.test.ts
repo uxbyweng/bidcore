@@ -10,11 +10,11 @@ describe('isActiveLink', () => {
     expect(isActiveLink('/auctions/abc-123', '/')).toBe(true);
   });
 
-  it('does not mark Auctions on the new listing page', () => {
+  it('does not mark Auctions on the sell page', () => {
     expect(isActiveLink('/auctions/new', '/')).toBe(false);
   });
 
-  it('marks New listing on the new listing page', () => {
+  it('marks Sell an item on the sell page', () => {
     expect(isActiveLink('/auctions/new', '/auctions/new')).toBe(true);
   });
 
@@ -27,7 +27,12 @@ describe('isActiveLink', () => {
 describe('getNavLinks', () => {
   it('shows all links to signed-in users', () => {
     const labels = getNavLinks(true).map((link) => link.label);
-    expect(labels).toEqual(['Auctions', 'Watchlist', 'My bids', 'New listing']);
+    expect(labels).toEqual([
+      'Auctions',
+      'Watchlist',
+      'My bids',
+      'Sell an item',
+    ]);
   });
 
   it('shows only public links to guests', () => {

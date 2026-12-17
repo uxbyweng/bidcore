@@ -10,7 +10,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: '/', label: 'Auctions', forGuests: true },
   { href: '/watchlist', label: 'Watchlist', forGuests: true },
   { href: '/my-bids', label: 'My bids', forGuests: false },
-  { href: '/auctions/new', label: 'New listing', forGuests: false },
+  { href: '/auctions/new', label: 'Sell an item', forGuests: false },
 ];
 
 // links für angemeldete user oder gäste
@@ -24,7 +24,7 @@ export function getNavLinks(signedIn: boolean): NavLink[] {
 //  link aktiv?
 export function isActiveLink(pathname: string, href: string): boolean {
   if (href === '/') {
-    // startseite und detailseiten gehören zu "auctions", "new listing" nicht
+    // startseite und detailseiten gehören zu "auctions", "sell an item" nicht
     if (pathname === '/') {
       return true;
     }

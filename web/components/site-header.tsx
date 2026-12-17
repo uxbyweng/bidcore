@@ -20,7 +20,7 @@ export async function SiteHeader() {
   return (
     // relative: das mobile menü klappt direkt unter dem header auf
     <header className="relative border-b bg-card">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8">
         {/* logo: icon + wordmark, "Core" in orange */}
         <Link
           href="/"
@@ -36,7 +36,7 @@ export async function SiteHeader() {
         {/* navi + theme-button (der button nur einmal für alle breiten) */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           {/* desktop navi */}
-          <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {username ? (
               <>
                 <DesktopNavLinks signedIn={true} />
@@ -78,7 +78,7 @@ export async function SiteHeader() {
           <ThemeToggle />
 
           {/* mobile navi */}
-          <div className="flex min-w-0 items-center gap-2 md:hidden">
+          <div className="flex min-w-0 items-center gap-2 lg:hidden">
             {username && (
               <p className="min-w-0 text-right text-xs leading-tight text-muted-foreground">
                 Signed in as

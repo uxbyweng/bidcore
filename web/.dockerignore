@@ -1,0 +1,13 @@
+# alles ausschließen ...
+*
+
+# ... nur erlauben, was next build braucht
+!app
+!components
+!lib
+!public
+!package.json
+!package-lock.json
+!next.config.ts
+!next-env.d.ts
+!tsconfig.json

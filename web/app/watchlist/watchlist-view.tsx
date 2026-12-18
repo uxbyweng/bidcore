@@ -73,10 +73,10 @@ export function WatchlistView() {
         <span className="sr-only">Loading your watchlist…</span>
         <ul className="mt-4 card-grid" aria-hidden="true">
           <li>
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-96 rounded-2xl" />
           </li>
           <li>
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-96 rounded-2xl" />
           </li>
         </ul>
       </div>
@@ -111,7 +111,7 @@ export function WatchlistView() {
         Watched auctions
       </h2>
       <p className="text-muted-foreground">{countText}</p>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 card-grid">
         {watched.map((auction) => (
           <li key={auction.id}>
             <AuctionCard auction={auction} />

@@ -200,6 +200,7 @@ extra außerhalb von @layer, damit er "outline-none" overruled */
 
 /* seiteninhalt: max. 1280px breit, rand wächst mit bildschirm (16–40px) */
 @utility page-container {
+  width: 100%;
   margin-inline: auto;
   max-width: 80rem;
   padding-inline: clamp(1rem, 4vw, 2.5rem);

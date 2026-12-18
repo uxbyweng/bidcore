@@ -15,6 +15,7 @@ export type Auction = {
   winner: string | null;
   endsAt: string;
   createdAt: string;
+  imageUrl: string | null; // "/auctions/<id>/image?v=..." oder null ohne bild
 };
 
 export type Bid = {

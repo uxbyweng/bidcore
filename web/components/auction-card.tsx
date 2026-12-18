@@ -7,10 +7,14 @@ import { TimeLeftChip } from '@/components/time-left-chip';
 
 type AuctionCardProps = {
   auction: Auction;
+  currentUsername?: string | null; // eingeloggter user, fehlt bei gästen
 };
 
-export function AuctionCard({ auction }: AuctionCardProps) {
+export function AuctionCard({ auction, currentUsername }: AuctionCardProps) {
   const isClosed = auction.status === 'closed';
+
+  // eigene auktion -> kein watch-button
+  const isOwn = auction.sellerUsername === currentUsername;
 
   // label in der fußzeile
   let priceLabel = 'Current bid';
@@ -48,10 +52,12 @@ export function AuctionCard({ auction }: AuctionCardProps) {
       <div className="relative flex aspect-4/3 items-center justify-center bg-muted text-muted-foreground">
         <ImageIcon className="size-10" aria-hidden="true" />
 
-        {/* watch-button oben rechts auf dem bild */}
-        <div className="absolute top-3 right-3">
-          <WatchButton auctionId={auction.id} title={auction.title} />
-        </div>
+        {/* watch-button oben rechts auf dem bild, nicht bei eigenen auktionen */}
+        {!isOwn && (
+          <div className="absolute top-3 right-3">
+            <WatchButton auctionId={auction.id} title={auction.title} />
+          </div>
+        )}
       </div>
 
       {/* inhalt + fußzeile */}

@@ -104,9 +104,12 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
 
       <h1 className="mt-4 text-3xl font-bold">{auction.title}</h1>
       <p className="mt-1 text-muted-foreground">by {auction.sellerUsername}</p>
-      <div className="mt-3">
-        <WatchButton auctionId={auction.id} title={auction.title} />
-      </div>
+      {/* watch-button mit text, nicht bei eigenen auktionen */}
+      {!isSeller && (
+        <div className="mt-3">
+          <WatchButton auctionId={auction.id} title={auction.title} showText />
+        </div>
+      )}
 
       {resultText && <p className="mt-4 text-lg font-semibold">{resultText}</p>}
 

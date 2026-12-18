@@ -38,6 +38,10 @@ COPY --from=build /app/dist ./dist
 # main.ts liefert public/ noch unter /app aus (wird mit #51 entfernt)
 COPY public ./public
 
+# app nicht als root starten, sondern als user "node"
+# alles danach (auch CMD) läuft ohne root-rechte
+USER node
+
 # port, auf dem die api im container lauscht (nur doku, veröffentlicht nichts)
 EXPOSE 4000
 

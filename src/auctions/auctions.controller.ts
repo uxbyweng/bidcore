@@ -10,6 +10,10 @@ import {
   Delete,
   HttpCode,
   HttpStatus,
+  UseInterceptors,
+  UploadedFile,
+  ParseFilePipe,
+  FileTypeValidator,
 } from '@nestjs/common';
 import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
@@ -19,6 +23,17 @@ import { CurrentUser } from '../auth/current-user.decorator.js';
 import { AuctionsService } from './auctions.service.js';
 import { Public } from '../auth/public.decorator.js';
 import { FindAuctionsQueryDto } from './dto/find-auctions-query.dto.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+
+// höchstens 5 mb pro bild
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+// hochgeladene datei, multer hält sie im arbeitsspeicher
+type UploadedImage = {
+  buffer: Buffer;
+  mimetype: string;
+  size: number;
+};
 
 @Controller('auctions')
 export class AuctionsController {
@@ -91,6 +106,33 @@ export class AuctionsController {
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.update(id, dto, user.id);
     return AuctionResponseDto.fromEntity(auction);
+  }
+
+  // bild hochladen oder ersetzen (nur verkäufer, nur ohne gebote)
+  // multipart/form-data mit dem feld "image"
+  @Post(':id/image')
+  @UseInterceptors(
+    FileInterceptor('image', { limits: { fileSize: MAX_IMAGE_SIZE } }),
+  )
+  async uploadImage(
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          // typ aus dem dateiinhalt, nicht aus dem namen
+          new FileTypeValidator({
+            fileType: /^image\/(jpeg|png|webp)$/,
+            errorMessage: 'Only JPEG, PNG and WebP images are allowed',
+          }),
+        ],
+      }),
+    )
+    file: UploadedImage,
+    @CurrentUser() user: AuthUser,
+  ): Promise<AuctionResponseDto> {
+    await this.auctionsService.uploadImage(id, file.buffer, user.id);
+    // aktuelle auktion zurückgeben
+    return this.findOne(id);
   }
 
   // auktion löshen (nur verkäufer, nur ohne gebote)

@@ -10,6 +10,7 @@ import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import { Auction } from './auction.entity.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { Bid } from '../bids/bid.entity.js';
+import { AuctionImagesService } from './auction-images.service.js';
 
 // 3 Tage ausrechnen in Millisekunden
 const THREE_DAYS_IN_MS = 3 * 24 * 60 * 60 * 1000;
@@ -36,6 +37,7 @@ export class AuctionsService {
     private readonly auctionsRepository: Repository<Auction>,
     @InjectRepository(Bid)
     private readonly bidsRepository: Repository<Bid>,
+    private readonly auctionImagesService: AuctionImagesService,
   ) {}
 
   async create(dto: CreateAuctionDto, sellerId: string): Promise<Auction> {
@@ -192,6 +194,17 @@ export class AuctionsService {
     }
 
     return this.auctionsRepository.save(auction);
+  }
+
+  // bild hochladen oder ersetzen (nur verkäufer, nur ohne gebote)
+  async uploadImage(id: string, file: Buffer, userId: string): Promise<void> {
+    // auktion laden (nicht da? -> 404)
+    const auction = await this.findOne(id);
+
+    // verkäufer? noch keine gebote? (sonst 403 bzw. 409)
+    await this.checkCanChange(auction, userId);
+
+    await this.auctionImagesService.save(auction.id, file);
   }
 
   // auktion löschen

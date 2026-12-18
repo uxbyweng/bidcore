@@ -1,41 +1,49 @@
 'use client';
 
-import { EyeIcon } from 'lucide-react';
+import { HeartIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { useWatchlistStore } from '@/lib/watchlist-store';
 
 type WatchButtonProps = {
   auctionId: string;
   title: string; // für screenreader: "Watch Commodore 64"
+  showText?: boolean; // true: herz + "Watch" (detailseite), sonst nur herz (karte)
 };
 
-// button zum beobachten und nicht mehr beobachten
-export function WatchButton({ auctionId, title }: WatchButtonProps) {
+// herz zum beobachten und nicht mehr beobachten
+export function WatchButton({
+  auctionId,
+  title,
+  showText = false,
+}: WatchButtonProps) {
   // nur true/false für diese auktion -> rendert nur neu, wenn sich das ändert
   const isWatched = useWatchlistStore((state) => state.ids.includes(auctionId));
   const toggle = useWatchlistStore((state) => state.toggle);
 
-  // beobachtet: butter-gelb mit gefülltem auge, sonst nur mit rahmen
-  let className = '';
-  let iconFill = 'none';
+  // beobachtet: butter-gelbes herz mit dunklem rand (wie der zähler im header)
+  let heartFill = 'fill-none';
   if (isWatched) {
-    className =
-      'border-transparent bg-accent text-accent-foreground hover:bg-accent dark:border-transparent dark:bg-accent dark:hover:bg-accent';
-    iconFill = 'currentColor';
+    heartFill = 'fill-accent stroke-accent-foreground';
+  }
+
+  // nur herz: runder knopf 44x44px, mit text: breiter
+  let sizeClass = 'size-11';
+  if (showText) {
+    sizeClass = 'h-11 gap-2 px-4';
   }
 
   return (
     <Button
       type="button"
       variant="outline"
-      size="sm"
       aria-pressed={isWatched}
+      aria-label={'Watch ' + title}
       onClick={() => toggle(auctionId)}
-      className={className}
+      className={cn('rounded-full bg-card dark:bg-card', sizeClass)}
     >
-      <EyeIcon fill={iconFill} aria-hidden="true" />
-      Watch
-      <span className="sr-only"> {title}</span>
+      <HeartIcon className={cn('size-5', heartFill)} aria-hidden="true" />
+      {showText && 'Watch'}
     </Button>
   );
 }

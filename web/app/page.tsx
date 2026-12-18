@@ -3,6 +3,7 @@ import { AuctionCard } from '@/components/auction-card';
 import { buttonVariants } from '@/components/ui/button';
 import { getAuctions } from '@/lib/api';
 import type { AuctionStatus } from '@/lib/types';
+import { getUsername } from '@/lib/session';
 
 type HomeProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -18,6 +19,9 @@ export default async function Home({ searchParams }: HomeProps) {
   }
 
   const auctions = await getAuctions(status);
+
+  // eingeloggter user (nur zur anzeige, die api prüft selbst)
+  const username = await getUsername();
 
   // count
   let countText = auctions.length + ' open auctions right now';
@@ -75,7 +79,7 @@ export default async function Home({ searchParams }: HomeProps) {
           <ul className="mt-4 card-grid">
             {auctions.map((auction) => (
               <li key={auction.id}>
-                <AuctionCard auction={auction} />
+                <AuctionCard auction={auction} currentUsername={username} />
               </li>
             ))}
           </ul>

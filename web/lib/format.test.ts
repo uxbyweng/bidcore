@@ -3,6 +3,7 @@ import {
   formatDate,
   formatPrice,
   formatTimeLeft,
+  formatTimeLeftShort,
   truncateText,
 } from './format';
 
@@ -43,6 +44,38 @@ describe('formatTimeLeft', () => {
 
   it('shows only minutes and seconds under an hour', () => {
     expect(formatTimeLeft(65 * 1000)).toBe('1m 05s');
+  });
+});
+
+describe('formatTimeLeftShort', () => {
+  // hilfsfunktion: tage, stunden, minuten, sekunden -> millisekunden
+  function toMs(days: number, hours: number, minutes: number, seconds: number) {
+    return (days * 86400 + hours * 3600 + minutes * 60 + seconds) * 1000;
+  }
+
+  it('shows only days when the hours are zero', () => {
+    expect(formatTimeLeftShort(toMs(3, 0, 0, 0))).toBe('3d');
+  });
+
+  it('shows days and hours, without minutes', () => {
+    expect(formatTimeLeftShort(toMs(1, 6, 30, 0))).toBe('1d 6h');
+  });
+
+  it('shows hours and minutes under a day', () => {
+    expect(formatTimeLeftShort(toMs(0, 2, 14, 59))).toBe('2h 14m');
+  });
+
+  it('shows only minutes under an hour and rounds down', () => {
+    expect(formatTimeLeftShort(toMs(0, 0, 18, 59))).toBe('18m');
+  });
+
+  it('shows "< 1m" in the last minute', () => {
+    expect(formatTimeLeftShort(toMs(0, 0, 0, 30))).toBe('< 1m');
+  });
+
+  it('shows "Ended" at zero and after the end', () => {
+    expect(formatTimeLeftShort(0)).toBe('Ended');
+    expect(formatTimeLeftShort(-5000)).toBe('Ended');
   });
 });
 

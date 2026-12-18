@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // eigenständiger build für docker: server.js + nur die nötigen node_modules
+  output: 'standalone',
   // fetch-anfragen an die api im terminal anzeigen
   logging: {
     fetches: {

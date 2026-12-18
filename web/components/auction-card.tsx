@@ -1,16 +1,21 @@
 import Link from 'next/link';
-import { ImageIcon } from 'lucide-react';
 import { formatDate, formatPrice } from '@/lib/format';
 import type { Auction } from '@/lib/types';
 import { WatchButton } from '@/components/watch-button';
 import { TimeLeftChip } from '@/components/time-left-chip';
+import { AuctionImage } from '@/components/auction-image';
 
 type AuctionCardProps = {
   auction: Auction;
   currentUsername?: string | null; // eingeloggter user, fehlt bei gästen
+  eagerImage?: boolean; // true für die karten ganz oben
 };
 
-export function AuctionCard({ auction, currentUsername }: AuctionCardProps) {
+export function AuctionCard({
+  auction,
+  currentUsername,
+  eagerImage = false,
+}: AuctionCardProps) {
   const isClosed = auction.status === 'closed';
 
   // eigene auktion -> kein watch-button
@@ -49,8 +54,13 @@ export function AuctionCard({ auction, currentUsername }: AuctionCardProps) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card">
       {/* bild 4:3, platzhalter bis es echte bilder gibt (#105) */}
-      <div className="relative flex aspect-4/3 items-center justify-center bg-muted text-muted-foreground">
-        <ImageIcon className="size-10" aria-hidden="true" />
+      <div className="relative aspect-4/3 bg-muted">
+        <AuctionImage
+          imageUrl={auction.imageUrl}
+          alt=""
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          eager={eagerImage}
+        />
 
         {/* watch-button oben rechts auf dem bild, nicht bei eigenen auktionen */}
         {!isOwn && (

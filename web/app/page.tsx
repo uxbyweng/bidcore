@@ -77,9 +77,14 @@ export default async function Home({ searchParams }: HomeProps) {
           </p>
         ) : (
           <ul className="mt-4 card-grid">
-            {auctions.map((auction) => (
+            {auctions.map((auction, index) => (
               <li key={auction.id}>
-                <AuctionCard auction={auction} currentUsername={username} />
+                {/* die ersten 3 karten sind sofort sichtbar -> bild nicht lazy */}
+                <AuctionCard
+                  auction={auction}
+                  currentUsername={username}
+                  eagerImage={index < 3}
+                />
               </li>
             ))}
           </ul>

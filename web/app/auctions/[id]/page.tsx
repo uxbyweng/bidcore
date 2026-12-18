@@ -11,6 +11,7 @@ import { getUsername } from '@/lib/session';
 import { BidForm } from './bid-form';
 import { WatchButton } from '@/components/watch-button';
 import { isUuid } from '@/lib/uuid';
+import { AuctionImage } from '@/components/auction-image';
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
@@ -101,6 +102,16 @@ export default async function AuctionPage({ params }: AuctionPageProps) {
       <Link href="/" className="text-sm text-muted-foreground hover:underline">
         ← All auctions
       </Link>
+
+      {/* hauptbild 4:3, oben auf der seite -> sofort laden */}
+      <div className="relative mt-4 aspect-4/3 overflow-hidden rounded-2xl border bg-muted">
+        <AuctionImage
+          imageUrl={auction.imageUrl}
+          alt={auction.title}
+          sizes="(min-width: 768px) 704px, 100vw"
+          eager
+        />
+      </div>
 
       <h1 className="mt-4 text-3xl font-bold">{auction.title}</h1>
       <p className="mt-1 text-muted-foreground">by {auction.sellerUsername}</p>

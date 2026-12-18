@@ -155,3 +155,9 @@ export async function placeBid(
 export async function getMyBids(): Promise<MyBid[]> {
   return request<MyBid[]>('/me/bids');
 }
+
+// bild einer auktion: rohe antwort mit bytes, kein json
+// der aufrufer prüft response.ok selbst
+export async function fetchAuctionImage(id: string): Promise<Response> {
+  return fetch(getBaseUrl() + '/auctions/' + id + '/image');
+}

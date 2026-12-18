@@ -1,7 +1,7 @@
 import { DataSource } from 'typeorm';
-import { User } from './src/users/user.entity.js';
-import { Auction } from './src/auctions/auction.entity.js';
-import { Bid } from './src/bids/bid.entity.js';
+import { User } from './users/user.entity.js';
+import { Auction } from './auctions/auction.entity.js';
+import { Bid } from './bids/bid.entity.js';
 
 // Verbindung nur für die TypeORM-CLI (Migrationen erzeugen und ausführen).
 // Die App selbst verbindet sich weiter über app.module.ts.

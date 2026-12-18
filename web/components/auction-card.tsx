@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ImageIcon } from 'lucide-react';
 import { formatDate, formatPrice } from '@/lib/format';
 import type { Auction } from '@/lib/types';
 import { WatchButton } from '@/components/watch-button';
@@ -10,12 +11,12 @@ type AuctionCardProps = {
 export function AuctionCard({ auction }: AuctionCardProps) {
   const isClosed = auction.status === 'closed';
 
-  // label
-  let priceLabel = 'current bid';
+  // label in der fußzeile
+  let priceLabel = 'Current bid';
   if (auction.bidCount === 0) {
-    priceLabel = 'starting price';
+    priceLabel = 'Starting price';
   } else if (isClosed) {
-    priceLabel = 'final price';
+    priceLabel = 'Final price';
   }
 
   // end text
@@ -41,31 +42,40 @@ export function AuctionCard({ auction }: AuctionCardProps) {
   }
 
   return (
-    <article className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card px-5 py-4">
-      {/* links: titel, verkäufer, ende, gebote */}
-      <div className="min-w-0 flex-[1_1_240px] space-y-1.5">
-        <h3 className="text-lg font-bold">
-          <Link href={'/auctions/' + auction.id} className="hover:underline">
-            {auction.title}
-          </Link>
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          by {auction.sellerUsername}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          {endText} · {bidsText}
-        </p>
-        {resultText && <p className="text-sm font-semibold">{resultText}</p>}
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card">
+      {/* bild 4:3, platzhalter bis es echte bilder gibt (#105) */}
+      <div className="relative flex aspect-4/3 items-center justify-center bg-muted text-muted-foreground">
+        <ImageIcon className="size-10" aria-hidden="true" />
+
+        {/* watch-button oben rechts auf dem bild */}
+        <div className="absolute top-3 right-3">
+          <WatchButton auctionId={auction.id} title={auction.title} />
+        </div>
       </div>
 
-      {/* rechts: preis + watch */}
-      <div className="flex-none text-right">
-        <p className="text-xs text-muted-foreground">{priceLabel}</p>
-        <p className="font-mono text-xl font-medium">
-          {formatPrice(auction.currentPriceInCents)}
-        </p>
-        <div className="mt-2">
-          <WatchButton auctionId={auction.id} title={auction.title} />
+      {/* inhalt + fußzeile */}
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="space-y-1">
+          <h3 className="text-xl font-bold wrap-break-word">
+            <Link href={'/auctions/' + auction.id} className="hover:underline">
+              {auction.title}
+            </Link>
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            by {auction.sellerUsername}
+          </p>
+          <p className="text-sm text-muted-foreground">{endText}</p>
+          {resultText && <p className="text-sm font-semibold">{resultText}</p>}
+        </div>
+
+        {/* fußzeile: immer ganz unten, durch eine linie getrennt */}
+        <div className="mt-auto border-t pt-4">
+          <p className="text-sm text-muted-foreground">
+            {priceLabel} · {bidsText}
+          </p>
+          <p className="mt-1 font-mono text-2xl font-medium">
+            {formatPrice(auction.currentPriceInCents)}
+          </p>
         </div>
       </div>
     </article>

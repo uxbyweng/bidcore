@@ -1,0 +1,29 @@
+# docker compose für bidcore
+# datenbank starten: docker compose up -d --wait
+# datenbank stoppen: docker compose down (daten bleiben erhalten)
+
+# projektname
+name: bidcore
+
+services:
+  # datenbank für entwicklung (npm run start:dev)
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bidcore
+    ports:
+      # nur von diesem rechner erreichbar, nicht aus dem netzwerk
+      - '127.0.0.1:5432:5432'
+    volumes:
+      # daten liegen im volume db-data und überleben docker compose down
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # pg_isready prüft, ob db verbindungen annimmt
+      test: ['CMD', 'pg_isready', '-U', 'postgres', '-d', 'bidcore']
+      interval: 2s
+      retries: 15
+
+# benannte volumes: docker verwaltet, wo die daten liegen
+volumes:
+  db-data:

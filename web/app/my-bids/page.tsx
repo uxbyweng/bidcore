@@ -50,7 +50,7 @@ export default async function MyBidsPage() {
       ) : (
         <>
           <p className="mt-2 text-muted-foreground">{countText}</p>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 card-grid">
             {myBids.map((myBid) => (
               <li key={myBid.id}>
                 <MyBidCard myBid={myBid} />

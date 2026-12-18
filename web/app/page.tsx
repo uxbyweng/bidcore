@@ -72,7 +72,7 @@ export default async function Home({ searchParams }: HomeProps) {
             {emptyText}
           </p>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 card-grid">
             {auctions.map((auction) => (
               <li key={auction.id}>
                 <AuctionCard auction={auction} />

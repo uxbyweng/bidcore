@@ -10,15 +10,15 @@ export default function Loading() {
         {/* nur für screenreader sichtbar */}
         <span className="sr-only">Loading auctions…</span>
 
-        <ul className="space-y-3" aria-hidden="true">
+        <ul className="card-grid" aria-hidden="true">
           <li>
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-96 rounded-2xl" />
           </li>
           <li>
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-96 rounded-2xl" />
           </li>
           <li>
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-96 rounded-2xl" />
           </li>
         </ul>
       </div>

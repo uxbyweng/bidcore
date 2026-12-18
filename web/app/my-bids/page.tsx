@@ -35,7 +35,7 @@ export default async function MyBidsPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <main className="page-container py-8">
       <h1 className="text-3xl font-bold">My bids</h1>
 
       {myBids.length === 0 ? (
@@ -50,7 +50,7 @@ export default async function MyBidsPage() {
       ) : (
         <>
           <p className="mt-2 text-muted-foreground">{countText}</p>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 card-grid">
             {myBids.map((myBid) => (
               <li key={myBid.id}>
                 <MyBidCard myBid={myBid} />

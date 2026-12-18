@@ -41,7 +41,7 @@ export default async function Home({ searchParams }: HomeProps) {
   }
 
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <main className="page-container py-8">
       <h1 className="text-3xl font-bold">BidCore</h1>
       <p className="mt-2 text-muted-foreground">Raise your paddle.</p>
 
@@ -72,7 +72,7 @@ export default async function Home({ searchParams }: HomeProps) {
             {emptyText}
           </p>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 card-grid">
             {auctions.map((auction) => (
               <li key={auction.id}>
                 <AuctionCard auction={auction} />

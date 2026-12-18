@@ -23,7 +23,7 @@ export function MyBidCard({ myBid }: MyBidCardProps) {
   }
 
   return (
-    <article className="rounded-2xl border bg-card px-5 py-4">
+    <article className="h-full rounded-2xl border bg-card px-5 py-4">
       {/* titel + badge */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 className="min-w-0 text-lg font-bold">

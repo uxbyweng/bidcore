@@ -197,3 +197,18 @@ extra außerhalb von @layer, damit er "outline-none" overruled */
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* seiteninhalt: max. 1280px breit, rand wächst mit bildschirm (16–40px) */
+@utility page-container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* karten-raster: so viele spalten, wie mit mind. 300px nebeneinander passen */
+@utility card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+}

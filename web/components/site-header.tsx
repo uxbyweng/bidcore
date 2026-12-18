@@ -20,7 +20,7 @@ export async function SiteHeader() {
   return (
     // relative: das mobile menü klappt direkt unter dem header auf
     <header className="relative border-b bg-card">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8">
+      <div className="page-container flex items-center justify-between gap-2 py-4 sm:gap-4">
         {/* logo: icon + wordmark, "Core" in orange */}
         <Link
           href="/"

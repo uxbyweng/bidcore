@@ -195,7 +195,7 @@ All decisions with their reasoning, and the full list of known limits: [docs/dec
 
 ## Workflow
 
-Every feature is an issue with acceptance criteria, labels and a milestone ([v0.1 MVP](https://github.com/uxbyweng/bidcore/milestone/1), [PostgreSQL & Docker](https://github.com/uxbyweng/bidcore/milestone/3), [Docker Compose & Production Image](https://github.com/uxbyweng/bidcore/milestone/6), [v0.2](https://github.com/uxbyweng/bidcore/milestone/2)). One branch per issue, one pull request with `Closes #NN`.
+Every feature is an issue with acceptance criteria, labels and a milestone ([v0.1 MVP](https://github.com/uxbyweng/bidcore/milestone/1), [PostgreSQL & Docker](https://github.com/uxbyweng/bidcore/milestone/3), [Docker Compose & Production Image](https://github.com/uxbyweng/bidcore/milestone/6), [v0.2](https://github.com/uxbyweng/bidcore/milestone/2)). One branch per issue.
 
 ## Author
 

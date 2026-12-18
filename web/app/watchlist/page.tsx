@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function WatchlistPage() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
+    <main className="page-container py-8">
       <h1 className="text-3xl font-bold">Watchlist</h1>
       <p className="mt-2 text-muted-foreground">
         Auctions you keep an eye on. Saved in this browser, no account needed.

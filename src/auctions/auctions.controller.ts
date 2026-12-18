@@ -67,6 +67,12 @@ export class AuctionsController {
 
     // jede auktion in ein dto umwandeln und preis + anzahl eintragen
     const list: AuctionResponseDto[] = [];
+    // bild-urls aller auktionen mit einer abfrage holen
+    const ids: string[] = [];
+    for (const item of results) {
+      ids.push(item.auction.id);
+    }
+    const imageUrls = await this.auctionImagesService.findUrls(ids);
     for (const item of results) {
       const dto = AuctionResponseDto.fromEntity(item.auction);
       dto.currentPriceInCents = item.currentPriceInCents;
@@ -75,6 +81,12 @@ export class AuctionsController {
       // gewinner nur, wenn die auktion beendet ist
       if (dto.status === 'closed') {
         dto.winner = item.highestBidderUsername;
+      }
+
+      // bild-url, falls es ein bild gibt (sonst bleibt null)
+      const imageUrl = imageUrls.get(dto.id);
+      if (imageUrl !== undefined) {
+        dto.imageUrl = imageUrl;
       }
 
       list.push(dto);
@@ -101,6 +113,8 @@ export class AuctionsController {
     if (dto.status === 'closed') {
       dto.winner = bidInfo.highestBidderUsername;
     }
+
+    dto.imageUrl = await this.auctionImagesService.findUrl(id);
 
     return dto;
   }
@@ -136,7 +150,9 @@ export class AuctionsController {
     @CurrentUser() user: AuthUser,
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.update(id, dto, user.id);
-    return AuctionResponseDto.fromEntity(auction);
+    const response = AuctionResponseDto.fromEntity(auction);
+    response.imageUrl = await this.auctionImagesService.findUrl(id);
+    return response;
   }
 
   // bild hochladen oder ersetzen (nur verkäufer, nur ohne gebote)

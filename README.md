@@ -136,10 +136,11 @@ Production gets its schema from migrations in `src/migrations`, development and 
 
 ```bash
 docker compose --profile prod up -d --wait db-prod
+npm run migration:run
 npm run migration:generate -- src/migrations/<Name>
 ```
 
-The TypeORM CLI compares the entities with `db-prod` and writes only the difference. The next start of the production image runs it. `npm run migration:revert` undoes the last one.
+`db-prod` lives in memory and is empty after every start, so `migration:run` first brings it to the current schema. The TypeORM CLI then compares the entities with it and writes only the difference. The next start of the production image runs the new migration. `npm run migration:revert` undoes the last one.
 
 ## Pages
 
@@ -153,18 +154,20 @@ The TypeORM CLI compares the entities with `db-prod` and writes only the differe
 
 ## API routes
 
-| Method | Path                 | Token | What it does                                                        |
-| ------ | -------------------- | ----- | ------------------------------------------------------------------- |
-| POST   | `/auth/register`     | no    | Create a user (password 15–128 characters)                          |
-| POST   | `/auth/login`        | no    | Returns `{ accessToken }`, valid for 1 hour                         |
-| GET    | `/auctions`          | no    | List auctions. Filters: `?status=open\|closed`, `?maxPriceInCents=` |
-| GET    | `/auctions/:id`      | no    | One auction with current price, bid count, status and winner        |
-| POST   | `/auctions`          | yes   | Create an auction (runs 3 days if no `endsAt` is given)             |
-| PATCH  | `/auctions/:id`      | yes   | Change title/description (seller only, no bids yet)                 |
-| DELETE | `/auctions/:id`      | yes   | Delete an auction (seller only, no bids yet)                        |
-| GET    | `/auctions/:id/bids` | no    | All bids of an auction, highest first                               |
-| POST   | `/auctions/:id/bids` | yes   | Place a bid `{ amountInCents }`                                     |
-| GET    | `/me/bids`           | yes   | My auctions with status `leading`, `outbid`, `won` or `lost`        |
+| Method | Path                  | Token | What it does                                                                                         |
+| ------ | --------------------- | ----- | ---------------------------------------------------------------------------------------------------- |
+| POST   | `/auth/register`      | no    | Create a user (password 15–128 characters)                                                           |
+| POST   | `/auth/login`         | no    | Returns `{ accessToken }`, valid for 1 hour                                                          |
+| GET    | `/auctions`           | no    | List auctions. Filters: `?status=open\|closed`, `?maxPriceInCents=`                                  |
+| GET    | `/auctions/:id`       | no    | One auction with current price, bid count, status and winner                                         |
+| POST   | `/auctions`           | yes   | Create an auction (runs 3 days if no `endsAt` is given)                                              |
+| PATCH  | `/auctions/:id`       | yes   | Change title/description (seller only, no bids yet)                                                  |
+| DELETE | `/auctions/:id`       | yes   | Delete an auction (seller only, no bids yet)                                                         |
+| POST   | `/auctions/:id/image` | yes   | Upload or replace the image (seller only, no bids yet). JPEG, PNG or WebP up to 5 MB, stored as WebP |
+| GET    | `/auctions/:id/image` | no    | The image as WebP, cached for a year (the URL changes with every upload)                             |
+| GET    | `/auctions/:id/bids`  | no    | All bids of an auction, highest first                                                                |
+| POST   | `/auctions/:id/bids`  | yes   | Place a bid `{ amountInCents }`                                                                      |
+| GET    | `/me/bids`            | yes   | My auctions with status `leading`, `outbid`, `won` or `lost`                                         |
 
 Token = `Authorization: Bearer <accessToken>`. All prices are whole cents (`2500` = €25.00).
 

@@ -2,6 +2,7 @@ import { DataSource } from 'typeorm';
 import { User } from './users/user.entity.js';
 import { Auction } from './auctions/auction.entity.js';
 import { Bid } from './bids/bid.entity.js';
+import { AuctionImage } from './auctions/auction-image.entity.js';
 
 // Verbindung nur für die TypeORM-CLI (Migrationen erzeugen und ausführen).
 // Die App selbst verbindet sich weiter über app.module.ts.
@@ -19,7 +20,7 @@ if (!url) {
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url: url,
-  entities: [User, Auction, Bid],
+  entities: [User, Auction, Bid, AuctionImage],
   // die gebauten Migrationen (src/migrations wird zu dist/migrations)
   migrations: ['dist/migrations/*.js'],
 });

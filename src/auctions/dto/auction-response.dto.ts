@@ -12,6 +12,7 @@ export class AuctionResponseDto {
   bidCount: number;
   status: string;
   winner: string | null;
+  imageUrl: string | null;
 
   static fromEntity(auction: Auction): AuctionResponseDto {
     const dto = new AuctionResponseDto();
@@ -36,6 +37,8 @@ export class AuctionResponseDto {
       dto.status = 'closed';
     }
     dto.winner = null;
+    // standard: kein bild (der controller trägt die url ein)
+    dto.imageUrl = null;
     return dto;
   }
 }

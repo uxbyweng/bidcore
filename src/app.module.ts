@@ -11,16 +11,27 @@ import { BidsModule } from './bids/bids.module.js';
   imports: [
     // Liest die .env-Datei ein
     ConfigModule.forRoot(),
-    // Der Datenbankpfad kommt aus der Umgebung (DATABASE_PATH), nicht aus dem Code
+
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'postgres',
-        url: config.getOrThrow<string>('DATABASE_URL'),
-        autoLoadEntities: true,
-        synchronize: true,
-      }),
+      useFactory: (config: ConfigService) => {
+        // im produktions-image ist NODE_ENV=production (siehe Dockerfile)
+        const production = config.get('NODE_ENV') === 'production';
+
+        return {
+          type: 'postgres',
+          url: config.getOrThrow<string>('DATABASE_URL'),
+          autoLoadEntities: true,
+          // entwicklung und tests: tabellen automatisch an die entities anpassen
+          // produktion: nie, dort ändern nur migrationen das schema
+          synchronize: !production,
+          // die gebauten migrationen (src/migrations wird zu dist/migrations)
+          migrations: ['dist/migrations/*.js'],
+          // produktion: offene migrationen beim start ausführen
+          migrationsRun: production,
+        };
+      },
     }),
     AuthModule,
     UsersModule,

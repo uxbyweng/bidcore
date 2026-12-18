@@ -77,7 +77,15 @@ cd bidcore/web
 npm run seed
 ```
 
-Creates the users `retro_rita`, `synth_sam` and `pixel_pete` (password for all: `retro-demo-password`) and seven auctions. Two of them end one minute after seeding, so you can see won and lost auctions right away. Running it again adds the auctions a second time.
+Creates the users `retro_rita`, `synth_sam` and `pixel_pete` (password for all: `retro-demo-password`) and six auctions with product illustrations, uploaded through the API like everything else. Signed in as `retro_rita` you see every state: your own listing, leading, outbid, an auction ending within the hour, and one minute after seeding a won auction.
+
+Running the seed again adds the auctions a second time. To start from an empty database, reset it first:
+
+```bash
+docker compose exec db psql -U postgres -d bidcore -c 'TRUNCATE users CASCADE;'
+```
+
+This empties every table, your own accounts included: `CASCADE` follows the foreign keys from users to auctions, bids and images. For the profile `prod`, `docker compose --profile prod down` is enough, because `db-prod` lives in memory.
 
 ## Environment variables
 

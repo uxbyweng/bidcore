@@ -1,6 +1,7 @@
 # docker compose für bidcore
 # datenbank starten: docker compose up -d --wait
 # datenbank stoppen: docker compose down (daten bleiben erhalten)
+# ganze app (datenbank, api, web): docker compose --profile prod up -d --build --wait
 
 # projektname
 name: bidcore
@@ -94,6 +95,23 @@ services:
         ]
       interval: 2s
       retries: 15
+
+  # web-client als produktions-image (next.js standalone)
+  # zusammen mit app und db-prod: die ganze app mit einem befehl
+  web:
+    profiles: [prod]
+    # image aus web/Dockerfile bauen
+    build: ./web
+    init: true
+    environment:
+      # die api im compose-netzwerk, über den service-namen app
+      BIDCORE_API_URL: http://app:4000
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      app:
+        # erst starten, wenn die api gesund ist (healthcheck von app)
+        condition: service_healthy
 
 # benannte volumes: docker verwaltet, wo die daten liegen
 volumes:

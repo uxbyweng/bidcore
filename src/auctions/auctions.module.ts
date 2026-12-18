@@ -4,9 +4,10 @@ import { AuctionsController } from './auctions.controller.js';
 import { AuctionsService } from './auctions.service.js';
 import { Auction } from './auction.entity.js';
 import { Bid } from '../bids/bid.entity.js';
+import { AuctionImage } from './auction-image.entity.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Auction, Bid])],
+  imports: [TypeOrmModule.forFeature([Auction, Bid, AuctionImage])],
   controllers: [AuctionsController],
   providers: [AuctionsService],
   exports: [AuctionsService],

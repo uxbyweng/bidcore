@@ -14,6 +14,9 @@ import {
   UploadedFile,
   ParseFilePipe,
   FileTypeValidator,
+  Res,
+  NotFoundException,
+  StreamableFile,
 } from '@nestjs/common';
 import { UpdateAuctionDto } from './dto/update-auction.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
@@ -24,6 +27,8 @@ import { AuctionsService } from './auctions.service.js';
 import { Public } from '../auth/public.decorator.js';
 import { FindAuctionsQueryDto } from './dto/find-auctions-query.dto.js';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { AuctionImagesService } from './auction-images.service.js';
+import type { Response } from 'express';
 
 // höchstens 5 mb pro bild
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -37,7 +42,10 @@ type UploadedImage = {
 
 @Controller('auctions')
 export class AuctionsController {
-  constructor(private readonly auctionsService: AuctionsService) {}
+  constructor(
+    private readonly auctionsService: AuctionsService,
+    private readonly auctionImagesService: AuctionImagesService,
+  ) {}
 
   // Erstellt eine neue Auktion
   @Post()
@@ -95,6 +103,29 @@ export class AuctionsController {
     }
 
     return dto;
+  }
+
+  // bild einer auktion, auch ohne token
+  @Public()
+  @Get(':id/image')
+  async getImage(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<StreamableFile> {
+    const image = await this.auctionImagesService.find(id);
+    if (!image) {
+      throw new NotFoundException('This auction has no image');
+    }
+
+    // erst hier, also nur wenn es ein bild gibt:
+    // die url ändert sich bei jedem neuen bild (?v=...) -> browser darf ein jahr cachen
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+
+    // bytes direkt als datei schicken, nicht als json
+    return new StreamableFile(image.data, {
+      type: image.contentType,
+      length: image.data.length,
+    });
   }
 
   // titel bzw beschreibung updaten (nur verkäufer, nur ohne Gebote)

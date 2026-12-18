@@ -3,6 +3,7 @@ import { ImageIcon } from 'lucide-react';
 import { formatDate, formatPrice } from '@/lib/format';
 import type { Auction } from '@/lib/types';
 import { WatchButton } from '@/components/watch-button';
+import { TimeLeftChip } from '@/components/time-left-chip';
 
 type AuctionCardProps = {
   auction: Auction;
@@ -64,18 +65,20 @@ export function AuctionCard({ auction }: AuctionCardProps) {
           <p className="text-sm text-muted-foreground">
             by {auction.sellerUsername}
           </p>
-          <p className="text-sm text-muted-foreground">{endText}</p>
           {resultText && <p className="text-sm font-semibold">{resultText}</p>}
         </div>
 
-        {/* fußzeile: immer ganz unten, durch eine linie getrennt */}
-        <div className="mt-auto border-t pt-4">
-          <p className="text-sm text-muted-foreground">
-            {priceLabel} · {bidsText}
-          </p>
-          <p className="mt-1 font-mono text-2xl font-medium">
-            {formatPrice(auction.currentPriceInCents)}
-          </p>
+        {/* fußzeile: immer ganz unten, links preis, rechts restzeit */}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t pt-4">
+          <div>
+            <p className="text-sm text-muted-foreground">
+              {priceLabel} · {bidsText}
+            </p>
+            <p className="mt-1 font-mono text-2xl font-medium">
+              {formatPrice(auction.currentPriceInCents)}
+            </p>
+          </div>
+          <TimeLeftChip endsAt={auction.endsAt} endText={endText} />
         </div>
       </div>
     </article>
